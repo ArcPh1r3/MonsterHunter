@@ -1,5 +1,4 @@
-﻿using RoR2;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.AddressableAssets;
 
 namespace MonsterHunter.Content.Components

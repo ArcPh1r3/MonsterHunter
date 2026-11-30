@@ -25,7 +25,7 @@ namespace MonsterHunter.Modules
             cameraPivot = new Vector3(0f, 1.598f, 0f)
         };
 
-        internal static void RegisterNewSurvivor(GameObject bodyPrefab, GameObject displayPrefab, string namePrefix, UnlockableDef unlockableDef)
+        internal static SurvivorDef RegisterNewSurvivor(GameObject bodyPrefab, GameObject displayPrefab, string namePrefix, UnlockableDef unlockableDef)
         {
             string fullNameString = "ROB_" + namePrefix + "_BODY_NAME";
             string fullDescString = "ROB_" + namePrefix + "_BODY_DESCRIPTION";
@@ -44,9 +44,11 @@ namespace MonsterHunter.Modules
             survivorDef.cachedName = fullNameString;
 
             survivorDefinitions.Add(survivorDef);
+
+            return survivorDef;
         }
 
-        internal static void RegisterNewSurvivor(GameObject bodyPrefab, GameObject displayPrefab, string namePrefix) { RegisterNewSurvivor(bodyPrefab, displayPrefab, namePrefix, null); }
+        internal static SurvivorDef RegisterNewSurvivor(GameObject bodyPrefab, GameObject displayPrefab, string namePrefix) => RegisterNewSurvivor(bodyPrefab, displayPrefab, namePrefix, null);
 
         internal static GameObject CreateDisplayPrefab(string modelName, GameObject prefab)
         {

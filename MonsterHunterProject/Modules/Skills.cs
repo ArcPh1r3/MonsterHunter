@@ -16,7 +16,13 @@ namespace MonsterHunter.Modules
         internal static List<SkillDef> skillDefs = new List<SkillDef>();
 
         #region genericskills
-        public static void CreateSkillFamilies(GameObject targetPrefab, int families = 15, bool destroyExisting = true)
+        public static void CreateSkillFamilies(GameObject targetPrefab) => CreateSkillFamilies(targetPrefab, true, SkillSlot.Primary, SkillSlot.Secondary, SkillSlot.Utility, SkillSlot.Special);
+        /// <summary>
+        /// Create in order the GenericSkills for the skillslots desired, and create skillfamilies for them.
+        /// </summary>
+        /// <param name="targetPrefab">Body prefab to add GenericSkills</param>
+        /// <param name="slots">Order of slots to add to the body prefab.</param>
+        public static void CreateSkillFamilies(GameObject targetPrefab, bool destroyExisting, params SkillSlot[] slots)
         {
             if (destroyExisting)
             {
@@ -28,28 +34,25 @@ namespace MonsterHunter.Modules
 
             SkillLocator skillLocator = targetPrefab.GetComponent<SkillLocator>();
 
-            MonsterHunterPassive passive = targetPrefab.GetComponent<MonsterHunterPassive>();
-            if (passive)
+            for (int i = 0; i < slots.Length; i++)
             {
-                //passive.devilArmSkillSlot = CreateGenericSkillWithSkillFamily(targetPrefab, "Passive");
-                //passive.devilArmSkillSlot.loadoutTitleToken = "Devil Arm";
-            }
-
-            if ((families & (1 << 0)) != 0)
-            {
-                skillLocator.primary = CreateGenericSkillWithSkillFamily(targetPrefab, "Primary");
-            }
-            if ((families & (1 << 1)) != 0)
-            {
-                skillLocator.secondary = CreateGenericSkillWithSkillFamily(targetPrefab, "Secondary");
-            }
-            if ((families & (1 << 2)) != 0)
-            {
-                skillLocator.utility = CreateGenericSkillWithSkillFamily(targetPrefab, "Utility");
-            }
-            if ((families & (1 << 3)) != 0)
-            {
-                skillLocator.special = CreateGenericSkillWithSkillFamily(targetPrefab, "Special");
+                switch (slots[i])
+                {
+                    case SkillSlot.Primary:
+                        skillLocator.primary = CreateGenericSkillWithSkillFamily(targetPrefab, "Primary");
+                        break;
+                    case SkillSlot.Secondary:
+                        skillLocator.secondary = CreateGenericSkillWithSkillFamily(targetPrefab, "Secondary");
+                        break;
+                    case SkillSlot.Utility:
+                        skillLocator.utility = CreateGenericSkillWithSkillFamily(targetPrefab, "Utility");
+                        break;
+                    case SkillSlot.Special:
+                        skillLocator.special = CreateGenericSkillWithSkillFamily(targetPrefab, "Special");
+                        break;
+                    case SkillSlot.None:
+                        break;
+                }
             }
         }
 

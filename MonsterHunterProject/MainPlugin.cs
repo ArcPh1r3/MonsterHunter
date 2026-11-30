@@ -81,6 +81,7 @@ namespace MonsterHunter
             //devilArmTier.canRestack
 
             new Content.Survivors.MonsterHunter().CreateCharacter();
+            new Content.Survivors.SwaxeHunter().CreateCharacter();
 
             Hook();
 
