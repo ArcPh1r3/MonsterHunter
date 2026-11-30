@@ -1,0 +1,393 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\content\\components\\ui\\monsterpartnotification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\content\\components\\ui\\monsterpartnotification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\content\\components\\monsterhuntercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\content\\components\\monsterhuntercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\content\\components\\ui\\monsterpartnotificationhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\content\\components\\ui\\monsterpartnotificationhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\content\\survivors\\monsterhunter\\monsterhunter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\content\\survivors\\monsterhunter\\monsterhunter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\content\\monsterparts\\basemonsterpart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\content\\monsterparts\\basemonsterpart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\content\\components\\syncitempickupnotification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\content\\components\\syncitempickupnotification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\content\\components\\monsterpartinteraction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\content\\components\\monsterpartinteraction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\content\\components\\syncmonsterpartpickup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\content\\components\\syncmonsterpartpickup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\modules\\partcatalog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\modules\\partcatalog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\content\\monsterparts\\beetleplate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\content\\monsterparts\\beetleplate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\mainplugin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\mainplugin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\modules\\monsterhunterassets.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\modules\\monsterhunterassets.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\skillstates\\monsterhunter\\hunterarts\\moonbreaker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\skillstates\\monsterhunter\\hunterarts\\moonbreaker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\skillstates\\monsterhunter\\skill\\chargetacklemobile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\skillstates\\monsterhunter\\skill\\chargetacklemobile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\content\\components\\grithandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\content\\components\\grithandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\skillstates\\monsterhunter\\skill\\tackle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\skillstates\\monsterhunter\\skill\\tackle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\skillstates\\monsterhunter\\greatsword\\chargeslash.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\skillstates\\monsterhunter\\greatsword\\chargeslash.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\skillstates\\monsterhunter\\greatsword\\leapslash.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\skillstates\\monsterhunter\\greatsword\\leapslash.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\skillstates\\monsterhunter\\greatsword\\airslash.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\skillstates\\monsterhunter\\greatsword\\airslash.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\skillstates\\monsterhunter\\skill\\tacklestartup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\skillstates\\monsterhunter\\skill\\tacklestartup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\skillstates\\monsterhunter\\greatsword\\slashend.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\skillstates\\monsterhunter\\greatsword\\slashend.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|c:\\users\\rseid\\documents\\github\\monsterhunter\\monsterhunterproject\\skillstates\\monsterhunter\\mainstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D67C7A0C-AE57-4874-8732-22C3F4BABE02}|MonsterHunterProject\\MonsterHunter.csproj|solutionrelative:monsterhunterproject\\skillstates\\monsterhunter\\mainstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "MainPlugin.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\MainPlugin.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\MainPlugin.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\MainPlugin.cs",
+              "RelativeToolTip": "MonsterHunterProject\\MainPlugin.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAgwDIAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-19T02:06:56.515Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MonsterHunter.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\Survivors\\MonsterHunter\\MonsterHunter.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\Content\\Survivors\\MonsterHunter\\MonsterHunter.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\Survivors\\MonsterHunter\\MonsterHunter.cs",
+              "RelativeToolTip": "MonsterHunterProject\\Content\\Survivors\\MonsterHunter\\MonsterHunter.cs",
+              "ViewState": "AgIAAIYAAAAAAAAAAAAAAKUAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-19T04:10:57.43Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SyncMonsterPartPickup.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\Components\\SyncMonsterPartPickup.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\Content\\Components\\SyncMonsterPartPickup.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\Components\\SyncMonsterPartPickup.cs",
+              "RelativeToolTip": "MonsterHunterProject\\Content\\Components\\SyncMonsterPartPickup.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T09:45:48.452Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "BeetlePlate.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\MonsterParts\\BeetlePlate.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\Content\\MonsterParts\\BeetlePlate.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\MonsterParts\\BeetlePlate.cs",
+              "RelativeToolTip": "MonsterHunterProject\\Content\\MonsterParts\\BeetlePlate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T09:34:43.74Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "PartCatalog.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Modules\\PartCatalog.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\Modules\\PartCatalog.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Modules\\PartCatalog.cs",
+              "RelativeToolTip": "MonsterHunterProject\\Modules\\PartCatalog.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHEAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T09:03:23.278Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MonsterPartNotification.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\Components\\UI\\MonsterPartNotification.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\Content\\Components\\UI\\MonsterPartNotification.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\Components\\UI\\MonsterPartNotification.cs",
+              "RelativeToolTip": "MonsterHunterProject\\Content\\Components\\UI\\MonsterPartNotification.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAAAE8AAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T09:17:40.449Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SyncItemPickupNotification.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\Components\\SyncItemPickupNotification.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\Content\\Components\\SyncItemPickupNotification.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\Components\\SyncItemPickupNotification.cs",
+              "RelativeToolTip": "MonsterHunterProject\\Content\\Components\\SyncItemPickupNotification.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwB4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T08:59:39.97Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MonsterPartNotificationHandler.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\Components\\UI\\MonsterPartNotificationHandler.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\Content\\Components\\UI\\MonsterPartNotificationHandler.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\Components\\UI\\MonsterPartNotificationHandler.cs",
+              "RelativeToolTip": "MonsterHunterProject\\Content\\Components\\UI\\MonsterPartNotificationHandler.cs",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAIwG0AAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T08:56:33.056Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "BaseMonsterPart.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\MonsterParts\\BaseMonsterPart.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\Content\\MonsterParts\\BaseMonsterPart.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\MonsterParts\\BaseMonsterPart.cs",
+              "RelativeToolTip": "MonsterHunterProject\\Content\\MonsterParts\\BaseMonsterPart.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABoAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T08:44:13.13Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MonsterHunterController.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\Components\\MonsterHunterController.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\Content\\Components\\MonsterHunterController.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\Components\\MonsterHunterController.cs",
+              "RelativeToolTip": "MonsterHunterProject\\Content\\Components\\MonsterHunterController.cs",
+              "ViewState": "AgIAAL0AAAAAAAAAAAAYwOMAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-23T02:51:49.472Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MonsterPartInteraction.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\Components\\MonsterPartInteraction.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\Content\\Components\\MonsterPartInteraction.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\Components\\MonsterPartInteraction.cs",
+              "RelativeToolTip": "MonsterHunterProject\\Content\\Components\\MonsterPartInteraction.cs",
+              "ViewState": "AgIAALsAAAAAAAAAAAD4v9UAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T07:25:10.094Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Moonbreaker.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\HunterArts\\Moonbreaker.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\SkillStates\\MonsterHunter\\HunterArts\\Moonbreaker.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\HunterArts\\Moonbreaker.cs",
+              "RelativeToolTip": "MonsterHunterProject\\SkillStates\\MonsterHunter\\HunterArts\\Moonbreaker.cs",
+              "ViewState": "AgIAAIQAAAAAAAAAAAAswJgAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T07:11:07.327Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ChargeTackleMobile.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\Skill\\ChargeTackleMobile.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\SkillStates\\MonsterHunter\\Skill\\ChargeTackleMobile.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\Skill\\ChargeTackleMobile.cs",
+              "RelativeToolTip": "MonsterHunterProject\\SkillStates\\MonsterHunter\\Skill\\ChargeTackleMobile.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAqwB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-23T01:55:09.615Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "MonsterHunterAssets.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Modules\\MonsterHunterAssets.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\Modules\\MonsterHunterAssets.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Modules\\MonsterHunterAssets.cs",
+              "RelativeToolTip": "MonsterHunterProject\\Modules\\MonsterHunterAssets.cs",
+              "ViewState": "AgIAADsAAAAAAAAAAAAQwE0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-19T03:55:49.344Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "GritHandler.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\Components\\GritHandler.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\Content\\Components\\GritHandler.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\Content\\Components\\GritHandler.cs",
+              "RelativeToolTip": "MonsterHunterProject\\Content\\Components\\GritHandler.cs",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAwwE8AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T02:13:01.872Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "AirSlash.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\Greatsword\\AirSlash.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\SkillStates\\MonsterHunter\\Greatsword\\AirSlash.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\Greatsword\\AirSlash.cs",
+              "RelativeToolTip": "MonsterHunterProject\\SkillStates\\MonsterHunter\\Greatsword\\AirSlash.cs",
+              "ViewState": "AgIAAGEAAAAAAAAAAAAmwI4AAACaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-19T04:22:46.71Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Tackle.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\Skill\\Tackle.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\SkillStates\\MonsterHunter\\Skill\\Tackle.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\Skill\\Tackle.cs",
+              "RelativeToolTip": "MonsterHunterProject\\SkillStates\\MonsterHunter\\Skill\\Tackle.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-22T21:05:48.958Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "LeapSlash.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\Greatsword\\LeapSlash.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\SkillStates\\MonsterHunter\\Greatsword\\LeapSlash.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\Greatsword\\LeapSlash.cs",
+              "RelativeToolTip": "MonsterHunterProject\\SkillStates\\MonsterHunter\\Greatsword\\LeapSlash.cs",
+              "ViewState": "AgIAAH0AAAAAAAAAAAAQwKQAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T03:17:13.948Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ChargeSlash.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\Greatsword\\ChargeSlash.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\SkillStates\\MonsterHunter\\Greatsword\\ChargeSlash.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\Greatsword\\ChargeSlash.cs",
+              "RelativeToolTip": "MonsterHunterProject\\SkillStates\\MonsterHunter\\Greatsword\\ChargeSlash.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAowEcAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T03:15:58.8Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "SlashEnd.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\Greatsword\\SlashEnd.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\SkillStates\\MonsterHunter\\Greatsword\\SlashEnd.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\Greatsword\\SlashEnd.cs",
+              "RelativeToolTip": "MonsterHunterProject\\SkillStates\\MonsterHunter\\Greatsword\\SlashEnd.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-19T19:05:03.4Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "TackleStartup.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\Skill\\TackleStartup.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\SkillStates\\MonsterHunter\\Skill\\TackleStartup.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\Skill\\TackleStartup.cs",
+              "RelativeToolTip": "MonsterHunterProject\\SkillStates\\MonsterHunter\\Skill\\TackleStartup.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAABUAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T01:13:58.973Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "MainState.cs",
+              "DocumentMoniker": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\MainState.cs",
+              "RelativeDocumentMoniker": "MonsterHunterProject\\SkillStates\\MonsterHunter\\MainState.cs",
+              "ToolTip": "C:\\Users\\rseid\\Documents\\GitHub\\MonsterHunter\\MonsterHunterProject\\SkillStates\\MonsterHunter\\MainState.cs",
+              "RelativeToolTip": "MonsterHunterProject\\SkillStates\\MonsterHunter\\MainState.cs",
+              "ViewState": "AgIAAJEAAAAAAAAAAADwv6gAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T05:23:23.788Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

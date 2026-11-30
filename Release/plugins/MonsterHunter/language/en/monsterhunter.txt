@@ -1,0 +1,42 @@
+{
+	strings: {
+ 	 "ROB_MONSTERHUNTER_BODY_NAME": "<color=#D52261>Hunter</color>",
+ 	 "ROB_MONSTERHUNTER_BODY_DESCRIPTION": "<color=#D52261>Hunter</color> is a heavy bruiser with a massive greatsword excelling at explosive force.<color=#CCD3E0>\n\n< ! > Lion's Maw can cleave through hordes with ease.\n\n< ! > Savage Lash grants bonus armor while charging.\n\n< ! > Use Blast Dash to initiate a fight from a distance or escape a bad situation.\n\n< ! > Use Moonbreaker to reset your Savage Lash and dump out a ton of damage in a short time.",
+ 	 "ROB_MONSTERHUNTER_BODY_SUBTITLE": "Third-Rate and Clumsy",
+ 	 "ROB_MONSTERHUNTER_BODY_LORE": "<color=#F1EBAA>Let's rock with our cocks.</color>",
+ 	 "ROB_MONSTERHUNTER_BODY_OUTRO_FLAVOR": "..and so he left.",
+ 	 "ROB_MONSTERHUNTER_BODY_OUTRO_FAILURE": "..and so he vanished.",
+
+ 	 "ROB_MONSTERHUNTER_BODY_DEFAULT_SKIN_NAME": "<color=#F1EBAA>Default</color>",
+ 	 "ROB_MONSTERHUNTER_BODY_HYPER_SKIN_NAME": "<color=#A556FF>John HYPERCUT</color>",
+ 	 "ROB_MONSTERHUNTER_BODY_BERSERK_SKIN_NAME": "<color=#A556FF>Berserker</color>",
+
+ 	 "ROB_MONSTERHUNTER_BODY_DEFAULT_SKIN_DESC": "This survivor's default skin.",
+ 	 "ROB_MONSTERHUNTER_BODY_HYPER_SKIN_DESC": "Wishlist <color=#A556FF>HYPERCUT</color>",
+ 	 "ROB_MONSTERHUNTER_BODY_BERSERK_SKIN_DESC": "",
+
+     "ROB_MONSTERHUNTER_BODY_PASSIVE_NAME": "<color=#F1EBAA>Latent Power</color>",
+     "ROB_MONSTERHUNTER_BODY_PASSIVE_DESCRIPTION": "<color=#B70027>Dante</color> has access to several <style=cIsDamage>unique abilities</style>. <style=cIsUtility>Hover for more information.</style>",
+     "ROB_MONSTERHUNTER_BODY_CONFIRM_NAME": "Confirm",
+ 	 "ROB_MONSTERHUNTER_BODY_CONFIRM_DESCRIPTION": "Proceed with the current skill.",
+ 	 "ROB_MONSTERHUNTER_BODY_CANCEL_NAME": "Cancel",
+ 	 "ROB_MONSTERHUNTER_BODY_CANCEL_DESCRIPTION": "Cancel the current skill.",
+
+ 	 "ROB_MONSTERHUNTER_BODY_PRIMARY_NAME": "<color=#F1EBAA>Lion's Maw</color>",
+ 	 "ROB_MONSTERHUNTER_BODY_PRIMARY_DESCRIPTION": "Swing in a <style=cIsDamage>wide arc</style> for <style=cIsDamage>340% damage</style>.",
+
+ 	 "ROB_MONSTERHUNTER_BODY_SECONDARY_NAME": "<color=#F1EBAA>Savage Lash</color>",
+ 	 "ROB_MONSTERHUNTER_BODY_SECONDARY_DESCRIPTION": "<style=cIsDamage>Mighty.</style> <style=cIsUtility>Charge</style> an <style=cIsUtility>overhead slash</style> for <style=cIsDamage>700-2100% damage</color>. Damage is <style=cIsHealth>halved</style> but <style=cIsUtility>charges faster</style> while airborne.",
+
+	 "ROB_MONSTERHUNTER_BODY_TACKLE_NAME": "<color=#F1EBAA>Blast Dash</color>",
+	 "ROB_MONSTERHUNTER_BODY_TACKLE_DESCRIPTION": "<style=cIsUtility>Charge up</style>, then <style=cIsUtility>launch</style> yourself. On impact, deal <style=cIsDamage>50-200% damage</style>, <style=cIsUtility>stun</style>, <style=cIsDamage>refund</style> half the <style=cIsUtility>cooldown</style> and <style=cIsDamage>Boost</style> your next <style=cIsDamage>Charge Slash</style>.",
+
+	 "ROB_MONSTERHUNTER_BODY_MOONBREAKER_NAME": "<color=#F1EBAA>Moonbreaker</color>",
+	 "ROB_MONSTERHUNTER_BODY_MOONBREAKER_DESCRIPTION": "<style=cIsUtility>Leap</style> into the air, then swing for <style=cIsDamage>3x350% damage.</style> On hit, <style=cIsDamage>Refresh</style> your <style=cIsDamage>secondary skill</style>.",
+
+	 "ROB_MONSTERHUNTER_BODY_SPECIAL_SCEPTER_NAME": "<color=#A556FF>Perfect Judgement</color>",
+	 "ROB_DMONSTERHUNTER_BODY_SPECIAL_SCEPTER_DESCRIPTION": "Unleash <style=cIsDamage>all of your power</style> at once, bathing nearby enemies in <style=cIsDamage>lethal damage</style>. <style=cIsHealth>Expends all of your SDT Gauge.</style>\n<color=#d299ff>SCEPTER: Ravage your foes with summoned swords while active.</color>",
+
+	 "KEYWORD_MIGHTY": "<style=cKeywordName>Mighty</style><style=cSub><style=cIsDamage>Damage</style> scales with <style=cIsHealth>bonus health</style>.",
+	 }
+}
