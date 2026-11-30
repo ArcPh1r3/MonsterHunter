@@ -835,7 +835,7 @@ namespace MonsterHunter.Content.Survivors
         {
             if (damageReport.attackerBody && damageReport.attackerMaster && damageReport.victim)
             {
-                if (Modules.Helpers.isMonsterHunterInPlay && damageReport.attackerBody.isChampion)
+                if (Modules.Helpers.isMonsterHunterInPlay && damageReport.victimBody.isChampion)
                 {
                     // ough
                     Vector3 position = Vector3.zero;
@@ -844,11 +844,17 @@ namespace MonsterHunter.Content.Survivors
                     {
                         position = damageReport.victim.transform.position;
                     }
-                    PickupDropletController.CreatePickupDroplet(PickupCatalog.FindPickupIndex(MonsterHunter.monsterPartItem.itemIndex),
-                        position + Vector3.up,
-                        new Vector3(UnityEngine.Random.Range(-4f, 4f), UnityEngine.Random.Range(8f, 12f), UnityEngine.Random.Range(-4f, 4f)));
+                    TryDropPart(damageReport.victimBody, position);
+
                 }
             }
+        }
+
+        public static void TryDropPart(CharacterBody characterBody, Vector3 position)
+        {
+            PickupDropletController.CreatePickupDroplet(PickupCatalog.FindPickupIndex(MonsterHunter.monsterPartItem.itemIndex),
+                position + Vector3.up,
+                new Vector3(UnityEngine.Random.Range(-4f, 4f), UnityEngine.Random.Range(8f, 12f), UnityEngine.Random.Range(-4f, 4f)));
         }
 
         private static void BaseMainMenuScreen_Awake(On.RoR2.UI.MainMenu.BaseMainMenuScreen.orig_Awake orig, RoR2.UI.MainMenu.BaseMainMenuScreen self)
