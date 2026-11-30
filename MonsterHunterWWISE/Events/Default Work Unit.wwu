@@ -302,6 +302,50 @@
 								</Action>
 							</ChildrenList>
 						</Event>
+						<Event Name="sfx_heartsteel" ID="{EE5C824E-D81C-4CEE-B174-378B8EE9167C}">
+							<ChildrenList>
+								<Action Name="" ID="{2665A11F-A8D7-4F5A-9781-7E9F2A001461}" ShortID="29781378">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="heartsteel" ID="{13BD5794-45CD-4CD8-A2BB-99B4C4CE1FBC}" WorkUnitID="{FE3FA7C5-9E89-40FE-8C7C-97CE0994E519}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="sfx_mh_itemget" ID="{558A1EFD-F5CE-4B91-97E3-498B57686E9A}">
+							<ChildrenList>
+								<Action Name="" ID="{49C39CD8-8C03-40D5-BB22-4C443BFB353B}" ShortID="609473031">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="sfx_mh_itemget" ID="{5985BF4A-0025-4F25-8053-11949BC6391D}" WorkUnitID="{FE3FA7C5-9E89-40FE-8C7C-97CE0994E519}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="sfx_mh_passive_heal" ID="{C7BA2E48-5C9A-4F42-ABDC-3E665E2A3BF5}">
+							<ChildrenList>
+								<Action Name="" ID="{9DF22C7B-939E-4DDD-B4AE-8EAE826E231C}" ShortID="367599020">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="sfx_mh_passiveheal" ID="{8039F9D8-0D87-4B4F-A685-B71DF82F8F8E}" WorkUnitID="{FE3FA7C5-9E89-40FE-8C7C-97CE0994E519}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="sfx_mh_passive_ready" ID="{523845E0-48F8-4389-87E5-EBDF8E8CA97E}">
+							<ChildrenList>
+								<Action Name="" ID="{C36F8ABF-5595-4F06-943D-8BC6A44C2E57}" ShortID="217307294">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="passiveready" ID="{F8D9B3C8-863F-4FF6-AA9E-45CDBED18563}" WorkUnitID="{FE3FA7C5-9E89-40FE-8C7C-97CE0994E519}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
 					</ChildrenList>
 				</Folder>
 			</ChildrenList>

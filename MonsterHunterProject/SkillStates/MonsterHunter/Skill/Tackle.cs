@@ -11,7 +11,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Skill
     {
         public float charge;
 
-        public float maxSpeed = 7f;
+        public float maxSpeed = 8f;
         public float minSpeed = 3f;
         public float minDamage = 0.5f;
         public float maxDamage = 2f;

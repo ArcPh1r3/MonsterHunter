@@ -63,7 +63,8 @@ namespace MonsterHunter
             Modules.Projectiles.RegisterProjectiles();
             new Modules.LanguageTokens();
 
-            //NetworkingAPI.RegisterMessageType<Content.Components.SyncGainGauge>();
+            NetworkingAPI.RegisterMessageType<Content.Components.SyncMonsterPartPickup>();
+            NetworkingAPI.RegisterMessageType<Content.Components.SyncItemPickupNotification>();
 
             //devilArmTier = (ItemTierDef)ScriptableObject.CreateInstance<ItemTierDef
             /*Content.Survivors.MonsterHunter.devilArmTier = ItemTierDef.Instantiate(Addressables.LoadAssetAsync<ItemTierDef>("RoR2/Base/Common/BossTierDef.asset").WaitForCompletion());

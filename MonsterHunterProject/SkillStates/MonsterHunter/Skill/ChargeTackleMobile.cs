@@ -48,6 +48,8 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Skill
                 temporaryOverlay.alphaCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
                 temporaryOverlay.animateShaderAlpha = true;
             }*/
+
+            this.characterBody._defaultCrosshairPrefab = Modules.MonsterHunterAssets.tackleCrosshairPrefab;
         }
 
         public override void OnExit()
@@ -57,6 +59,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Skill
             this.characterMotor.mass *= 0.01f;
             if (NetworkServer.active) this.characterBody.RemoveBuff(RoR2Content.Buffs.ArmorBoost);
             if (this.chargeEffectInstance) Destroy(this.chargeEffectInstance);
+            this.characterBody._defaultCrosshairPrefab = Modules.MonsterHunterAssets.crosshairPrefab;
             AkSoundEngine.StopPlayingID(this.playID);
         }
 
@@ -67,6 +70,8 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Skill
             this.characterBody.outOfCombatStopwatch = 0f;
             this.characterBody.isSprinting = false;
             this.StartAimMode(0.1f);
+
+            this.monsterHunter.storedChargeValue = Mathf.Clamp01(Util.Remap(this.stopwatch, 0f, this.duration, 0f, 1f));
 
             if (!this.charged) this.characterMotor.moveDirection *= 0.75f;
             else this.characterMotor.moveDirection *= 0.5f;

@@ -63,7 +63,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             }
 
             // for every 1% of basemaxhealth in bonus health, add 1% to the damage
-            float baseHealth = this.characterBody.baseMaxHealth + (this.characterBody.levelMaxHealth * this.characterBody.level);
+            float baseHealth = this.characterBody.baseMaxHealth + (this.characterBody.levelMaxHealth * (this.characterBody.level - 1));
             float bonusHealth = this.healthComponent.fullCombinedHealth - baseHealth;
             float bonusHealthMultiplier = 1f;
             if (baseHealth > 0f && bonusHealth > 0f)
@@ -94,7 +94,13 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 
             if (base.fixedAge >= (0.95f * this.duration))
             {
-                if (base.isAuthority) this.attack.Fire();
+                if (base.isAuthority)
+                {
+                    if (this.attack.Fire())
+                    {
+                        this.monsterHunter.gritHandler.TryProc();
+                    }
+                }
             }
 
             if (base.isAuthority && base.fixedAge >= this.duration)

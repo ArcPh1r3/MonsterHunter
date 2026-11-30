@@ -1,15 +1,16 @@
-﻿using R2API;
-using UnityEngine;
-using UnityEngine.Networking;
+﻿using MonsterHunter.Content.Components;
+using R2API;
 using RoR2;
-using System.Collections.Generic;
-using UnityEngine.AddressableAssets;
-using UnityEngine.Rendering.PostProcessing;
-using ThreeEyedGames;
-using RoR2.UI;
-using UnityEngine.UI;
-using MonsterHunter.Content.Components;
 using RoR2.Orbs;
+using RoR2.UI;
+using System.Collections.Generic;
+using ThreeEyedGames;
+using TMPro;
+using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.Networking;
+using UnityEngine.Rendering.PostProcessing;
+using UnityEngine.UI;
 
 namespace MonsterHunter.Modules
 {
@@ -19,6 +20,8 @@ namespace MonsterHunter.Modules
 
         public static AssetBundle mainAssetBundle;
 
+        public static TMP_FontAsset hgFont;
+
         internal static Shader hotpoo = Resources.Load<Shader>("Shaders/Deferred/HGStandard");
         internal static Material commandoMat;
 
@@ -26,6 +29,9 @@ namespace MonsterHunter.Modules
         internal static List<NetworkSoundEventDef> networkSoundEventDefs = new List<NetworkSoundEventDef>();
 
         internal static GameObject crosshairPrefab;
+        internal static GameObject tackleCrosshairPrefab;
+
+        public static GameObject itemGainedOrb;
 
         internal static GameObject swingEffect;
         internal static GameObject critSwingEffect;
@@ -39,6 +45,8 @@ namespace MonsterHunter.Modules
         internal static GameObject redSlashImpactEffect;
         internal static GameObject finisherImpactEffect;
         internal static GameObject kickImpactEffect;
+
+        internal static GameObject whirlwindEffect;
 
         public static GameObject groundPunchEffectPrefab;
         public static GameObject groundPunchHeavyEffectPrefab;
@@ -68,10 +76,33 @@ namespace MonsterHunter.Modules
 
             Modules.Config.InitROO(MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texMonsterHunterIcon"), " AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHHHHHHHHHHHHHHHHHHHHHHHHH");
 
+            hgFont = Addressables.LoadAssetAsync<TMP_FontAsset>("RoR2/Base/Common/Fonts/Bombardier/tmpBombDropshadow.asset").WaitForCompletion();
+
             //
 
             crosshairPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/UI/SimpleDotCrosshair.prefab").WaitForCompletion().InstantiateClone("RobMonsterHunterCrosshair", false);
             //crosshairPrefab.GetComponent<RawImage>().enabled = false;
+
+            //
+
+            tackleCrosshairPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Toolbot/ToolbotDualWieldCrosshair.prefab").WaitForCompletion().InstantiateClone("RobMonsterHunterTackleCrosshair", false);
+            //crosshairPrefab.GetComponent<RawImage>().enabled = false;
+
+            tackleCrosshairPrefab.transform.Find("StockCountHolder, Primary").gameObject.SetActive(false);
+            tackleCrosshairPrefab.transform.Find("StockCountHolder, Secondary").gameObject.SetActive(false);
+            tackleCrosshairPrefab.transform.Find("Box").gameObject.SetActive(false);
+
+            GameObject tackleGauge = GameObject.Instantiate(mainAssetBundle.LoadAsset<GameObject>("RobTackleGauge"));
+            tackleGauge.transform.parent = tackleCrosshairPrefab.transform;
+            tackleGauge.transform.localPosition = new Vector3(-100f, 0f, 0f);
+            tackleGauge.transform.localScale = Vector3.one * 1.5f;
+            tackleGauge.AddComponent<Content.Components.UI.TackleGauge>();
+
+            //
+
+            itemGainedOrb = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Common/VFX/ItemTakenOrbEffect.prefab").WaitForCompletion().InstantiateClone("RobMonsterHunterItemGainedOrb", false);
+
+            AddNewEffectDef(itemGainedOrb, "sfx_mh_itemget");
 
             //
 
@@ -338,6 +369,11 @@ namespace MonsterHunter.Modules
             AddNewEffectDef(kickImpactEffect);
 
             //
+
+            whirlwindEffect = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Merc/MercSwordSlashWhirlwind.prefab").WaitForCompletion().InstantiateClone("RobMonsterHunterWhirlwindEffect", false);
+
+            whirlwindEffect.transform.GetChild(0).GetComponent<ParticleSystemRenderer>().material = critSwingMat;
+            //breakdanceEffect.transform.GetChild(0).localScale = new Vector3(0.85f, 0.85f, 1f);
 
             //
 

@@ -122,6 +122,22 @@ namespace MonsterHunter.Modules
             EffectManager.SpawnEffect(effectPrefab, effectData, true);
         }
 
+        [Server]
+        public static void CreateItemGainedOrb(Vector3 effectOrigin, GameObject targetObject, ItemIndex itemIndex)
+        {
+            if (!NetworkServer.active) return;
+
+            GameObject effectPrefab = Modules.MonsterHunterAssets.itemGainedOrb;
+            EffectData effectData = new EffectData
+            {
+                origin = effectOrigin,
+                genericFloat = 1f,
+                genericUInt = (uint)(itemIndex + 1)
+            };
+            effectData.SetChildLocatorTransformReference(targetObject, 0);
+            EffectManager.SpawnEffect(effectPrefab, effectData, true);
+        }
+
         internal static bool isSimulacrum
         {
             get

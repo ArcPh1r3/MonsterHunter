@@ -84,7 +84,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             }
 
             // for every 1% of basemaxhealth in bonus health, add 1% to the damage
-            float baseHealth = this.characterBody.baseMaxHealth + (this.characterBody.levelMaxHealth * this.characterBody.level);
+            float baseHealth = this.characterBody.baseMaxHealth + (this.characterBody.levelMaxHealth * (this.characterBody.level - 1));
             float bonusHealth = this.healthComponent.fullCombinedHealth - baseHealth;
             float bonusHealthMultiplier = 1f;
             if (baseHealth > 0f && bonusHealth > 0f)
@@ -141,6 +141,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                     {
                         this.hasHit = true;
                         //if (base.skillLocator.utility.skillDef.skillNameToken == "PALADIN_UTILITY_DASH_NAME") base.skillLocator.utility.RunRecharge(1f);
+                        this.monsterHunter.gritHandler.TryProc();
                     }
                 }
             }

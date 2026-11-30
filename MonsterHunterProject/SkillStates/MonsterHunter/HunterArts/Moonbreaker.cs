@@ -150,6 +150,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.HunterArts
 
                 GameObject fx = Modules.MonsterHunterAssets.swingEffect;
                 if (this.attack.isCrit) fx = Modules.MonsterHunterAssets.critSwingEffect;
+                fx = Modules.MonsterHunterAssets.whirlwindEffect;
                 string muzzleString = "Swing3Muzzle";
 
                 Transform muzzleTransform = this.FindModelChild(muzzleString);

@@ -3,7 +3,7 @@
 	<UserProjectSettingsInfo>
 		<UserProjectSettings Name="" ID="{0129D82E-7498-4EA5-91B9-51AB8740001A}">
 			<PropertyList>
-				<Property Name="AudioFilesImporter\Path" Type="string" Value="C:\Users\rseid\Desktop\MotherFUCKER\sfx\dante\6\"/>
+				<Property Name="AudioFilesImporter\Path" Type="string" Value="C:\Users\rseid\Desktop\MotherFUCKER\sfx\mh\"/>
 				<Property Name="Event Action List\{01D57C43-B681-4B17-8550-8C4FF6D5B417}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{032448B2-1944-43AF-980A-3157A0EE6761}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{050FAC70-6D63-437A-91E8-65F8300947E8}\x64_Expand States" Type="string" Value=""/>
@@ -71,9 +71,11 @@
 				<Property Name="Event Action List\{5081911F-6D95-490B-B821-AEE12A9D645E}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{50B2196F-35A7-4796-89F5-488D2297414B}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{521D4B3C-1C00-4F45-9A00-8F2B013F7959}\x64_Expand States" Type="string" Value=""/>
+				<Property Name="Event Action List\{523845E0-48F8-4389-87E5-EBDF8E8CA97E}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{530E0453-163A-4BEC-8E1C-2E02869D0D3F}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{539540DB-62D6-433E-8408-7AAF636D6AEF}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{53D6F68A-5BAD-4B3A-8B5B-64CADF9B14A2}\x64_Expand States" Type="string" Value=""/>
+				<Property Name="Event Action List\{558A1EFD-F5CE-4B91-97E3-498B57686E9A}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{55F4E2C0-FB32-49F2-851A-275C48C69C1E}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{57703048-6414-40A6-80A5-CEFBCC4690B9}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{5B946F36-79CA-4EBF-8F0B-537C83E31680}\x64_Expand States" Type="string" Value=""/>
@@ -149,6 +151,7 @@
 				<Property Name="Event Action List\{C34E4A07-CD36-4AE3-896A-7BBA2FEF96EF}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{C3677D80-3F63-49C6-8ADE-BEC602367221}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{C7B2F948-3999-43C8-B588-4DF34033755F}\x64_Expand States" Type="string" Value=""/>
+				<Property Name="Event Action List\{C7BA2E48-5C9A-4F42-ABDC-3E665E2A3BF5}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{C8ED341E-09F4-4B8A-A9DD-CB6F00AB1DAC}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{CB571EE2-316E-452D-BE8E-92F5C5EA9832}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{CC876CD1-D642-42FB-80FF-5AA3C13DE3AF}\x64_Expand States" Type="string" Value=""/>
@@ -184,6 +187,7 @@
 				<Property Name="Event Action List\{EB2EFD32-FE29-44DD-BF19-A8A9D1BD716F}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{ECDACC84-198B-4454-B518-4BEFE16EC383}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{EE2E31F5-9C1C-41EB-89BA-2803C1417E32}\x64_Expand States" Type="string" Value=""/>
+				<Property Name="Event Action List\{EE5C824E-D81C-4CEE-B174-378B8EE9167C}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{EE6AA39A-88EF-4630-9C97-E19D38EAE68F}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{EF63F920-DFED-4CC8-903F-D3B0DAC8C756}\x64_Expand States" Type="string" Value=""/>
 				<Property Name="Event Action List\{F040CB9B-94B7-45D5-9A41-53B7B0C16B0A}\x64_Expand States" Type="string" Value=""/>
@@ -232,9 +236,9 @@
 				<Property Name="ObjectTabPanel\x64_CurrentObjects_{618C1FF9-37D4-45A7-AF0A-E2D511E44707}" Type="string" Value=""/>
 				<Property Name="ObjectTabPanel\x64_CurrentObjects_{826CEF9F-ACB3-45D2-8319-9C9994E4CA5C}" Type="string" Value=""/>
 				<Property Name="ObjectTabPanel\x64_CurrentObjects_{A45AAC64-78D1-46A7-88FA-F242B38651B4}" Type="string" Value=""/>
-				<Property Name="ObjectTabPanel\x64_CurrentObjects_{D5805147-985E-4C5B-B817-369AF1B7184D}" Type="string" Value="ewBCAEMARgAxADgARABCADgALQA3AEIAMQBFAC0ANAA4ADUARgAtAEEARQA5ADYALQAzAEUAMQBDADYANQAzADMARAAyADYAQwB9AAAAAQF7ADcAMQAwADcAQwBFADYANAAtAEUAOAAwADAALQA0AEUAOQA1AC0AQQA0ADgANgAtADIANgAyAEUAMwBGAEIAMQA5ADQARAAxAH0AAAABAXsAMABBADcANgAxADUANgA4AC0AOABGAEUARAAtADQARQAxADkALQA4ADIANQBDAC0AMgA4AEMAOABDAEMANgA4ADMARAAxAEUAfQAAAAEBewA5ADYAQwAxADkARgBBADQALQAzAEQANwAyAC0ANABDAEMAOQAtADgAOQA0ADgALQA4ADQAMABBAEYANgAyADQAMwA2ADgARQB9AAAAAQF7ADgANwAyADgAOQAxADMAOQAtAEIARABBAEMALQA0ADQANAA2AC0AQQBDAEMAQgAtADkAMgBDADYAOAA4AEUARQBFAEQAMwAyAH0AAAABAXsANABBADAAMABGADIAOAAyAC0ARgA0ADAANQAtADQAMAA2AEUALQBCADkAMwBGAC0AOQBDADEANgBEADYANwBDAEQARQBEADYAfQAAAAEBewAzAEIANAA2ADYARQAzADMALQA2ADgANABBAC0ANAA1AEYAOQAtAEIAOABFAEUALQA3ADgARgA3AEQAQwA4ADMARAAwAEUAOQB9AAAAAQF7ADAANQBFADIANgAzADUAMgAtADIANQBEADkALQA0AEEARAAwAC0AOAA1ADgAOQAtAEIARQAxADcANgA5AEIARAAyADgARAA0AH0AAAABAXsARAA3ADcAQwA1AEQANAA5AC0ANQA3AEMAMwAtADQARQA5AEQALQBBADcANAA0AC0AMwAzAEMANgAwAEEAQwA3ADEANwAwADAAfQAAAAAB"/>
+				<Property Name="ObjectTabPanel\x64_CurrentObjects_{D5805147-985E-4C5B-B817-369AF1B7184D}" Type="string" Value="ewBCAEMARgAxADgARABCADgALQA3AEIAMQBFAC0ANAA4ADUARgAtAEEARQA5ADYALQAzAEUAMQBDADYANQAzADMARAAyADYAQwB9AAAAAQF7ADcAMQAwADcAQwBFADYANAAtAEUAOAAwADAALQA0AEUAOQA1AC0AQQA0ADgANgAtADIANgAyAEUAMwBGAEIAMQA5ADQARAAxAH0AAAABAXsAMABBADcANgAxADUANgA4AC0AOABGAEUARAAtADQARQAxADkALQA4ADIANQBDAC0AMgA4AEMAOABDAEMANgA4ADMARAAxAEUAfQAAAAEBewA5ADYAQwAxADkARgBBADQALQAzAEQANwAyAC0ANABDAEMAOQAtADgAOQA0ADgALQA4ADQAMABBAEYANgAyADQAMwA2ADgARQB9AAAAAQF7ADgANwAyADgAOQAxADMAOQAtAEIARABBAEMALQA0ADQANAA2AC0AQQBDAEMAQgAtADkAMgBDADYAOAA4AEUARQBFAEQAMwAyAH0AAAABAXsANABBADAAMABGADIAOAAyAC0ARgA0ADAANQAtADQAMAA2AEUALQBCADkAMwBGAC0AOQBDADEANgBEADYANwBDAEQARQBEADYAfQAAAAEBewAzAEIANAA2ADYARQAzADMALQA2ADgANABBAC0ANAA1AEYAOQAtAEIAOABFAEUALQA3ADgARgA3AEQAQwA4ADMARAAwAEUAOQB9AAAAAQF7ADAANQBFADIANgAzADUAMgAtADIANQBEADkALQA0AEEARAAwAC0AOAA1ADgAOQAtAEIARQAxADcANgA5AEIARAAyADgARAA0AH0AAAABAXsANQAyADMAOAA0ADUARQAwAC0ANAA4AEYAOAAtADQAMwA4ADkALQA4ADcARQA1AC0ARQBCAEQARgA4AEUAOABDAEEAOQA3AEUAfQAAAAAB"/>
 				<Property Name="ObjectTabPanel\x64_CurrentObjects_{FB6925F8-3EDD-42F1-B446-654A30D756CF}" Type="string" Value=""/>
-				<Property Name="ProjectExplorer\AudioSelectionChannel1\ProjectExplorer2LastScrollState" Type="int32" Value="3"/>
+				<Property Name="ProjectExplorer\AudioSelectionChannel1\ProjectExplorer2LastScrollState" Type="int32" Value="6"/>
 				<Property Name="ProjectExplorer\AudioSelectionChannel1\x64_ProjectExplorer2LastExpandedState" Type="string" Value="iC8JJ1oiVBFnJcijTz1EgnqsnMoJj+xAtMlWf7sWayDq2ogjdZfGRqLtxSIqOXdW86ChkkdwZUGVrtXPzDCuYfi7p17AZFBKiCGgfoviHWjFpz/+iZ7+QIx8l84JlOUZGAD7j2+4HUSOTN4KvbRLNIPUGsPAG51HqDI6HxUcNblXj9HzLFcuQ50aP/+y4KX7UmPiBdkl0EqFib4Xab0o1I7ORgXUWTNNq9+5P2Nub2Jm0/5JMLWoQpk7kkhzqrcH"/>
 				<Property Name="ProjectExplorer\AudioSelectionChannel2\ProjectExplorer2LastScrollState" Type="int32" Value="0"/>
 				<Property Name="ProjectExplorer\AudioSelectionChannel2\x64_ProjectExplorer2LastExpandedState" Type="string" Value="iC8JJ1oiVBFnJcijTz1EguraiCN1l8ZGou3FIio5d1b4u6dewGRQSoghoH6L4h1oZtP+STC1qEKZO5JIc6q3Bw=="/>
@@ -251,7 +255,7 @@
 				<Property Name="ProjectExplorer\QueriesSelectionChannel2\ProjectExplorer2LastScrollState" Type="int32" Value="0"/>
 				<Property Name="ProjectExplorer\QueriesSelectionChannel2\x64_ProjectExplorer2LastExpandedState" Type="string" Value="4y3sI9g+gkusmZLiXy5Maw=="/>
 				<Property Name="ProjectExplorer\SelectionChannel1\CurrentSearch" Type="string" Value=""/>
-				<Property Name="ProjectExplorer\SelectionChannel1\CurrentTab" Type="int32" Value="1"/>
+				<Property Name="ProjectExplorer\SelectionChannel1\CurrentTab" Type="int32" Value="2"/>
 				<Property Name="ProjectExplorer\SelectionChannel2\CurrentSearch" Type="string" Value=""/>
 				<Property Name="ProjectExplorer\SelectionChannel2\CurrentTab" Type="int32" Value="0"/>
 				<Property Name="ProjectExplorer\SessionsSelectionChannel1\ProjectExplorer2LastScrollState" Type="int32" Value="0"/>

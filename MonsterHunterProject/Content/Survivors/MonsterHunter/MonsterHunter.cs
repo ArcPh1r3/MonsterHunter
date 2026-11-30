@@ -98,6 +98,7 @@ namespace MonsterHunter.Content.Survivors
         internal static GameObject monsterPartPickupInteractable;
         internal static ItemDef monsterPartItem;
         public static List<ItemDef> logbookBlacklist = new List<ItemDef>();
+        public static List<ItemDef> discoveredItems = new List<ItemDef>();
 
         public const string bodyNameToken = "ROB_MONSTERHUNTER_BODY_NAME";
 
@@ -148,10 +149,10 @@ namespace MonsterHunter.Content.Survivors
         {
             monsterPartItem = ItemDef.Instantiate(Addressables.LoadAssetAsync<ItemDef>("RoR2/Base/ArtifactKey/ArtifactKey.asset").WaitForCompletion());
             monsterPartItem.name = "RobMonsterHunterPart";
-            monsterPartItem.nameToken = "ROB_HUNK_AMMOITEM_NAME";
-            monsterPartItem.descriptionToken = "ROB_HUNK_AMMOITEM_DESC";
-            monsterPartItem.pickupToken = "ROB_HUNK_AMMOITEM_DESC";
-            monsterPartItem.loreToken = "ROB_HUNK_AMMOITEM_DESC";
+            monsterPartItem.nameToken = "Beetle Carapace";
+            monsterPartItem.descriptionToken = "Beetle Queen material.";
+            monsterPartItem.pickupToken = "Beetle Queen material.";
+            monsterPartItem.loreToken = "";
             monsterPartItem.canRemove = false;
             monsterPartItem.hidden = true;
             monsterPartItem.requiredExpansion = null;
@@ -165,6 +166,7 @@ namespace MonsterHunter.Content.Survivors
                 ItemTag.WorldUnique
             };
             monsterPartItem.unlockableDef = null;
+            monsterPartItem.pickupIconSprite = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texQueenIcon");
 
             logbookBlacklist.Add(monsterPartItem);
 
@@ -513,11 +515,11 @@ namespace MonsterHunter.Content.Survivors
 
             SkillLocator skillLocator = prefab.GetComponent<SkillLocator>();
 
-            skillLocator.passiveSkill.enabled = false;
+            skillLocator.passiveSkill.enabled = true;
             skillLocator.passiveSkill.skillNameToken = "ROB_MONSTERHUNTER_BODY_PASSIVE_NAME";
             skillLocator.passiveSkill.skillDescriptionToken = "ROB_MONSTERHUNTER_BODY_PASSIVE_DESCRIPTION";
             skillLocator.passiveSkill.icon = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texPassiveIcon");
-            skillLocator.passiveSkill.keywordToken = "KEYWORD_SONOFSPARDA";
+            skillLocator.passiveSkill.keywordToken = "";
 
             #region Generic
             /*confirmSkillDef = Modules.Skills.CreateSkillDef(new SkillDefInfo
@@ -701,7 +703,6 @@ namespace MonsterHunter.Content.Survivors
             List<SkinDef> skins = new List<SkinDef>();
 
             #region DefaultSkin
-
             SkinDef defaultSkin = Modules.Skins.NewSkinDef(model,
                 "ROB_MONSTERHUNTER_BODY_DEFAULT_SKIN_NAME",
                 Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texDefaultSkin"),
@@ -709,8 +710,8 @@ namespace MonsterHunter.Content.Survivors
 
             skins.Add(defaultSkin);
             #endregion
-            #region HyperSkin
 
+            #region HyperSkin
             SkinDef hyperSkin = Modules.Skins.NewSkinDef(model,
                 "ROB_MONSTERHUNTER_BODY_HYPER_SKIN_NAME",
                 Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texDefaultSkin"),
@@ -731,6 +732,26 @@ namespace MonsterHunter.Content.Survivors
             skins.Add(hyperSkin);
             #endregion
 
+            #region BerserkSkin
+            SkinDef berserkSkin = Modules.Skins.NewSkinDef(model,
+                "ROB_MONSTERHUNTER_BODY_BERSERK_SKIN_NAME",
+                Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texDefaultSkin"),
+                defaultRenderers);
+
+            berserkSkin.skinDefParams.meshReplacements = new SkinDefParams.MeshReplacement[]
+            {
+                new SkinDefParams.MeshReplacement
+                {
+                    mesh = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Mesh>("meshBerserker"),
+                    renderer = mainRenderer,
+                }
+            };
+
+            Material berserkMat = Modules.MonsterHunterAssets.CreateMaterial("matBerserker", 10f, Color.white);
+            berserkSkin.skinDefParams.rendererInfos[0].defaultMaterial = berserkMat;
+
+            skins.Add(berserkSkin);
+            #endregion
 
             skinController.skins = skins.ToArray();
         }
@@ -761,9 +782,26 @@ namespace MonsterHunter.Content.Survivors
             // monster part drops
             RoR2.GlobalEventManager.onCharacterDeathGlobal += GlobalEventManager_onCharacterDeathGlobal;
 
+            // m2 tooltip
+            //On.RoR2.UI.TooltipProvider.OnUpdateSelected += TooltipProvider_OnUpdateSelected;
+            // do it on hud init instead
+
             // monster part pickups
             On.RoR2.PickupDropletController.OnCollisionEnter += PickupDropletController_OnCollisionEnter;
+
+            On.RoR2.Run.Start += Run_Start;
         }
+
+        private static void Run_Start(On.RoR2.Run.orig_Start orig, Run self)
+        {
+            MonsterHunter.discoveredItems = new List<ItemDef>();
+            orig(self);
+        }
+
+        /*private static void TooltipProvider_OnUpdateSelected(On.RoR2.UI.TooltipProvider.orig_OnUpdateSelected orig, TooltipProvider self, UnityEngine.EventSystems.BaseEventData eventData)
+        {
+            throw new System.NotImplementedException();
+        }*/
 
         private static void PickupDropletController_OnCollisionEnter(On.RoR2.PickupDropletController.orig_OnCollisionEnter orig, PickupDropletController self, Collision collision)
         {
@@ -797,7 +835,7 @@ namespace MonsterHunter.Content.Survivors
         {
             if (damageReport.attackerBody && damageReport.attackerMaster && damageReport.victim)
             {
-                if (Modules.Helpers.isMonsterHunterInPlay)
+                if (Modules.Helpers.isMonsterHunterInPlay && damageReport.attackerBody.isChampion)
                 {
                     // ough
                     Vector3 position = Vector3.zero;
@@ -834,22 +872,41 @@ namespace MonsterHunter.Content.Survivors
         internal static void HUDSetup(RoR2.UI.HUD hud)
         {
             if (!hud) return;
-            if (!hud.GetComponent<ChildLocator>()) return;
+            ChildLocator childLocator = hud.GetComponent<ChildLocator>();
+            if (!childLocator) return;
 
-            Transform crosshairExtras = hud.GetComponent<ChildLocator>().FindChild("CrosshairExtras");
+            Transform crosshairExtras = childLocator.FindChild("CrosshairExtras");
 
             if (!hud.targetMaster) return;
             if (!hud.targetMaster.bodyPrefab) return;
 
-            if (hud.targetBodyObject)
+            if (hud.targetBodyObject && hud.targetMaster.bodyPrefab == MonsterHunter.characterPrefab)
             {
                 if (!hud.targetMaster.hasAuthority) return;
 
+                // riskui support? ugh
                 /*if (MainPlugin.riskUIInstalled)
                 {
                     RiskUIHudSetup(hud);
                     return;
                 }*/
+                // should be safe enough with the hud stuff this time to not have to do that
+
+                // add m2 scaling
+                Transform skillHolder = childLocator.FindChild("BottomRightCluster");
+                if (skillHolder)
+                {
+                    foreach (SkillIcon skillIcon in skillHolder.GetComponentsInChildren<SkillIcon>())
+                    {
+                        if (skillIcon && skillIcon.targetSkillSlot == SkillSlot.Secondary) // only add it to the secondary skill icon. in the event scaling is added to another slot we can just change this
+                        {
+                            skillIcon.gameObject.AddComponent<Content.Components.UI.ChargeSlashTooltipModifier>().hud = hud;
+                        }
+                    }
+                }
+
+                // part pickups
+                hud.transform.Find("MainContainer/NotificationArea").gameObject.AddComponent<Content.Components.UI.MonsterPartNotificationHandler>();
             }
         }
 

@@ -11,9 +11,9 @@ namespace MonsterHunter.Content.Components
 {
     public sealed class MonsterPartInteraction : NetworkBehaviour, IInteractable, IDisplayNameProvider
     {
-        public string displayNameToken = "rob_monHun_impEye";
+        public string displayNameToken = "rob_monHun_beetleCarapace";
         public string contextToken = "";
-        public string identifier = "rob_monHun_impEye";
+        public string identifier = "rob_monHun_beetleCarapace";
         public GameObject destroyOnOpen;
 
         [SyncVar]
@@ -179,7 +179,7 @@ namespace MonsterHunter.Content.Components
 
     public class MonsterPartOrb : Orb
     {
-        public string identifier = "";
+        public string identifier = "rob_monHun_beetleCarapace";
 
         private MonsterHunterController mh;
 
@@ -197,18 +197,23 @@ namespace MonsterHunter.Content.Components
 
             EffectManager.SpawnEffect(Modules.MonsterHunterAssets.monsterPartOrb, effectData, true);
 
+            Util.PlaySound("sfx_mh_itemget", this.target.gameObject);
+
             HurtBox hurtBox = this.target.GetComponent<HurtBox>();
             if (hurtBox)
             {
                 this.mh = hurtBox.healthComponent.GetComponent<MonsterHunterController>();
             }
+
+            //if (this.mh) Modules.Helpers.CreateItemGainedOrb(this.origin, this.target.gameObject, RoR2Content.Items.ParentEgg.itemIndex);
         }
 
         public override void OnArrival()
         {
             if (this.mh)
             {
-                //this.mh.ServerGetAmmo(this.multiplier);
+                this.mh.ServerGetMonsterPart((int)Modules.PartCatalog.FindPartIndex(this.identifier));
+                //Modules.Helpers.CreateItemGainedOrb(this.mh.characterBody.corePosition, this.mh.characterBody.mainHurtBox.gameObject, RoR2Content.Items.ParentEgg.itemIndex);
             }
         }
     }

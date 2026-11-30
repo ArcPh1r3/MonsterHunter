@@ -21,9 +21,12 @@ namespace MonsterHunter.Content.MonsterParts
         public BaseMonsterPart()
         {
             partIndex = PartCatalog.FindPartIndex(GetType());
+            itemDef = CreateItemDef();
         }
 
         public PartIndex partIndex { get; private set; }
+
+        public static ItemDef itemDef { get; private set; }
 
         private sealed class PartAmount
         {
@@ -35,10 +38,29 @@ namespace MonsterHunter.Content.MonsterParts
         public abstract string xmlKey { get; }
         public abstract Color32 partColor { get; }
         public abstract string partName { get; }
+        public abstract string partDesc { get; }
+        public abstract Sprite partIcon { get; }
 
-        public void Initialize()
+        public virtual void Initialize()
         {
             CreateHUDElement();
+        }
+
+        public virtual ItemDef CreateItemDef()
+        {
+            ItemDef newItemDef = (ItemDef)ScriptableObject.CreateInstance<ItemDef>();
+
+            newItemDef.name = partName;
+            newItemDef.nameToken = partName;
+            newItemDef.descriptionToken = partDesc;
+            // tierdef for notier doesn't exist? i mean it is no tier.. but still
+            //newItemDef._itemTierDef = Addressables.LoadAssetAsync<ItemTierDef>("").WaitForCompletion();
+            newItemDef.pickupIconSprite = partIcon;
+            newItemDef.hidden = true;
+
+            MonsterHunter.Content.Survivors.MonsterHunter.logbookBlacklist.Add(itemDef);
+
+            return newItemDef;
         }
 
         public uint GetAmount(UserProfile profile)

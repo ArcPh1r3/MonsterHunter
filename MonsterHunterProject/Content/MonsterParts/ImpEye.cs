@@ -12,5 +12,7 @@ namespace MonsterHunter.Content.MonsterParts
         public override string xmlKey => "rob_monHun_impEye";
         public override Color32 partColor => new Color32(242, 4, 67, 255);
         public override string partName => "Imp Eye";
+        public override string partDesc => "";
+        public override Sprite partIcon => Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texOverlordIcon");
     }
 }

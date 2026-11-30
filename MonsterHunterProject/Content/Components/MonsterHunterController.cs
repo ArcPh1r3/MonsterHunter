@@ -13,6 +13,9 @@ namespace MonsterHunter.Content.Components
 {
     public class MonsterHunterController : NetworkBehaviour
     {
+        public GritHandler gritHandler { get; private set; }
+
+        public float storedChargeValue = 0f;
         public float fallSpeedModifier = 1.1665f;
         public float slashMovementModifier = 3f;
         public float leapSpeed = 25f;
@@ -58,6 +61,7 @@ namespace MonsterHunter.Content.Components
 
         private void Awake()
         {
+            this.gritHandler = this.gameObject.AddComponent<GritHandler>();
             this.characterBody = this.GetComponent<CharacterBody>();
             this.characterDirection = this.GetComponent<CharacterDirection>();
             this.healthComponent = this.GetComponent<HealthComponent>();
@@ -213,6 +217,20 @@ namespace MonsterHunter.Content.Components
             }
 
             return false;
+        }
+
+        public void ServerGetMonsterPart(int index)
+        {
+            NetworkIdentity identity = this.GetComponent<NetworkIdentity>();
+            if (!identity) return;
+
+            new SyncMonsterPartPickup(identity.netId, index).Send(NetworkDestination.Clients);
+            new SyncItemPickupNotification(identity.netId, (int)MonsterParts.BeetleCarapace.itemDef.itemIndex).Send(NetworkDestination.Clients);
+        }
+
+        public void ClientGetMonsterPart(int index)
+        {
+
         }
     }
 }
