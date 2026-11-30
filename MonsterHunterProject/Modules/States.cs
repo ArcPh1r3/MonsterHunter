@@ -39,6 +39,12 @@ namespace MonsterHunter.Modules
             entityStates.Add(typeof(SkillStates.MonsterHunter.Greatsword.Quickstep));
 
             entityStates.Add(typeof(SkillStates.MonsterHunter.HunterArts.Moonbreaker));
+
+            //swaxe
+            entityStates.Add(typeof(SkillStates.SwaxeHunter.Swaxe.SwaxeAxeCombo));
+            entityStates.Add(typeof(SkillStates.SwaxeHunter.Swaxe.SwaxeAxeSwapToSword));
+            entityStates.Add(typeof(SkillStates.SwaxeHunter.Swaxe.SwaxeSwordCombo));
+            entityStates.Add(typeof(SkillStates.SwaxeHunter.Swaxe.SwaxeSwordSwapToAxe));
         }
 
         internal static void AddSkill(Type t)

@@ -1,0 +1,420 @@
+ManifestFileVersion: 0
+CRC: 650733139
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: d5963f630908dfb1c0d47a0ce4288eb6
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: cb9b0c8b1abaec0ac76acb0d3f9deae8
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: d5963f630908dfb1c0d47a0ce4288eb6
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 23
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 33
+  Script: {instanceID: 0}
+- Class: 43
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 74
+  Script: {instanceID: 0}
+- Class: 90
+  Script: {instanceID: 0}
+- Class: 91
+  Script: {instanceID: 0}
+- Class: 95
+  Script: {instanceID: 0}
+- Class: 108
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 67079b849227b734694872d8810229b8, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+- Class: 128
+  Script: {instanceID: 0}
+- Class: 136
+  Script: {instanceID: 0}
+- Class: 137
+  Script: {instanceID: 0}
+- Class: 198
+  Script: {instanceID: 0}
+- Class: 199
+  Script: {instanceID: 0}
+- Class: 213
+  Script: {instanceID: 0}
+- Class: 222
+  Script: {instanceID: 0}
+- Class: 224
+  Script: {instanceID: 0}
+- Class: 225
+  Script: {instanceID: 0}
+- Class: 319
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers:
+- AssemblyName: Assembly-CSharp
+  ClassName: ChildLocator/NameTransformPair
+- AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.FaceInfo_Legacy
+- AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.FontAssetCreationSettings
+- AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.KerningTable
+- AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.TMP_Character
+- AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.TMP_FontFeatureTable
+- AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.TMP_FontWeightPair
+- AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.TMP_GlyphAdjustmentRecord
+- AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.TMP_GlyphPairAdjustmentRecord
+- AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.TMP_GlyphValueRecord
+- AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.VertexGradient
+- AssemblyName: UnityEngine.CoreModule
+  ClassName: UnityEngine.Events.PersistentCallGroup
+- AssemblyName: UnityEngine.TextCoreFontEngineModule
+  ClassName: UnityEngine.TextCore.FaceInfo
+- AssemblyName: UnityEngine.TextCoreFontEngineModule
+  ClassName: UnityEngine.TextCore.Glyph
+- AssemblyName: UnityEngine.TextCoreFontEngineModule
+  ClassName: UnityEngine.TextCore.GlyphMetrics
+- AssemblyName: UnityEngine.TextCoreFontEngineModule
+  ClassName: UnityEngine.TextCore.GlyphRect
+- AssemblyName: UnityEngine.UI
+  ClassName: UnityEngine.UI.MaskableGraphic/CullStateChangedEvent
+Assets:
+- Assets/MonsterHunter/FBX/old/Animations/Greatshield/Descend.anim
+- Assets/MonsterHunter/Textures/texDSDHeight.png
+- Assets/MonsterHunter/VFX/texGroundSlashDecal.png
+- Assets/MonsterHunter/VFX/texRedSlashKatana.png
+- Assets/MonsterHunter/Icons/Body/texMonsterHunterIcon.png
+- Assets/MonsterHunter/FBX/old/Animations/Default/CSSIdle.anim
+- Assets/MonsterHunter/FBX/old/SDT/FlyB.anim
+- Assets/MonsterHunter/HUD/texWhite.png
+- Assets/MonsterHunter/Icons/Skill/texSinDevilTriggerIcon2.png
+- Assets/MonsterHunter/FBX/old/Animations/Default/FreefallL.anim
+- Assets/MonsterHunter/HUD/texChargeRing.png
+- Assets/MonsterHunter/FBX/old/Animations/Misc/maskSoulCore.mask
+- Assets/MonsterHunter/Textures/texSinDevilTrigger.png
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/Armature_DashSlashEnd.anim
+- Assets/MonsterHunter/FBX/old/SDT/SprintF.anim
+- Assets/MonsterHunter/FBX/old/SDT/RunR.anim
+- Assets/MonsterHunter/FBX/old/Animations/Misc/animSoul.controller
+- Assets/MonsterHunter/Textures/texMonsterHunter 1.png
+- Assets/MonsterHunter/HUD/Tackle/Gauge.anim
+- Assets/MonsterHunter/VFX/DeflectEffect.prefab
+- Assets/MonsterHunter/VFX/SimpleGlyph.prefab
+- Assets/MonsterHunter/HUD/texWeaponBackground.png
+- Assets/MonsterHunter/Materials/SwaxeTemp/Connect Part_Base_color.png
+- Assets/MonsterHunter/Textures/texDSD.png
+- Assets/MonsterHunter/FBX/old/Animations/Greatshield/Idle.anim
+- Assets/MonsterHunter/FBX/old/SDT/FlyN.anim
+- Assets/MonsterHunter/FBX/old/maskDanteAim.mask
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/Armature_Combo1Air.anim
+- Assets/MonsterHunter/FBX/old/Animations/Default/aRunF.anim
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/RunL.anim
+- Assets/MonsterHunter/VFX/SwordSlash/FireSlash2_Black 2.png
+- Assets/MonsterHunter/FBX/old/Animations/Misc/SoulIdle.anim
+- Assets/MonsterHunter/FBX/old/Animations/Greatshield/DescendFast.anim
+- Assets/MonsterHunter/HUD/Tackle/Gear (1).controller
+- Assets/MonsterHunter/Materials/SwaxeTemp/matSwaxeConnect.mat
+- Assets/MonsterHunter/FBX/old/Animations/Sword/SprintF.anim
+- Assets/MonsterHunter/Icons/Skin/texLeonSkin.png
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/Armature_Uppercut.anim
+- Assets/MonsterHunter/FBX/maskMonsterHunterGesture.mask
+- Assets/MonsterHunter/FBX/old/DanteKatanaMesh.fbx
+- Assets/MonsterHunter/Icons/Skill/texDevilTriggerIcon2.png
+- Assets/MonsterHunter/Icons/Skill/texTitanSkillIcon.png
+- Assets/MonsterHunter/FBX/old/DanteSkins.fbx
+- Assets/MonsterHunter/FBX/old/Animations/Default/AimYaw.anim
+- Assets/MonsterHunter/HUD/texHudBar.png
+- Assets/MonsterHunter/FBX/old/Animations/Nero/N_Idle.anim
+- Assets/MonsterHunter/FBX/Ascend.anim
+- Assets/MonsterHunter/FBX/old/Animations/Default/IdleIn.anim
+- Assets/MonsterHunter/HUD/ItemGetPopup.prefab
+- Assets/MonsterHunter/VFX/matMoons.mat
+- Assets/MonsterHunter/HUD/Tackle/Gear.controller
+- Assets/MonsterHunter/Materials/matPlaceholder.mat
+- Assets/MonsterHunter/VFX/matSpark.mat
+- Assets/MonsterHunter/HUD/texRadialSelectionOuter.png
+- Assets/MonsterHunter/FBX/old/Animations/Default/Ascend.anim
+- Assets/MonsterHunter/FBX/old/Animations/Default/LightImpact.anim
+- Assets/MonsterHunter/HUD/texTackleGaugeArrow.png
+- Assets/MonsterHunter/FBX/old/DanteSword.fbx
+- Assets/MonsterHunter/FBX/old/Animations/Sword/Descend.anim
+- Assets/MonsterHunter/HUD/texItemBox.png
+- Assets/MonsterHunter/FBX/old/Animations/Default/RestIdle.anim
+- Assets/MonsterHunter/VFX/Shield.png
+- Assets/MonsterHunter/VFX/texSpeedLineVertical.png
+- Assets/MonsterHunter/FBX/old/Animations/Default/FreefallN.anim
+- Assets/MonsterHunter/Icons/Skill/texMeleeIcon.png
+- Assets/MonsterHunter/FBX/old/Animations/Titan/SpinKick.anim
+- Assets/MonsterHunter/Icons/Weapon/texMirageEdgeIcon.png
+- Assets/MonsterHunter/FBX/old/SDT/FlyR.anim
+- Assets/MonsterHunter/FBX/ChargeAirBoosted.anim
+- Assets/MonsterHunter/MonsterPartInteraction.prefab
+- Assets/MonsterHunter/VFX/SmallCircle.png
+- Assets/MonsterHunter/FBX/animMonsterHunter.fbx
+- Assets/MonsterHunter/VFX/SwordSlash/FireSlash5.png
+- Assets/MonsterHunter/VFX/BloodSpurtEffect.prefab
+- Assets/MonsterHunter/FBX/old/Animations/Default/aRunB.anim
+- Assets/MonsterHunter/HUD/texCircularShade.png
+- Assets/MonsterHunter/VFX/texBigSlash.png
+- Assets/MonsterHunter/FBX/old/Animations/Default/aRunR.anim
+- Assets/MonsterHunter/HUD/Tackle/New Animation2.anim
+- Assets/MonsterHunter/HUD/texTackleGaugeGear.png
+- Assets/MonsterHunter/Icons/Skill/texQueenSkillIcon.png
+- Assets/MonsterHunter/FBX/old/Animations/Idle.anim
+- Assets/MonsterHunter/FBX/old/FlyL2.anim
+- Assets/MonsterHunter/FBX/old/Animations/Default/FreefallB.anim
+- Assets/MonsterHunter/Icons/Skin/texVergilSkin.png
+- Assets/MonsterHunter/FBX/old/FlyR2.anim
+- Assets/MonsterHunter/mdlMonsterHunter.prefab
+- Assets/MonsterHunter/Icons/Weapon/texDSDIcon.png
+- Assets/MonsterHunter/VFX/matBlackLightningGlowing.mat
+- Assets/MonsterHunter/VFX/texMoons.png
+- Assets/MonsterHunter/FBX/old/Animations/Default/AimPitch.anim
+- Assets/MonsterHunter/FBX/old/SDT/AimPitchFlying.anim
+- Assets/MonsterHunter/FBX/old/DanteKatana.fbx
+- Assets/MonsterHunter/FBX/old/SDT/RunF.anim
+- Assets/MonsterHunter/VFX/texGlyph.png
+- Assets/MonsterHunter/VFX/RedGlyph.prefab
+- Assets/MonsterHunter/FBX/old/Animations/Greatshield/Charge.anim
+- Assets/MonsterHunter/Textures/texSinDevilTriggerOld.png
+- Assets/MonsterHunter/Materials/SwaxeTemp/AxePart_Base_color.png
+- Assets/MonsterHunter/FBX/pillarparticle.fbx
+- Assets/MonsterHunter/VFX/matGlyph 1.mat
+- Assets/MonsterHunter/FBX/LightImpact.anim
+- Assets/MonsterHunter/VFX/texChargeRing.png
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/RunB.anim
+- Assets/MonsterHunter/Materials/SwaxeTemp/Materials/Sword Part_Base_color.mat
+- Assets/MonsterHunter/Materials/texPlaceholder.png
+- Assets/MonsterHunter/Textures/texSinDevilTriggerEmission.png
+- Assets/MonsterHunter/FBX/old/Animations/Nero/RunR.anim
+- Assets/MonsterHunter/FBX/old/Animations/Misc/GroundPillar.controller
+- Assets/MonsterHunter/FBX/RunB.anim
+- Assets/MonsterHunter/FBX/MonsterHunterSkins.fbx
+- Assets/MonsterHunter/HUD/WeaponRadial.prefab
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/RunF.anim
+- Assets/MonsterHunter/FBX/old/Animations/Sword/RunR.anim
+- Assets/MonsterHunter/MonsterHunterDisplay.prefab
+- Assets/MonsterHunter/FBX/old/Animations/Sword/Ascend.anim
+- Assets/MonsterHunter/Icons/Skin/texDefaultSkin.png
+- Assets/MonsterHunter/FBX/old/Animations/Sword/DescendFast.anim
+- Assets/MonsterHunter/Icons/texWIPIconNero.png
+- Assets/MonsterHunter/FBX/old/Animations/Default/Dance.anim
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/Armature_UppercutFull.anim
+- Assets/MonsterHunter/VFX/SwordSlash/Mesh_Slash.obj
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/RunR.anim
+- Assets/MonsterHunter/FBX/GroundPillar.fbx
+- Assets/MonsterHunter/Icons/texGolemEmission.png
+- Assets/MonsterHunter/FBX/old/Animations/Default/FreefallF.anim
+- Assets/MonsterHunter/Textures/texMonsterHunter.png
+- Assets/MonsterHunter/FBX/old/Animations/Nero/RunB.anim
+- Assets/MonsterHunter/FBX/old/maskDanteImpact.mask
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/Armature_Combo4.anim
+- Assets/MonsterHunter/FBX/old/Animations/Misc/maskSoulShell.mask
+- Assets/MonsterHunter/Materials/matDSD.mat
+- Assets/MonsterHunter/FBX/old/maskDanteRightArm.mask
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/Ascend.anim
+- Assets/MonsterHunter/HUD/texRadialDefault.png
+- Assets/MonsterHunter/FBX/old/Animations/Sword/RunL.anim
+- Assets/MonsterHunter/FBX/maskMonsterHunterFreefall.mask
+- Assets/MonsterHunter/FBX/old/Animations/Default/DefaultPose.anim
+- Assets/MonsterHunter/FBX/old/SDT/animDanteSin.controller
+- Assets/MonsterHunter/FBX/old/Animations/Default/SprintSuper.anim
+- Assets/MonsterHunter/FBX/old/Animations/Nero/CSSIdle.anim
+- Assets/MonsterHunter/Icons/Weapon/texRebellionIcon.png
+- Assets/MonsterHunter/FBX/meshBerserker.mesh
+- Assets/MonsterHunter/FBX/old/Animations/Default/DescendFast.anim
+- Assets/MonsterHunter/Materials/SwaxeTemp/matSwaxeSword.mat
+- Assets/MonsterHunter/FBX/Descend.anim
+- Assets/MonsterHunter/FBX/old/Animations/Misc/PillarSpawn.anim
+- Assets/MonsterHunter/VFX/SimpleGlyphBlue.prefab
+- Assets/MonsterHunter/HUD/texBasicPanelBorder.png
+- Assets/MonsterHunter/VFX/BulletChargeEffect.prefab
+- Assets/MonsterHunter/FBX/old/Animations/Default/ReadyGuns2.anim
+- Assets/MonsterHunter/FBX/old/Animations/Sword/Idle.anim
+- Assets/MonsterHunter/FBX/old/Animations/Default/Descend.anim
+- Assets/MonsterHunter/FBX/old/Animations/Default/SDTCutscene.anim
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/Idle.anim
+- Assets/MonsterHunter/Icons/Weapon/texQueenIcon.png
+- Assets/MonsterHunter/VFX/SwordSlash/FireSlash3 1.tga
+- Assets/MonsterHunter/FBX/FreefallL.anim
+- Assets/MonsterHunter/FBX/FreefallN.anim
+- Assets/MonsterHunter/HUD/RobTackleGauge.prefab
+- Assets/MonsterHunter/FBX/old/Animations/Nero/RunF.anim
+- Assets/MonsterHunter/FBX/Sword AXE.fbx
+- Assets/MonsterHunter/VFX/texMoonsThin.png
+- Assets/MonsterHunter/FBX/old/SDT/FlyF.anim
+- Assets/MonsterHunter/HUD/texRadialInner.png
+- Assets/MonsterHunter/Icons/Skill/texOverlordSkillIcon.png
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/Armature_Combo3Air.anim
+- Assets/MonsterHunter/FBX/meshMonsterHunter.mesh
+- Assets/MonsterHunter/HUD/texRadialSelection.png
+- Assets/MonsterHunter/Icons/Weapon/texColossusIcon.png
+- Assets/MonsterHunter/VFX/SwordSlash/SwingKatana.prefab
+- Assets/MonsterHunter/VFX/matEmbers.mat
+- Assets/MonsterHunter/VFX/texBlackLightning.png
+- Assets/MonsterHunter/VFX/texChargeSpark.png
+- Assets/MonsterHunter/VFX/matKatanaSwingRedBlack.mat
+- Assets/MonsterHunter/VFX/matRing.mat
+- Assets/MonsterHunter/FBX/old/Animations/Misc/CoreIdle.anim
+- Assets/MonsterHunter/Icons/Skill/texPassiveIcon.png
+- Assets/MonsterHunter/VFX/TrickEffect.prefab
+- Assets/MonsterHunter/Icons/Weapon/texRedQueenIcon.png
+- Assets/MonsterHunter/VFX/SwordSlash/matPlayerSlash.mat
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/DescendFast.anim
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/Armature_Combo3.anim
+- Assets/MonsterHunter/FBX/old/Animations/Nero/RunL.anim
+- Assets/MonsterHunter/FBX/old/SDT/RunB.anim
+- Assets/MonsterHunter/FBX/FreefallR.anim
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/Armature_Combo2Air.anim
+- Assets/MonsterHunter/FBX/old/Animations/Default/CssIdleIn.anim
+- Assets/MonsterHunter/FBX/old/maskDanteFreefall.mask
+- Assets/MonsterHunter/FBX/old/Animations/Greatshield/RunL.anim
+- Assets/MonsterHunter/HUD/texBlankButton.png
+- Assets/MonsterHunter/VFX/matGlyph.mat
+- Assets/MonsterHunter/FBX/old/Animations/Sword/RunF.anim
+- Assets/MonsterHunter/Icons/Weapon/texYamatoIcon.png
+- Assets/MonsterHunter/VFX/BlueGlyph.prefab
+- Assets/MonsterHunter/TempSwaxe.prefab
+- Assets/MonsterHunter/VFX/matGlyphBlue.mat
+- Assets/MonsterHunter/VFX/SwordSlash/FireSlash3.tga
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/Armature_HeavySlash.anim
+- Assets/MonsterHunter/VFX/GlyphCircle.controller
+- Assets/MonsterHunter/FBX/old/Animations/Default/ReadyGuns.anim
+- Assets/MonsterHunter/FBX/old/Animations/Default/SlideIn.anim
+- Assets/MonsterHunter/FBX/animMonsterHunter.controller
+- Assets/MonsterHunter/Icons/Weapon/texRebellionOriginalIcon.png
+- Assets/MonsterHunter/FBX/old/Animations/Titan/BreakdanceLoop.anim
+- Assets/MonsterHunter/Materials/matSDT.mat
+- Assets/MonsterHunter/FBX/old/SDT/RunL.anim
+- Assets/MonsterHunter/Icons/Skill/texEbonyIvoryIcon.png
+- Assets/MonsterHunter/HUD/texButtonArrow.png
+- Assets/MonsterHunter/VFX/SwordSlash/SlashMatHard.mat
+- Assets/MonsterHunter/Textures/texDSDEmission.png
+- Assets/MonsterHunter/FBX/old/Animations/Default/ShredderLoop.anim
+- Assets/MonsterHunter/FBX/old/Animations/Default/IdleInSuper.anim
+- Assets/MonsterHunter/FBX/Idle.anim
+- Assets/MonsterHunter/Icons/Skin/texDMC2Skin.png
+- Assets/MonsterHunter/FBX/old/Animations/Default/ImpaledIdle.anim
+- Assets/MonsterHunter/HUD/Tackle/New Animation.anim
+- Assets/MonsterHunter/Icons/texWIPIcon.png
+- Assets/MonsterHunter/FBX/DescendFast.anim
+- Assets/MonsterHunter/VFX/matSpeedLine.mat
+- Assets/MonsterHunter/VFX/texSpeedLine.png
+- Assets/MonsterHunter/FBX/RunF.anim
+- Assets/MonsterHunter/Icons/Skin/texMasterySkin.png
+- Assets/MonsterHunter/Icons/Skill/texColossusSkillIcon.png
+- Assets/MonsterHunter/FBX/old/DanteGreatshield.fbx
+- Assets/MonsterHunter/Icons/Skill/texTricksterIcon.png
+- Assets/MonsterHunter/Materials/matMonsterHunter.mat
+- Assets/MonsterHunter/FBX/RunL.anim
+- Assets/MonsterHunter/HUD/texTackleGaugeBorder.png
+- Assets/MonsterHunter/FBX/old/Animations/Sword/MillionStab.anim
+- Assets/MonsterHunter/VFX/SDTSpawn.prefab
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/Descend.anim
+- Assets/MonsterHunter/FBX/CSSIdle.anim
+- Assets/MonsterHunter/FBX/DefaultPose.anim
+- Assets/MonsterHunter/HUD/NewOverlay.controller
+- Assets/MonsterHunter/FBX/old/Animations/Sword/RunB.anim
+- Assets/MonsterHunter/FBX/old/DanteSin.fbx
+- Assets/MonsterHunter/FBX/old/SDT/FlyL.anim
+- Assets/MonsterHunter/Icons/Skill/texBlankIcon.png
+- Assets/MonsterHunter/Materials/SwaxeTemp/matSwaxeAxe.mat
+- Assets/MonsterHunter/FBX/old/Animations/Greatshield/RunB.anim
+- Assets/MonsterHunter/Materials/SwaxeTemp/Sword Part_Base_color.png
+- Assets/MonsterHunter/FBX/old/maskDanteLeftArm.mask
+- Assets/MonsterHunter/Icons/Weapon/texOverlordIcon.png
+- Assets/MonsterHunter/FBX/old/DanteGauntlets.fbx
+- Assets/MonsterHunter/FBX/old/maskDanteGesture.mask
+- Assets/MonsterHunter/animMonsterHunterDisplay.controller
+- Assets/MonsterHunter/VFX/SDTBlink.prefab
+- Assets/MonsterHunter/Icons/Skin/texPrestigeSkin.png
+- Assets/MonsterHunter/VFX/UppercutSparkEffect.prefab
+- Assets/MonsterHunter/HUD/texBlankKey.png
+- Assets/MonsterHunter/VFX/SwordSlash/FireSlashMat.mat
+- Assets/MonsterHunter/FBX/old/Animations/Default/FreefallR.anim
+- Assets/MonsterHunter/FBX/old/SDT/Idle.anim
+- Assets/MonsterHunter/VFX/matBlackLightning.mat
+- Assets/MonsterHunter/FBX/meshHyperGuy.mesh
+- Assets/MonsterHunter/Materials/Tex_0000_02.jpg
+- Assets/MonsterHunter/VFX/JudgementGlyph.prefab
+- Assets/MonsterHunter/HUD/texFadingBox.png
+- Assets/MonsterHunter/FBX/old/Animations/Greatshield/Ascend.anim
+- Assets/MonsterHunter/Materials/matBerserker.mat
+- Assets/MonsterHunter/FBX/FreefallF.anim
+- Assets/MonsterHunter/VFX/matChargeRing.mat
+- Assets/MonsterHunter/VFX/Glyph.anim
+- Assets/MonsterHunter/HUD/texRadialOuter.png
+- Assets/MonsterHunter/FBX/old/Animations/Default/RainstormLoop.anim
+- Assets/MonsterHunter/FBX/maskMonsterHunterImpact.mask
+- Assets/MonsterHunter/VFX/SwordSlash/SlashMat.mat
+- Assets/MonsterHunter/VFX/matSpeedLineVertical.mat
+- Assets/MonsterHunter/Icons/Weapon/texSpardaIcon.png
+- Assets/MonsterHunter/HUD/Tackle/ItemGetPopup2.prefab
+- Assets/MonsterHunter/HUD/texTackleGaugeFill.png
+- Assets/MonsterHunter/Icons/Skin/texSuperSkin.png
+- Assets/MonsterHunter/VFX/SwordSlash/FireSlashAB.mat
+- Assets/MonsterHunter/HUD/texBasicPanel.png
+- Assets/MonsterHunter/FBX/old/Animations/Default/AimPitchShoot2.anim
+- Assets/MonsterHunter/FBX/old/Animations/Greatshield/RunR.anim
+- Assets/MonsterHunter/FBX/old/Animations/Default/SprintF.anim
+- Assets/MonsterHunter/Icons/Skill/texSpardaSkillIcon.png
+- Assets/MonsterHunter/FBX/old/Animations/Default/Idle.anim
+- Assets/MonsterHunter/VFX/SwordSlash/SwingJudgement.prefab
+- Assets/MonsterHunter/FBX/old/Animations/Default/aRunL.anim
+- Assets/MonsterHunter/FBX/old/Animations/Yamato/Armature_DownslashEnd.anim
+- Assets/MonsterHunter/FBX/old/Animations/Default/AimPitchShoot.anim
+- Assets/MonsterHunter/VFX/SwordSlash/FireSlash4.png
+- Assets/MonsterHunter/HUD/texItemExclamation.png
+- Assets/MonsterHunter/HUD/NewItemOverlay.anim
+- Assets/MonsterHunter/FBX/old/Animations/Misc/ShellIdle.anim
+- Assets/MonsterHunter/HUD/texCircularMask.png
+- Assets/MonsterHunter/FBX/old/maskSinDanteAim.mask
+- Assets/MonsterHunter/FBX/old/Animations/Greatshield/RunF.anim
+- Assets/MonsterHunter/VFX/matKatanaSwingRed.mat
+- Assets/MonsterHunter/Icons/Skill/texBaseIcon.png
+- Assets/MonsterHunter/HUD/texStyleOverlay.png
+- Assets/MonsterHunter/Icons/Weapon/texDSDComboIcon.png
+- Assets/MonsterHunter/FBX/FreefallB.anim
+- Assets/MonsterHunter/FBX/RunR.anim
+- Assets/MonsterHunter/FBX/old/Dante.fbx
+- Assets/MonsterHunter/HUD/texTackleGaugeFull.png
+- Assets/MonsterHunter/Icons/Skin/texVergilEXSkin.png
+- Assets/MonsterHunter/FBX/old/Animations/Default/Slide.anim
+- Assets/MonsterHunter/FBX/SprintF.anim
+- Assets/MonsterHunter/FBX/old/Animations/Default/FireBarrage.anim
+- Assets/MonsterHunter/Icons/Skill/texYamatoSkillIcon.png
+- Assets/MonsterHunter/Textures/texDSDNormal.png
+- Assets/MonsterHunter/Icons/Weapon/texTitanIcon.png
+- Assets/MonsterHunter/HUD/texInfinity.png
+- Assets/MonsterHunter/HUD/Tackle/animTackleGauge.controller
+- Assets/MonsterHunter/Materials/Tex_0000_0.jpg
+- Assets/MonsterHunter/VFX/texEmber.tif
+- Assets/MonsterHunter/HUD/texInsufficient.png
+Dependencies: []
