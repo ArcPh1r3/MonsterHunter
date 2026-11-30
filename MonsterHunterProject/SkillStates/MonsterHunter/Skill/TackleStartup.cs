@@ -59,7 +59,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Skill
 
         public override InterruptPriority GetMinimumInterruptPriority()
         {
-            return InterruptPriority.PrioritySkill;
+            return InterruptPriority.Pain;
         }
     }
 }

@@ -278,7 +278,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.HunterArts
             if (this.refresh2 && this.hasHopped)
                 return InterruptPriority.Skill;
 
-            return InterruptPriority.PrioritySkill;
+            return InterruptPriority.Pain;
         }
 
         public void SetStep(int i)
