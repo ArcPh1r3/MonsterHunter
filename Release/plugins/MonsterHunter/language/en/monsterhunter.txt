@@ -4,8 +4,8 @@
  	 "ROB_MONSTERHUNTER_BODY_DESCRIPTION": "<color=#D52261>Hunter</color> is a heavy bruiser with a massive greatsword excelling at explosive force.<color=#CCD3E0>\n\n< ! > Lion's Maw can cleave through hordes with ease.\n\n< ! > Savage Lash grants bonus armor while charging.\n\n< ! > Use Blast Dash to initiate a fight from a distance or escape a bad situation.\n\n< ! > Use Moonbreaker to reset your Savage Lash and dump out a ton of damage in a short time.",
  	 "ROB_MONSTERHUNTER_BODY_SUBTITLE": "Third-Rate and Clumsy",
  	 "ROB_MONSTERHUNTER_BODY_LORE": "<color=#F1EBAA>Let's rock with our cocks.</color>",
- 	 "ROB_MONSTERHUNTER_BODY_OUTRO_FLAVOR": "..and so he left.",
- 	 "ROB_MONSTERHUNTER_BODY_OUTRO_FAILURE": "..and so he vanished.",
+ 	 "ROB_MONSTERHUNTER_BODY_OUTRO_FLAVOR": "..and so he Rathalos.",
+ 	 "ROB_MONSTERHUNTER_BODY_OUTRO_FAILURE": "..and so he Rathalos'nt.",
 
  	 "ROB_MONSTERHUNTER_BODY_DEFAULT_SKIN_NAME": "<color=#F1EBAA>Default</color>",
  	 "ROB_MONSTERHUNTER_BODY_HYPER_SKIN_NAME": "<color=#A556FF>John HYPERCUT</color>",
@@ -38,5 +38,20 @@
 	 "ROB_DMONSTERHUNTER_BODY_SPECIAL_SCEPTER_DESCRIPTION": "Unleash <style=cIsDamage>all of your power</style> at once, bathing nearby enemies in <style=cIsDamage>lethal damage</style>. <style=cIsHealth>Expends all of your SDT Gauge.</style>\n<color=#d299ff>SCEPTER: Ravage your foes with summoned swords while active.</color>",
 
 	 "KEYWORD_MIGHTY": "<style=cKeywordName>Mighty</style><style=cSub><style=cIsDamage>Damage</style> scales with <style=cIsHealth>bonus health</style>.",
+
+	 "ROB_BEETLECARAPACE_NAME": "Beetle Carapace",
+	 "ROB_BEETLECARAPACE_DESC": "Beetle Queen material.",
+	 
+	 "ROB_BEETLEPLATE_NAME": "Beetle Plate",
+	 "ROB_BEETLEPLATE_DESC": "Very rare Beetle Queen material.",
+
+	 "ROB_IMPEYE_NAME": "Imp Eye",
+	 "ROB_IMPEYE_DESC": "Very rare Imp Overlord material.",
+
+	 "ROB_TITANCHUNK_NAME": "Titanic Chunk",
+	 "ROB_TITANCHUNK_DESC": "Stone Titan material.",
+
+	 "ROB_BLASTFLUID_NAME": "Distilled Blast Fluid",
+	 "ROB_BLASTFLUID_DESC": "Very rare Stone Titan material."
 	 }
 }

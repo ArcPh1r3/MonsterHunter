@@ -1,15 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
-using System.Text;
-using HG.Reflection;
-using MonsterHunter.Modules;
-using R2API;
+﻿using MonsterHunter.Modules;
 using RoR2;
 using RoR2.UI;
+using System;
+using System.Runtime.CompilerServices;
+using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
-using UnityEngine.Networking;
 using UnityEngine.UI;
 
 namespace MonsterHunter.Content.MonsterParts
@@ -30,10 +26,10 @@ namespace MonsterHunter.Content.MonsterParts
 
         private sealed class PartAmount
         {
-            public uint value;
+            public uint ownedParts;
         }
 
-        private readonly ConditionalWeakTable<UserProfile, PartAmount> partAmounts = new ConditionalWeakTable<UserProfile, PartAmount>();
+        private readonly ConditionalWeakTable<UserProfile, PartAmount> partTrackers = new ConditionalWeakTable<UserProfile, PartAmount>();
 
         public abstract string xmlKey { get; }
         public abstract Color32 partColor { get; }
@@ -45,13 +41,54 @@ namespace MonsterHunter.Content.MonsterParts
         {
             itemDef = CreateItemDef();
             CreateHUDElement();
+
+            On.RoR2.XmlUtility.FromXml += XmlUtility_FromXml;
+            On.RoR2.XmlUtility.ToXml += XmlUtility_ToXml;
+            On.RoR2.SaveSystem.Copy += SaveSystem_Copy;
+            On.RoR2.UserProfile.Copy += UserProfile_Copy;
+        }
+
+        private void UserProfile_Copy(On.RoR2.UserProfile.orig_Copy orig, UserProfile src, UserProfile dest)
+        {
+            uint owned = GetNumbedOfOwnedPart(src);
+            orig(src, dest);
+            partTrackers.GetOrCreateValue(dest).ownedParts = owned;
+        }
+
+        private void SaveSystem_Copy(On.RoR2.SaveSystem.orig_Copy orig, UserProfile src, UserProfile dest)
+        {
+            orig(src, dest);
+            partTrackers.GetOrCreateValue(dest).ownedParts = GetNumbedOfOwnedPart(src);
+        }
+
+        private System.Xml.Linq.XDocument XmlUtility_ToXml(On.RoR2.XmlUtility.orig_ToXml orig, UserProfile userProfile)
+        {
+            XDocument xml = orig(userProfile);
+
+            bool tracked = partTrackers.TryGetValue(userProfile, out var tracker);
+            uint owned = tracked ? tracker.ownedParts : 0u;
+
+            xml?.Root?.SetElementValue(xmlKey, owned);
+            return xml;
+        }
+
+        private UserProfile XmlUtility_FromXml(On.RoR2.XmlUtility.orig_FromXml orig, System.Xml.Linq.XDocument doc)
+        {
+            UserProfile profile = orig(doc);
+            if (profile != null)
+            {
+                uint.TryParse(doc?.Root?.Element(xmlKey)?.Value, out uint owned);
+                partTrackers.GetOrCreateValue(profile).ownedParts = owned;
+            }
+
+            return profile;
         }
 
         public virtual ItemDef CreateItemDef()
         {
             ItemDef newItemDef = (ItemDef)ScriptableObject.CreateInstance<ItemDef>();
 
-            newItemDef.name = partName;
+            newItemDef.name = GetType().Name;
             newItemDef.nameToken = partName;
             newItemDef.descriptionToken = partDesc;
             // tierdef for notier doesn't exist? i mean it is no tier.. but still
@@ -65,14 +102,14 @@ namespace MonsterHunter.Content.MonsterParts
             return newItemDef;
         }
 
-        public uint GetAmount(UserProfile profile)
+        public uint GetNumbedOfOwnedPart(UserProfile profile)
         {
-            return profile != null && partAmounts.TryGetValue(profile, out PartAmount partAmount) ? partAmount.value : 0u;
+            return profile != null && partTrackers.TryGetValue(profile, out PartAmount partAmount) ? partAmount.ownedParts : 0u;
         }
 
         public void SetAmount(UserProfile profile, uint amount)
         {
-            partAmounts.GetOrCreateValue(profile).value = amount;
+            partTrackers.GetOrCreateValue(profile).ownedParts = amount;
             // we dont NEED to force a save right this second
             profile.RequestEventualSave();
             // but try to anyway:
@@ -84,13 +121,13 @@ namespace MonsterHunter.Content.MonsterParts
 
         public void AddPart(UserProfile profile, uint amount = 1)
         {
-            ulong total = (ulong)GetAmount(profile) + amount;
+            ulong total = (ulong)GetNumbedOfOwnedPart(profile) + amount;
             SetAmount(profile, (uint)Math.Min(total, (ulong)uint.MaxValue));
         }
 
         public bool TrySpend(UserProfile profile, uint amount)
         {
-            uint current = GetAmount(profile);
+            uint current = GetNumbedOfOwnedPart(profile);
             if (current < amount)
             {
                 return false;
@@ -114,6 +151,14 @@ namespace MonsterHunter.Content.MonsterParts
                 GameObject container = GameObject.Instantiate(hud.voidCoinContainer.gameObject);
                 container.name = this.GetType().Name + "Root";
                 container.transform.SetParent(hud.voidCoinContainer.transform.parent, worldPositionStays: false);
+
+                MonsterPartPanelController mppc = container.AddComponent<MonsterPartPanelController>();
+                mppc.partToTrack = this;
+
+                if (container.gameObject.TryGetComponent(out MoneyText mt))
+                {
+                    mppc.moneyText = mt;
+                }
                 
                 if (container.transform.Find("BackgroundPanel").TryGetComponent(out RawImage img))
                 {
@@ -128,7 +173,7 @@ namespace MonsterHunter.Content.MonsterParts
                 if (container.transform.Find("VoidCoinSign").TryGetComponent(out HGTextMeshProUGUI hgtmpugui2))
                 {
                     hgtmpugui2.color = partColor;
-                    hgtmpugui2.text = partName; // TO-DO: this should ideally be a sprite of the part or smth lol
+                    hgtmpugui2.text = Language.GetStringFormatted(partName); // TO-DO: this should ideally be a sprite of the part or smth lol
                     hgtmpugui2.fontSize = 24;
                     hgtmpugui2.gameObject.name = "DollarSign";
                 }
@@ -149,7 +194,7 @@ namespace MonsterHunter.Content.MonsterParts
             if (profile != null && TryGetComponent(out MoneyText mt))
             {
                 moneyText = mt;
-                moneyText.targetValue = (int)partToTrack.GetAmount(profile);
+                moneyText.targetValue = (int)partToTrack.GetNumbedOfOwnedPart(profile);
             }
 
             if (Config.showAllParts.Value == true)
@@ -164,7 +209,7 @@ namespace MonsterHunter.Content.MonsterParts
         {
             if (profile != null && moneyText != null)
             {
-                moneyText.targetValue = (int)partToTrack.GetAmount(profile);
+                moneyText.targetValue = (int)partToTrack.GetNumbedOfOwnedPart(profile);
             }
         }
 

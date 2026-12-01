@@ -20,7 +20,7 @@ namespace MonsterHunter.Modules
     [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = false)]
     public sealed class RegisterPartAttribute : SearchableAttribute
     {
-        [CompilableComment("unique identifier for part type")]
+        [CompilableComment("unique identifier for part type. should be the same as the class name also")]
         public string identifier { get; private set; }
 
         [CompilableComment("relative drop weight for this part type")]
@@ -64,11 +64,13 @@ namespace MonsterHunter.Modules
         private static Dictionary<PartIndex, Type> _partIndexToType = new Dictionary<PartIndex, Type>();
         private static Dictionary<string, PartIndex> _identifierToPartIndex = new Dictionary<string, PartIndex>();
         private static Dictionary<PartIndex, ItemDef> _partIndexToItemDef = new Dictionary<PartIndex, ItemDef>();
+        private static Dictionary<ItemDef, PartIndex> _itemDefToPartIndex = new Dictionary<ItemDef, PartIndex>();
         private static Dictionary<PartIndex, string> _partIndexToBodyName = new Dictionary<PartIndex, string>();
         private static Dictionary<PartIndex, float> _partIndexToWeight = new Dictionary<PartIndex, float>();
 
         private static List<BodyIndex> _bodiesWithAssociatedParst = new List<BodyIndex>();
         private static List<string> _bodyNamesToTryWeLiveInHell = new List<string>();
+        public static List<ItemDef> _partItemDefs = new List<ItemDef>();
         private static Dictionary<string, List<PartIndex>> _bodyNamesToPartIndicies = new Dictionary<string, List<PartIndex>>();
         private static Dictionary<BodyIndex, List<PartIndex>> _bodyIndexToPartIndices = new Dictionary<BodyIndex, List<PartIndex>>();
         private static Dictionary<BodyIndex, WeightedSelection<PartIndex>> _bodyIndexToPartSelection = new Dictionary<BodyIndex, WeightedSelection<PartIndex>>();
@@ -141,6 +143,8 @@ namespace MonsterHunter.Modules
                 if (partItemDef != null)
                 {
                     _partIndexToItemDef.Add(i, partItemDef);
+                    _itemDefToPartIndex.Add(partItemDef, i);
+                    _partItemDefs.Add(partItemDef);
                 }
                 else
                 {
@@ -314,6 +318,16 @@ namespace MonsterHunter.Modules
             return null;
         }
 
+        public static PartIndex FindPartIndexFromItemDef(ItemDef itemDef)
+        {
+            if (_itemDefToPartIndex.TryGetValue(itemDef, out var i))
+            {
+                return i;
+            }
+            Debug.LogWarning("PartCatalog.FindPartIndexFromItemDef : Failed to find PartIndex for ItemDef " + itemDef);
+            return PartIndex.None;
+        }
+
         public static PartIndex? RollPartIndexFromBody(BodyIndex bodyIndex)
         {
             if (bodyIndex == BodyIndex.None)
@@ -343,9 +357,20 @@ namespace MonsterHunter.Modules
                 return;
             }
 
-            if (_partIndexToType.TryGetValue(i, out Type type) && _partInstances.TryGetValue(type, out BaseMonsterPart part))
+            if (_partIndexToType.TryGetValue(i, out Type type))
             {
-                part.AddPart(profile, (uint)amount);
+                if (_partInstances.TryGetValue(type, out BaseMonsterPart part))
+                {
+                    part.AddPart(profile, (uint)amount);
+                }
+                else
+                {
+                    Debug.LogWarning("PartCatalog.AttemptGrantPart : Failed to find part instance for type " + type.Name);
+                }
+            }
+            else
+            {
+                Debug.LogWarning("PartCatalog.AttemptGrantPart : Failed to find part type from index " + i);
             }
         }
 

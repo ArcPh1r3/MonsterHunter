@@ -11,8 +11,8 @@ namespace MonsterHunter.Content.MonsterParts
     {
         public override string xmlKey => "rob_monHun_beetlePlate";
         public override Color32 partColor => new Color32(242, 4, 67, 255);
-        public override string partName => "Beetle Plate";
-        public override string partDesc => "Very rare Beetle Queen material.";
+        public override string partName => "ROB_BEETLEPLATE_NAME"; // Beetle Plate
+        public override string partDesc => "ROB_BEETLEPLATE_DESC"; // Very rare Beetle Queen material.
         public override Sprite partIcon => Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texQueenIcon");
     }
 }

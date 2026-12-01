@@ -182,7 +182,7 @@ namespace MonsterHunter.Content.Survivors
             monsterPartPickupInteractable.AddComponent<MonsterPartInteraction>().destroyOnOpen = modelTransform.gameObject;
             modelTransform.GetComponent<Animator>().enabled = false;
             modelTransform.Find("BarrelMesh").GetComponent<SkinnedMeshRenderer>().enabled = false;
-            monsterPartPickupInteractable.GetComponent<MonsterPartInteraction>().identifier = "rob_monHun_impEye";
+            monsterPartPickupInteractable.GetComponent<MonsterPartInteraction>().identifier = "no identifier!! hahaha!!";
 
             GameObject interactionEffect = GameObject.Instantiate(Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<GameObject>("MonsterPartInteraction"));
             interactionEffect.transform.SetParent(modelTransform, false);
@@ -807,12 +807,19 @@ namespace MonsterHunter.Content.Survivors
         {
             if (self)
             {
-                if (self.pickupState.pickupIndex == PickupCatalog.FindPickupIndex(MonsterHunter.monsterPartItem.itemIndex))
+                if (PickupCatalog.GetPickupDef(self.pickupState.pickupIndex).itemIndex != ItemIndex.None && PartCatalog._partItemDefs.Contains(ItemCatalog.GetItemDef(PickupCatalog.GetPickupDef(self.pickupState.pickupIndex).itemIndex)))
                 {
                     if (NetworkServer.active && self.alive)
                     {
                         self.alive = false;
-                        NetworkServer.Spawn(GameObject.Instantiate(MonsterHunter.monsterPartPickupInteractable, self.transform.position, Quaternion.identity));
+                        GameObject pickup = GameObject.Instantiate(MonsterHunter.monsterPartPickupInteractable, self.transform.position, Quaternion.identity);
+                        // TO-DO: this might need networked?
+                        if (pickup.TryGetComponent(out MonsterPartInteraction mpi))
+                        {
+                            mpi.identifier = ItemCatalog.GetItemDef(PickupCatalog.GetPickupDef(self.pickupState.pickupIndex).itemIndex).name;
+                        }
+
+                        NetworkServer.Spawn(pickup);
                         UnityEngine.Object.Destroy(self.gameObject);
                     }
                     return;

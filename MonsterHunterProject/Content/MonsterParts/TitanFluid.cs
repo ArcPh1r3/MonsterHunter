@@ -11,8 +11,8 @@ namespace MonsterHunter.Content.MonsterParts
     {
         public override string xmlKey => "rob_monHun_titanFluid";
         public override Color32 partColor => new Color32(242, 4, 67, 255);
-        public override string partName => "Distilled Blast Fluid";
-        public override string partDesc => "Very rare Stone Titan material.";
+        public override string partName => "ROB_BLASTFLUID_NAME"; // Distilled Blast Fluid
+        public override string partDesc => "ROB_BLASTFLUID_DESC"; // Very rare Stone Titan material.
         public override Sprite partIcon => Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texColossusIcon");
     }
 }
