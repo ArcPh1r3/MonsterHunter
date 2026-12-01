@@ -374,6 +374,11 @@ namespace MonsterHunter.Modules
             }
         }
 
+        public static int GetPartAmount(PartIndex i)
+        {
+            return GetPartAmount(i, LocalUserManager.GetFirstLocalUser().userProfile);
+        }
+
         public static int GetPartAmount(PartIndex i, UserProfile profile)
         {
             if (profile == null)

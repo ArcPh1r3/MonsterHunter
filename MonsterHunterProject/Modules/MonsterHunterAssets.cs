@@ -48,6 +48,8 @@ namespace MonsterHunter.Modules
 
         internal static GameObject whirlwindEffect;
 
+        internal static GameObject partBreakEffect;
+
         public static GameObject groundPunchEffectPrefab;
         public static GameObject groundPunchHeavyEffectPrefab;
 
@@ -373,7 +375,7 @@ namespace MonsterHunter.Modules
             whirlwindEffect = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Merc/MercSwordSlashWhirlwind.prefab").WaitForCompletion().InstantiateClone("RobMonsterHunterWhirlwindEffect", false);
 
             whirlwindEffect.transform.GetChild(0).GetComponent<ParticleSystemRenderer>().material = critSwingMat;
-            //breakdanceEffect.transform.GetChild(0).localScale = new Vector3(0.85f, 0.85f, 1f);
+            whirlwindEffect.transform.GetChild(0).localScale = new Vector3(0.85f, 0.85f, 1f);
 
             //
 
@@ -424,6 +426,12 @@ namespace MonsterHunter.Modules
             groundPunchHeavyEffectPrefab.AddComponent<DestroyOnTimer>().duration = 10f;
 
             Modules.MonsterHunterAssets.AddNewEffectDef(groundPunchHeavyEffectPrefab);
+
+            //
+
+            partBreakEffect = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/ExecuteLowHealthElite/OmniImpactExecute.prefab").WaitForCompletion().InstantiateClone("RobMonsterHunterPartBreakEffect", false);
+
+            Modules.MonsterHunterAssets.AddNewEffectDef(partBreakEffect, "sfx_mh_part_break");
 
             //
 

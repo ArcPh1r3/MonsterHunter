@@ -79,6 +79,7 @@ namespace MonsterHunter.Content.Components.UI
             {
                 Inventory inventory = Modules.Helpers.getLocalUserBody.master.inventory;
                 //if (inventory) this.amount = inventory.GetItemCountEffective(this.itemDef);
+                this.amount = PartCatalog.GetPartAmount(PartCatalog.FindPartIndexFromItemDef(this.itemDef));
             }
 
             this.amountText.text = this.amount.ToString();
@@ -260,7 +261,7 @@ namespace MonsterHunter.Content.Components.UI
                 {
                     Inventory inventory = Modules.Helpers.getLocalUserBody.master.inventory;
                     //if (inventory) this.amount = inventory.GetItemCountEffective(this.itemDef);
-                    //this.amount = PartCatalog.
+                    this.amount = PartCatalog.GetPartAmount(PartCatalog.FindPartIndexFromItemDef(this.itemDef));
                 }
 
                 this.amountText.text = this.amount.ToString();

@@ -46,7 +46,8 @@ namespace MonsterHunter.Content.Survivors
         internal static List<ItemDisplayRuleSet.KeyAssetRuleGroup> itemDisplayRules;
 
         // buff
-        //public static BuffDef lockedOnBuff;
+        public static BuffDef itemDrop1Buff;
+        public static BuffDef itemDrop2Buff;
 
         // itemtier
         //public static ItemTierDef devilArmTier;
@@ -138,7 +139,8 @@ namespace MonsterHunter.Content.Survivors
 
             umbraMaster = CreateMaster(characterPrefab, "RobMonsterHunterMonsterMaster");
 
-            //lockedOnBuff = Modules.Buffs.AddNewBuff("bdLockedOn", null, Color.white, false, false, true);
+            itemDrop1Buff = Modules.Buffs.AddNewBuff("bdRobMonsterHunterShitfuck1", null, Color.white, false, false, true);
+            itemDrop2Buff = Modules.Buffs.AddNewBuff("bdRobMonsterHunterShitfuck2", null, Color.white, false, false, true);
 
             CreateMonsterPartInteractable();
 
@@ -781,6 +783,7 @@ namespace MonsterHunter.Content.Survivors
 
             // monster part drops
             RoR2.GlobalEventManager.onCharacterDeathGlobal += GlobalEventManager_onCharacterDeathGlobal;
+            On.RoR2.HealthComponent.TakeDamageProcess += HealthComponent_TakeDamageProcess;
 
             // m2 tooltip
             //On.RoR2.UI.TooltipProvider.OnUpdateSelected += TooltipProvider_OnUpdateSelected;
@@ -794,6 +797,24 @@ namespace MonsterHunter.Content.Survivors
 
             // hide items in logbook
             On.RoR2.UI.LogBook.LogBookController.CanSelectItemEntry += LogBookController_CanSelectItemEntry;
+        }
+
+        private static void HealthComponent_TakeDamageProcess(On.RoR2.HealthComponent.orig_TakeDamageProcess orig, HealthComponent self, DamageInfo damageInfo)
+        {
+            orig(self, damageInfo);
+            if (self && self.body && Modules.Helpers.isMonsterHunterInPlay)
+            {
+                if (self.combinedHealthFraction <= 0.5f && !self.body.HasBuff(itemDrop1Buff))
+                {
+                    self.body.AddBuff(itemDrop1Buff);
+                    TryDropPart(self.body);
+                }
+                if (self.combinedHealthFraction <= 0.25f && !self.body.HasBuff(itemDrop2Buff))
+                {
+                    self.body.AddBuff(itemDrop2Buff);
+                    TryDropPart(self.body);
+                }
+            }
         }
 
         private static bool LogBookController_CanSelectItemEntry(On.RoR2.UI.LogBook.LogBookController.orig_CanSelectItemEntry orig, ItemDef itemDef, Dictionary<RoR2.ExpansionManagement.ExpansionDef, bool> expansionAvailability)
@@ -871,14 +892,26 @@ namespace MonsterHunter.Content.Survivors
             }
         }
 
+        public static void TryDropPart(CharacterBody characterBody)
+        {
+            TryDropPart(characterBody, characterBody.corePosition);
+        }
+
         public static void TryDropPart(CharacterBody characterBody, Vector3 position)
         {
             PartIndex? partIndex = PartCatalog.RollPartIndexFromBody(characterBody.bodyIndex);
             if (partIndex.HasValue && partIndex.Value != PartIndex.None)
             {
+                EffectManager.SpawnEffect(MonsterHunterAssets.partBreakEffect, new EffectData
+                {
+                    origin = position,
+                    rotation = Quaternion.identity,
+                    scale = 1f
+                }, true);
+
                 PickupDropletController.CreatePickupDroplet(PickupCatalog.FindPickupIndex(PartCatalog.FindItemDefFromPartIndex(partIndex.Value).itemIndex),
-                    position + Vector3.up,
-                    new Vector3(UnityEngine.Random.Range(-4f, 4f), UnityEngine.Random.Range(8f, 12f), UnityEngine.Random.Range(-4f, 4f)));
+                    position + (1.5f * Vector3.up),
+                    new Vector3(UnityEngine.Random.Range(-8f, 8f), UnityEngine.Random.Range(8f, 16f), UnityEngine.Random.Range(-8f, 8f)));
             }
         }
 

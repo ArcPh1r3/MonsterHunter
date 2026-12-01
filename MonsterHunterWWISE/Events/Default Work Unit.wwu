@@ -346,6 +346,17 @@
 								</Action>
 							</ChildrenList>
 						</Event>
+						<Event Name="sfx_mh_part_break" ID="{ACD60F79-8EBE-4659-92F0-C0909834D1A6}">
+							<ChildrenList>
+								<Action Name="" ID="{02822642-9B62-460B-9867-E0210E03DC47}" ShortID="218786204">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="sfx_part_break" ID="{9DAB0A18-B273-4DFA-AD70-8C4157C31BB6}" WorkUnitID="{FE3FA7C5-9E89-40FE-8C7C-97CE0994E519}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
 					</ChildrenList>
 				</Folder>
 			</ChildrenList>
