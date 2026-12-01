@@ -16,12 +16,20 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
         public int charge;
 
         private float duration;
+        private float hitPauseTimer;
         private OverlapAttack attack;
+        private bool inHitPause;
+        private float stopwatch;
+        private Animator animator;
+        private BaseState.HitStopCachedState hitStopCachedState;
+        private Vector3 storedVelocity;
+        private int hitCount;
 
         public override void OnEnter()
         {
             base.OnEnter();
             this.duration = this.baseDuration;// / this.attackSpeedStat;
+            this.animator = this.GetModelAnimator();
             base.PlayCrossfade("FullBody, Override", "Slash", "Action.playbackRate", this.duration, 0.1f);
 
             HitBoxGroup hitBoxGroup = null;
@@ -89,21 +97,54 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             this.characterMotor.moveDirection *= 0f;
             this.characterBody.outOfCombatStopwatch = 0f;
             this.characterMotor.velocity = this.characterDirection.forward * this.monsterHunter.slashMovementModifier;
+            this.hitPauseTimer -= Time.fixedDeltaTime;
+
+            if (this.hitPauseTimer <= 0f && this.inHitPause)
+            {
+                base.ConsumeHitStopCachedState(this.hitStopCachedState, base.characterMotor, this.animator);
+                this.inHitPause = false;
+                if (this.storedVelocity != Vector3.zero)
+                {
+                    this.characterMotor.Motor.ForceUnground();
+                    base.characterMotor.velocity = this.storedVelocity;
+                }
+            }
+
+            if (!this.inHitPause)
+            {
+                this.stopwatch += Time.deltaTime;
+            }
+            else
+            {
+                this.stopwatch += 0.05f * Time.deltaTime;
+                if (base.characterMotor) base.characterMotor.velocity = Vector3.zero;
+                if (this.animator) this.animator.SetFloat("Action.playbackRate", 0.05f);
+            }
 
             this.monsterHunter.SetZoom(0.5f + (this.charge * 0.75f), 1f);
 
-            if (base.fixedAge >= (0.95f * this.duration))
+            if (this.stopwatch >= (0.95f * this.duration))
             {
                 if (base.isAuthority)
                 {
                     if (this.attack.Fire())
                     {
-                        this.monsterHunter.gritHandler.TryProc();
+                        if (!this.inHitPause)
+                        {
+                            if (base.characterMotor.velocity != Vector3.zero) this.storedVelocity = base.characterMotor.velocity;
+                            this.hitStopCachedState = base.CreateHitStopCachedState(base.characterMotor, this.animator, "Action.playbackRate");
+                            this.hitPauseTimer = 0.2f + (this.charge * 0.15f);
+                            this.inHitPause = true;
+                            this.hitCount++;
+                            this.hitPauseTimer /= this.hitCount;
+                        }
+
+                        if (this.charge > 0f) this.monsterHunter.gritHandler.TryProc();
                     }
                 }
             }
 
-            if (base.isAuthority && base.fixedAge >= this.duration)
+            if (base.isAuthority && this.stopwatch >= this.duration)
             {
                 if (this.charge >= 3)
                 {

@@ -16,8 +16,8 @@ namespace MonsterHunter.Content.Components
         private float decayRate = 0.25f;
         private float cachedHealth;
         private float cooldown;
-        private float regenAmount;
-        private float regenTimer;
+        public float regenAmount;
+        public float regenTimer;
         private float regenTickStopwatch;
         private bool onCooldown = false;
 
