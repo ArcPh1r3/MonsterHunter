@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace MonsterHunter.Content.MonsterParts
 {
-    [RegisterPart(nameof(TitanChunk))]
+    [RegisterPart(nameof(TitanChunk), 1, "TitanBody")]
     internal class TitanChunk : BaseMonsterPart
     {
         public override string xmlKey => "rob_monHun_titanChunk";

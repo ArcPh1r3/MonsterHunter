@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using HG.Reflection;
 using MonsterHunter.Modules;
+using R2API;
 using RoR2;
 using RoR2.UI;
 using UnityEngine;
@@ -21,12 +22,11 @@ namespace MonsterHunter.Content.MonsterParts
         public BaseMonsterPart()
         {
             partIndex = PartCatalog.FindPartIndex(GetType());
-            itemDef = CreateItemDef();
         }
 
         public PartIndex partIndex { get; private set; }
 
-        public static ItemDef itemDef { get; private set; }
+        public ItemDef itemDef { get; private set; }
 
         private sealed class PartAmount
         {
@@ -43,6 +43,7 @@ namespace MonsterHunter.Content.MonsterParts
 
         public virtual void Initialize()
         {
+            itemDef = CreateItemDef();
             CreateHUDElement();
         }
 
@@ -58,7 +59,8 @@ namespace MonsterHunter.Content.MonsterParts
             newItemDef.pickupIconSprite = partIcon;
             newItemDef.hidden = true;
 
-            MonsterHunter.Content.Survivors.MonsterHunter.logbookBlacklist.Add(itemDef);
+            MonsterHunter.Content.Survivors.MonsterHunter.logbookBlacklist.Add(newItemDef);
+            // ContentAddition.AddItemDef(newItemDef);
 
             return newItemDef;
         }
@@ -96,6 +98,11 @@ namespace MonsterHunter.Content.MonsterParts
 
             SetAmount(profile, current - amount);
             return true;
+        }
+
+        public ItemDef GetItemDef()
+        {
+            return itemDef;
         }
 
         private void CreateHUDElement()

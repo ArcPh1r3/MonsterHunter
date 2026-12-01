@@ -1,4 +1,5 @@
 ﻿using EntityStates;
+using MonsterHunter.Modules;
 using R2API.Networking;
 using R2API.Networking.Interfaces;
 using Rewired.Utils;
@@ -225,12 +226,13 @@ namespace MonsterHunter.Content.Components
             if (!identity) return;
 
             new SyncMonsterPartPickup(identity.netId, index).Send(NetworkDestination.Clients);
-            new SyncItemPickupNotification(identity.netId, (int)MonsterParts.BeetleCarapace.itemDef.itemIndex).Send(NetworkDestination.Clients);
+            new SyncItemPickupNotification(identity.netId, (int)PartCatalog.FindItemDefFromPartIndex((PartIndex)index).itemIndex).Send(NetworkDestination.Clients);
         }
 
         public void ClientGetMonsterPart(int index)
         {
-
+            Debug.Log("MonsterHunterController.ClientGetMonsterPart : Client Get Monster Part");
+            PartCatalog.AttemptGrantPart((PartIndex)index, LocalUserManager.GetFirstLocalUser().userProfile);
         }
     }
 }

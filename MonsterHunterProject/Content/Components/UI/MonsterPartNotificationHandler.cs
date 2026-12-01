@@ -57,13 +57,13 @@ namespace MonsterHunter.Content.Components.UI
             NetworkIdentity identity = target.GetComponent<NetworkIdentity>();
             if (!identity) return;
 
-            itemDef = MonsterParts.BeetleCarapace.itemDef;
+            // itemDef = MonsterParts.BeetleCarapace.itemDef;
             new SyncItemPickupNotification(identity.netId, (int)itemDef.itemIndex).Send(NetworkDestination.Clients);
         }
 
         public void QueueNotification(ItemDef itemDef)
         {
-            itemDef = Content.Survivors.MonsterHunter.monsterPartItem; // FUUUUUUUUUCCCCCCCKKKKKKKKKKKKKKK
+            // itemDef = Content.Survivors.MonsterHunter.monsterPartItem; // FUUUUUUUUUCCCCCCCKKKKKKKKKKKKKKK
             for (int i = 0; i < this.notifications.Length; i++)
             {
                 // first check if there's already an active notification for this item
@@ -106,7 +106,7 @@ namespace MonsterHunter.Content.Components.UI
 
         public void QueueNotification(ItemDef itemDef, ItemDef oldItemDef)
         {
-            itemDef = Content.Survivors.MonsterHunter.monsterPartItem;
+            // itemDef = Content.Survivors.MonsterHunter.monsterPartItem;
             for (int i = 0; i < this.notifications.Length; i++)
             {
                 // first check if there's already an active notification for this item

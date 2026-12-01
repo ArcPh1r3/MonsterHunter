@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace MonsterHunter.Content.MonsterParts
 {
-    [RegisterPart(nameof(ImpEye))]
+    [RegisterPart(nameof(ImpEye), 1, "ImpBossBody")]
     internal class ImpEye : BaseMonsterPart
     {
         public override string xmlKey => "rob_monHun_impEye";

@@ -81,7 +81,7 @@ namespace MonsterHunter
             //devilArmTier.canRestack
 
             new Content.Survivors.MonsterHunter().CreateCharacter();
-            new Content.Survivors.SwaxeHunter().CreateCharacter();
+            // new Content.Survivors.SwaxeHunter().CreateCharacter(); sry sweeper was null in my assets </3 -★
 
             Hook();
 
@@ -95,7 +95,7 @@ namespace MonsterHunter
 
         private void Availability_onAvailable()
         {
-            Modules.PartCatalog.Initalize();
+            Modules.PartCatalog.InitializationSoGoodWeDoItASecondTime();
         }
 
         private void LateSetup(global::HG.ReadOnlyArray<RoR2.ContentManagement.ReadOnlyContentPack> obj)

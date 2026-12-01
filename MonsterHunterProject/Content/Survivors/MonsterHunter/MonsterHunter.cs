@@ -852,9 +852,13 @@ namespace MonsterHunter.Content.Survivors
 
         public static void TryDropPart(CharacterBody characterBody, Vector3 position)
         {
-            PickupDropletController.CreatePickupDroplet(PickupCatalog.FindPickupIndex(MonsterHunter.monsterPartItem.itemIndex),
-                position + Vector3.up,
-                new Vector3(UnityEngine.Random.Range(-4f, 4f), UnityEngine.Random.Range(8f, 12f), UnityEngine.Random.Range(-4f, 4f)));
+            PartIndex? partIndex = PartCatalog.RollPartIndexFromBody(characterBody.bodyIndex);
+            if (partIndex.HasValue && partIndex.Value != PartIndex.None)
+            {
+                PickupDropletController.CreatePickupDroplet(PickupCatalog.FindPickupIndex(PartCatalog.FindItemDefFromPartIndex(partIndex.Value).itemIndex),
+                    position + Vector3.up,
+                    new Vector3(UnityEngine.Random.Range(-4f, 4f), UnityEngine.Random.Range(8f, 12f), UnityEngine.Random.Range(-4f, 4f)));
+            }
         }
 
         private static void BaseMainMenuScreen_Awake(On.RoR2.UI.MainMenu.BaseMainMenuScreen.orig_Awake orig, RoR2.UI.MainMenu.BaseMainMenuScreen self)

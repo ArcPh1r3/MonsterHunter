@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace MonsterHunter.Content.MonsterParts
 {
-    [RegisterPart(nameof(BeetlePlate))]
+    [RegisterPart(nameof(BeetlePlate), 1, "BeetleQueen2Body")]
     internal class BeetlePlate : BaseMonsterPart
     {
         public override string xmlKey => "rob_monHun_beetlePlate";
