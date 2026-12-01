@@ -11,36 +11,40 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 {
     public class Combo : BaseMonsterHunterSkillState, SteppedSkillDef.IStepSetter
     {
-        public static float damageCoefficient = 3.4f;
-        public float baseDuration = 1.2f;
-        public static float attackRecoil = 3f;
-        public static float hitHopVelocity = 6f;
-        private const float attackStartTime = 0.34f;
-        private const float attackEndTime = 0.5f;
-        public static float earlyExitTime = 0.75f;
+        public virtual float damageCoefficient => 3.4f;
+        public virtual float baseDuration => 1.2f;
+        public virtual float attackRecoil => 3f;
+        public virtual float hitHopVelocity => 6f;
+        public virtual float attackStartTime => 0.34f;
+        public virtual float attackEndTime => 0.5f;
+        public virtual float earlyExitTime => 0.75f;
+        public virtual float hitpauseDuration => 0.25f;
+        public virtual float lungeVelocityInput => 16f;
+        public virtual float lungeVelocityForward => 6f;
+        public virtual float lungeVelocityY => 8f;
         public int swingIndex;
 
-        private bool inCombo;
-        private float earlyExitDuration;
-        private float duration;
-        private bool hasFired;
-        private float hitPauseTimer;
+        protected bool inCombo;
+        protected float earlyExitDuration;
+        protected float duration;
+        protected bool hasFired;
+        protected float hitPauseTimer;
         protected OverlapAttack attack;
-        private bool inHitPause;
-        private bool hasHopped;
-        private float stopwatch;
-        private bool cancelling;
-        private Animator animator;
-        private BaseState.HitStopCachedState hitStopCachedState;
-        private Vector3 storedVelocity;
-        private GameObject swingEffectInstance;
-        private bool storedJump;
+        protected bool inHitPause;
+        protected bool hasHopped;
+        protected float stopwatch;
+        protected bool cancelling;
+        protected Animator animator;
+        protected BaseState.HitStopCachedState hitStopCachedState;
+        protected Vector3 storedVelocity;
+        protected GameObject swingEffectInstance;
+        protected bool storedJump;
 
         public override void OnEnter()
         {
             base.OnEnter();
             this.duration = this.baseDuration / this.attackSpeedStat;
-            this.earlyExitDuration = this.duration * Combo.earlyExitTime;
+            this.earlyExitDuration = this.duration * this.earlyExitTime;
             this.hasFired = false;
             this.cancelling = false;
             this.animator = base.GetModelAnimator();
@@ -65,13 +69,9 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             //}
 
             //Util.PlaySound(Modules.Sounds.Cloth1, base.gameObject);
+            PlayEnterAnimation();
 
-            //Slash1 is first swing, Slash2 is second swing
-            string animString = "Combo" + (1 + swingIndex);//"Slash" + (1 + swingIndex).ToString();
-            //SlashCombo1 is Slash1 but coming off Slash2
-            base.PlayCrossfade("FullBody, Override", animString, "Action.playbackRate", this.duration, 0.1f);
-
-            float dmg = Combo.damageCoefficient;
+            float dmg = this.damageCoefficient;
 
             this.attack = new OverlapAttack();
             this.attack.damageType = DamageTypeCombo.GenericPrimary;
@@ -90,6 +90,15 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             if (this.attack.isCrit) this.attack.hitEffectPrefab = Modules.MonsterHunterAssets.critImpactEffect;
 
             this.PlaySound("sfx_mh_swordfoley");
+        }
+
+        protected virtual void PlayEnterAnimation()
+        {
+
+            //Slash1 is first swing, Slash2 is second swing
+            string animString = "Combo" + (1 + swingIndex);//"Slash" + (1 + swingIndex).ToString();
+            //SlashCombo1 is Slash1 but coming off Slash2
+            base.PlayCrossfade("FullBody, Override", animString, "Action.playbackRate", this.duration, 0.1f * duration);
         }
 
         private void CharacterBody_OnJump()
@@ -135,7 +144,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             {
                 if (base.characterMotor.velocity != Vector3.zero) this.storedVelocity = base.characterMotor.velocity;
                 this.hitStopCachedState = base.CreateHitStopCachedState(base.characterMotor, this.animator, "Action.playbackRate");
-                this.hitPauseTimer = 0.25f / this.attackSpeedStat;
+                this.hitPauseTimer = hitpauseDuration / this.attackSpeedStat;
                 this.inHitPause = true;
 
                 if (this.swingEffectInstance)
@@ -146,7 +155,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             }
         }
 
-        public void FireAttack()
+        public virtual void FireAttackUpdate()
         {
             // wah
             if (base.isAuthority)
@@ -159,33 +168,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             if (!this.hasFired)
             {
                 this.hasFired = true;
-
-                this.PlaySound("sfx_mh_swing");
-                if (this.characterMotor)
-                {
-                    this.characterMotor.Motor.ForceUnground();
-                    this.characterMotor.velocity = (this.inputBank.moveVector * 16f) + (this.characterDirection.forward * 6f);
-                    this.characterMotor.velocity.y = 8f;
-                }
-
-                if (base.isAuthority)
-                {
-                    base.AddRecoil(-1f * Combo.attackRecoil, -2f * Combo.attackRecoil, -0.5f * Combo.attackRecoil, 0.5f * Combo.attackRecoil);
-                }
-
-                GameObject fx = Modules.MonsterHunterAssets.swingEffect;
-                if (this.attack.isCrit) fx = Modules.MonsterHunterAssets.critSwingEffect;
-                string muzzleString = null;
-                if (this.swingIndex == 0) muzzleString = "Swing1Muzzle";
-                else muzzleString = "Swing2Muzzle";
-
-                Transform muzzleTransform = this.FindModelChild(muzzleString);
-                if (muzzleTransform)
-                {
-                    this.swingEffectInstance = UnityEngine.Object.Instantiate<GameObject>(fx, muzzleTransform);
-                    ScaleParticleSystemDuration fuck = this.swingEffectInstance.GetComponent<ScaleParticleSystemDuration>();
-                    if (fuck) fuck.newDuration = fuck.initialDuration;
-                }
+                FireAttackEnter();
             }
 
             if (base.isAuthority)
@@ -194,6 +177,36 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                 {
                     this.OnHitAuthority();
                 }
+            }
+        }
+
+        public virtual void FireAttackEnter()
+        {
+            this.PlaySound("sfx_mh_swing");
+            if (this.characterMotor)
+            {
+                this.characterMotor.Motor.ForceUnground();
+                this.characterMotor.velocity = (this.inputBank.moveVector * lungeVelocityInput) + (this.characterDirection.forward * lungeVelocityForward);
+                this.characterMotor.velocity.y = lungeVelocityY;
+            }
+
+            if (base.isAuthority)
+            {
+                base.AddRecoil(-1f * this.attackRecoil, -2f * this.attackRecoil, -0.5f * this.attackRecoil, 0.5f * this.attackRecoil);
+            }
+
+            GameObject fx = Modules.MonsterHunterAssets.swingEffect;
+            if (this.attack.isCrit) fx = Modules.MonsterHunterAssets.critSwingEffect;
+            string muzzleString = null;
+            if (this.swingIndex == 0) muzzleString = "Swing1Muzzle";
+            else muzzleString = "Swing2Muzzle";
+
+            Transform muzzleTransform = this.FindModelChild(muzzleString);
+            if (muzzleTransform)
+            {
+                this.swingEffectInstance = UnityEngine.Object.Instantiate<GameObject>(fx, muzzleTransform);
+                ScaleParticleSystemDuration fuck = this.swingEffectInstance.GetComponent<ScaleParticleSystemDuration>();
+                if (fuck) fuck.newDuration = fuck.initialDuration;
             }
         }
 
@@ -234,10 +247,10 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                 if (this.animator) this.animator.SetFloat("Action.playbackRate", 0.05f);
             }
 
-            float startTime = Combo.attackStartTime;
-            if (this.stopwatch >= this.duration * startTime && this.stopwatch <= this.duration * Combo.attackEndTime)
+            float startTime = this.attackStartTime;
+            if (this.stopwatch >= this.duration * startTime && this.stopwatch <= this.duration * this.attackEndTime)
             {
-                this.FireAttack();
+                this.FireAttackUpdate();
             }
 
             if (base.isAuthority)

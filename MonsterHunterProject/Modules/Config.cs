@@ -1,11 +1,12 @@
 ﻿using BepInEx.Configuration;
+using RiskOfOptions;
+using RiskOfOptions.OptionConfigs;
+using RiskOfOptions.Options;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using UnityEngine;
-using RiskOfOptions;
-using RiskOfOptions.Options;
-using RiskOfOptions.OptionConfigs;
 
 namespace MonsterHunter.Modules
 {
@@ -63,7 +64,11 @@ false,
             ModSettingsManager.SetModDescription(modDescription);
         }
 
-        public static ConfigEntry<T> BindAndOptions<T>(string section, string name, T defaultValue, string description = "", bool restartRequired = false)
+        public static ConfigEntry<T> BindAndOptionsSlider<T>(string section, string name, T defaultValue, float min = 0, float max = 20, string description = "", bool restartRequired = false) =>
+            BindAndOptions<T>(section, name, defaultValue, min, max, description, restartRequired);
+        public static ConfigEntry<T> BindAndOptions<T>(string section, string name, T defaultValue, string description = "", bool restartRequired = false) =>
+            BindAndOptions<T>(section, name, defaultValue, 0, 20, description, restartRequired);
+        public static ConfigEntry<T> BindAndOptions<T>(string section, string name, T defaultValue, float min, float max, string description = "", bool restartRequired = false)
         {
             if (string.IsNullOrEmpty(description))
             {
@@ -79,7 +84,7 @@ false,
 
             if (BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("com.rune580.riskofoptions"))
             {
-                TryRegisterOption(configEntry, restartRequired);
+                TryRegisterOption(configEntry, restartRequired, min, max);
             }
 
             return configEntry;
@@ -107,24 +112,25 @@ false,
             return configEntry;
         }
 
+        //add risk of options dll to your project libs and uncomment this for a soft dependency
         [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
-        private static void TryRegisterOption<T>(ConfigEntry<T> entry, bool restartRequired)
+        private static void TryRegisterOption<T>(BepInEx.Configuration.ConfigEntry<T> entry, bool restartRequired, float min = 0, float max = 20)
         {
-            if (entry is ConfigEntry<float>)
+            if (entry is BepInEx.Configuration.ConfigEntry<float>)
             {
-                ModSettingsManager.AddOption(new SliderOption(entry as ConfigEntry<float>, new SliderConfig() { min = 0, max = 20, formatString = "{0:0.00}", restartRequired = restartRequired }));
+                ModSettingsManager.AddOption(new SliderOption(entry as BepInEx.Configuration.ConfigEntry<float>, new SliderConfig() { min = min, max = max, formatString = "{0:0.000}", restartRequired = restartRequired }));
             }
-            if (entry is ConfigEntry<int>)
+            if (entry is BepInEx.Configuration.ConfigEntry<int>)
             {
-                ModSettingsManager.AddOption(new IntSliderOption(entry as ConfigEntry<int>, restartRequired));
+                ModSettingsManager.AddOption(new IntSliderOption(entry as BepInEx.Configuration.ConfigEntry<int>, new IntSliderConfig() { min = (int)min, max = (int)max, restartRequired = restartRequired }));
             }
-            if (entry is ConfigEntry<bool>)
+            if (entry is BepInEx.Configuration.ConfigEntry<bool>)
             {
-                ModSettingsManager.AddOption(new CheckBoxOption(entry as ConfigEntry<bool>, restartRequired));
+                ModSettingsManager.AddOption(new CheckBoxOption(entry as BepInEx.Configuration.ConfigEntry<bool>, restartRequired));
             }
-            if (entry is ConfigEntry<KeyboardShortcut>)
+            if (entry is BepInEx.Configuration.ConfigEntry<KeyboardShortcut>)
             {
-                ModSettingsManager.AddOption(new KeyBindOption(entry as ConfigEntry<KeyboardShortcut>, restartRequired));
+                ModSettingsManager.AddOption(new KeyBindOption(entry as BepInEx.Configuration.ConfigEntry<KeyboardShortcut>, restartRequired));
             }
         }
 
@@ -133,6 +139,55 @@ false,
         {
             ModSettingsManager.AddOption(new SliderOption(entry as ConfigEntry<float>, new SliderConfig() { min = min, max = max, formatString = "{0:0.00}", restartRequired = restartRequired }));
         }
+
+        public static void InitConfigAttributes(System.Type typeWithStaticConfigFieldsMakeSureTheyreStatic)
+        {
+            var fields = typeWithStaticConfigFieldsMakeSureTheyreStatic.GetFields();
+
+            foreach (FieldInfo field in fields)
+            {
+                ConfigureAttribute attribute = field.GetCustomAttribute<ConfigureAttribute>();
+                if (attribute != null)
+                {
+                    attribute.InitFromField(field);
+                    try
+                    {
+                        field.SetValue(null, Config.BindAndOptions(attribute.section, attribute.name, attribute.defaultValue, attribute.min, attribute.max, attribute.description, attribute.restartRequired));
+                    }
+                    catch (System.Exception e)
+                    {
+                        Log.Error($"Error adding config {attribute.section}: {attribute.name}.\n{e}");
+                    }
+                }
+            }
+        }
+
+        public static object BindAndOptions(string section, string name, System.ValueType defaultValue, float min, float max, string description = "", bool restartRequired = false)
+        {
+            if (defaultValue is float)
+            {
+                return BindAndOptions(section, name, (float)defaultValue, min, max, description, restartRequired);
+            }
+            if (defaultValue is int)
+            {
+                return BindAndOptions(section, name, (int)defaultValue, min, max, description, restartRequired);
+            }
+            if (defaultValue is bool)
+            {
+                return BindAndOptions(section, name, (bool)defaultValue, min, max, description, restartRequired);
+            }
+            if (defaultValue is KeyboardShortcut)
+            {
+                return BindAndOptions(section, name, (KeyboardShortcut)defaultValue, min, max, description, restartRequired);
+            }
+            if (defaultValue == null)
+            {
+                Log.Error($"defaultvalue was null somehow for {section}:{name} {defaultValue}");
+            }
+            Log.Error($"Configuring a field with unsupported type {defaultValue.GetType()} for {section}:{name}");
+            return null;
+        }
+
 
         internal static ConfigEntry<bool> CharacterEnableConfig(string characterName)
         {

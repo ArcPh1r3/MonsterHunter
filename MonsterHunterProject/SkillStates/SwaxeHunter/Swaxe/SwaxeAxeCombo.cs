@@ -1,45 +1,35 @@
-﻿using MonsterHunter.Content.Components;
-using MonsterHunter.SkillStates.MonsterHunter.Greatsword;
+﻿using MonsterHunter.SkillStates.MonsterHunter.Greatsword;
 using System;
 using System.Collections.Generic;
-using System.Text;
 
-namespace MonsterHunter.SkillStates.SwaxeHunter.Swaxe
+namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
 {
-    public class SwaxeAxeSwapToSword : Combo
-    {
-        public override void OnEnter()
-        {
-            base.OnEnter();
-            GetComponent<SwaxeSwapComponent>()?.Swap(true);
-        }
-    }
-    public class SwaxeSwordSwapToAxe : Combo
-    {
-        public override void OnEnter()
-        {
-            base.OnEnter();
-            GetComponent<SwaxeSwapComponent>()?.Swap(false);
-        }
-    }
 
     public class SwaxeAxeCombo : Combo
     {
+        public override float baseDuration => 1.5f;
+        public override float damageCoefficient => 5;
+        //public override float lungeVelocityY => 0;
+        public override float earlyExitTime => 0.6f;
         public override void OnEnter()
         {
-            baseDuration = 1.5f;
             base.OnEnter();
-            attack.damage = 5 * damageStat; 
         }
     }
 
     public class SwaxeSwordCombo : Combo
     {
+        public override float baseDuration => 1.2f;
+        public override float earlyExitTime => 0.6f;
+        public override float damageCoefficient => 3;
+        public override float lungeVelocityInput => 12f;
+        public override float lungeVelocityForward => 4;
+        public override float lungeVelocityY => 6;
+        public override float hitpauseDuration => 0.15f;
+
         public override void OnEnter()
         {
-            baseDuration = 0.9f;
             base.OnEnter();
-            attack.damage = 3 * damageStat;
         }
     }
 }

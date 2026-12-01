@@ -17,7 +17,7 @@ using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Rewired.ComponentControls.Effects;
-using MonsterHunter.SkillStates.SwaxeHunter.Swaxe;
+using MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe;
 
 namespace MonsterHunter.Content.Survivors
 {
@@ -103,9 +103,19 @@ namespace MonsterHunter.Content.Survivors
 
         public const string bodyNameToken = "ROB_MONSTERHUNTER_BODY_NAME";
 
+
+        public const string configSectionSkills = "skills";
+        [Configure(configSectionSkills, 18f, max = 100f)]
+        public static ConfigEntry<float> m2s_uppercut_lungeVelocityY;
+
+        [Configure(configSectionSkills, 2000f, max = 10000f)]
+        public static ConfigEntry<float> m2s_uppercut_force;
+
         internal void CreateCharacter()
         {
             instance = this;
+
+            Config.InitConfigAttributes(typeof(SwaxeHunter));
 
             //forceUnlock = Modules.Config.ForceUnlockConfig("Dante");
 
@@ -599,7 +609,7 @@ namespace MonsterHunter.Content.Survivors
 
             #region Primary
             SkillDef primary = Modules.Skills.CreatePrimarySteppedSkillDef(
-                new EntityStates.SerializableEntityStateType(typeof(SkillStates.SwaxeHunter.Swaxe.SwaxeAxeCombo)),
+                new EntityStates.SerializableEntityStateType(typeof(SkillStates.SwaxeHunterStates.Swaxe.SwaxeAxeCombo)),
                 "Weapon",
                 "primary axe",
                 "ROB_MONSTERHUNTER_BODY_PRIMARY_DESCRIPTION",
@@ -618,7 +628,7 @@ namespace MonsterHunter.Content.Survivors
                 icon = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texWIPIcon"),
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SwaxeAxeSwapToSword)),
                 activationStateMachineName = "Weapon",
-                baseMaxStock = 3,
+                baseMaxStock = 1,
                 baseRechargeInterval = 5f,
                 beginSkillCooldownOnSkillEnd = true,
                 canceledFromSprinting = false,
@@ -629,17 +639,13 @@ namespace MonsterHunter.Content.Survivors
                 isCombatSkill = true,
                 mustKeyPress = false,
                 cancelSprintingOnActivation = true,
-                rechargeStock = 3,
+                rechargeStock = 1,
                 requiredStock = 1,
-                stockToConsume = 0,
+                stockToConsume = 1,
                 keywordTokens = new string[]
                 {
-                    "KEYWORD_MIGHTY"
                 }
             });
-
-            chargeSlashSkillDef.autoHandleLuminousShot = false;
-            chargeSlashSkillDef.attackSpeedBuffsRestockSpeed = true;
 
             Modules.Skills.AddSecondarySkills(prefab, chargeSlashSkillDef);
             swaxeComponent.AxeSet.secondary = skillLocator.secondary;
@@ -738,7 +744,7 @@ namespace MonsterHunter.Content.Survivors
                 icon = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texWIPIconNero"),
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SwaxeSwordSwapToAxe)),
                 activationStateMachineName = "Weapon",
-                baseMaxStock = 3,
+                baseMaxStock = 1,
                 baseRechargeInterval = 5f,
                 beginSkillCooldownOnSkillEnd = true,
                 canceledFromSprinting = false,
@@ -749,17 +755,13 @@ namespace MonsterHunter.Content.Survivors
                 isCombatSkill = true,
                 mustKeyPress = false,
                 cancelSprintingOnActivation = true,
-                rechargeStock = 3,
+                rechargeStock = 1,
                 requiredStock = 1,
-                stockToConsume = 0,
+                stockToConsume = 1,
                 keywordTokens = new string[]
                 {
-                    "KEYWORD_MIGHTY"
                 }
             });
-
-            chargeSlashSkillDef.autoHandleLuminousShot = false;
-            chargeSlashSkillDef.attackSpeedBuffsRestockSpeed = true;
 
 
             var secondarySlot = Skills.CreateGenericSkillWithSkillFamily(prefab, "sword secondary");
