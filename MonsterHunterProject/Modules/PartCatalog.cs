@@ -374,6 +374,33 @@ namespace MonsterHunter.Modules
             }
         }
 
+        public static int GetPartAmount(PartIndex i, UserProfile profile)
+        {
+            if (profile == null)
+            {
+                Debug.LogWarning("PartCatalog.GetPartAmount : Profile was null!!");
+                return 0;
+            }
+
+            if (_partIndexToType.TryGetValue(i, out Type type))
+            {
+                if (_partInstances.TryGetValue(type, out BaseMonsterPart part))
+                {
+                    return (int)part.GetNumbedOfOwnedPart(profile);
+                }
+                else
+                {
+                    Debug.LogWarning("PartCatalog.GetPartAmount : Failed to find part instance for type " + type.Name);
+                    return 0;
+                }
+            }
+            else
+            {
+                Debug.LogWarning("PartCatalog.GetPartAmount : Failed to find part type from index " + i);
+                return 0;
+            }
+        }
+
         public static void GetRegisteredParts(in List<RegisteredPart> output)
         {
             output.Clear();
