@@ -1,4 +1,5 @@
 ﻿using MonsterHunter;
+using MonsterHunter.Modules;
 using RoR2;
 using TMPro;
 using UnityEngine;
@@ -193,7 +194,7 @@ namespace MonsterHunter.Content.Components.UI
 
             if (!this.itemDef) return;
 
-            this.nameText.text = Language.GetStringFormatted(this.itemDef.nameToken);
+            this.nameText.text = Language.GetString(this.itemDef.nameToken);
             this.itemIcon.sprite = this.GetSprite(this.itemDef);
 
             this.secondaryIcon.gameObject.SetActive(false);
@@ -259,6 +260,7 @@ namespace MonsterHunter.Content.Components.UI
                 {
                     Inventory inventory = Modules.Helpers.getLocalUserBody.master.inventory;
                     //if (inventory) this.amount = inventory.GetItemCountEffective(this.itemDef);
+                    //this.amount = PartCatalog.
                 }
 
                 this.amountText.text = this.amount.ToString();
@@ -272,7 +274,7 @@ namespace MonsterHunter.Content.Components.UI
             {
                 Content.Survivors.MonsterHunter.discoveredItems.Add(this.itemDef);
 
-                this.descText.text = Language.GetStringFormatted(this.itemDef.pickupToken);
+                this.descText.text = Language.GetString(this.itemDef.pickupToken);
                 this.stopwatch = 5f;
 
                 this.newIcon.SetActive(true);

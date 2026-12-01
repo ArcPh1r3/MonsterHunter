@@ -789,7 +789,21 @@ namespace MonsterHunter.Content.Survivors
             // monster part pickups
             On.RoR2.PickupDropletController.OnCollisionEnter += PickupDropletController_OnCollisionEnter;
 
+            // reset discovered iteems- redundant?
             On.RoR2.Run.Start += Run_Start;
+
+            // hide items in logbook
+            On.RoR2.UI.LogBook.LogBookController.CanSelectItemEntry += LogBookController_CanSelectItemEntry;
+        }
+
+        private static bool LogBookController_CanSelectItemEntry(On.RoR2.UI.LogBook.LogBookController.orig_CanSelectItemEntry orig, ItemDef itemDef, Dictionary<RoR2.ExpansionManagement.ExpansionDef, bool> expansionAvailability)
+        {
+            if (itemDef)
+            {
+                // deny hunk items
+                if (MonsterHunter.logbookBlacklist.Contains(itemDef)) return false;
+            }
+            return orig(itemDef, expansionAvailability);
         }
 
         private static void Run_Start(On.RoR2.Run.orig_Start orig, Run self)

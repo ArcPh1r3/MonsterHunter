@@ -91,8 +91,9 @@ namespace MonsterHunter.Content.MonsterParts
             newItemDef.name = GetType().Name;
             newItemDef.nameToken = partName;
             newItemDef.descriptionToken = partDesc;
+            newItemDef.pickupToken = partDesc;
             // tierdef for notier doesn't exist? i mean it is no tier.. but still
-            //newItemDef._itemTierDef = Addressables.LoadAssetAsync<ItemTierDef>("").WaitForCompletion();
+            newItemDef._itemTierDef = Addressables.LoadAssetAsync<ItemTierDef>("RoR2/Base/Common/BossTierDef.asset").WaitForCompletion();
             newItemDef.pickupIconSprite = partIcon;
             newItemDef.hidden = true;
 
