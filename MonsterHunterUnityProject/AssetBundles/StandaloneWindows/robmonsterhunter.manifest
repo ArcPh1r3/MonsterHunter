@@ -1,15 +1,15 @@
 ManifestFileVersion: 0
-CRC: 998792063
+CRC: 1621085068
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: 56f2dc10bc0550d4b9a1a85b45dc2203
+    Hash: ecb6512f4b181797a39f0f69cbb64677
   TypeTreeHash:
     serializedVersion: 2
     Hash: 5fcbbd349d211b00b65136b20adbad71
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: 56f2dc10bc0550d4b9a1a85b45dc2203
+    Hash: ecb6512f4b181797a39f0f69cbb64677
 HashAppended: 0
 ClassTypes:
 - Class: 1
@@ -347,6 +347,7 @@ Assets:
 - Assets/MonsterHunter/_SwaxeHunter/escSwaxeAxeSpecial.asset
 - Assets/MonsterHunter/Icons/Skill/texColossusSkillIcon.png
 - Assets/MonsterHunter/FBX/old/DanteGreatshield.fbx
+- Assets/MonsterHunter/Textures/texMonsterHunterSilver.png
 - Assets/MonsterHunter/Icons/Skill/texTricksterIcon.png
 - Assets/MonsterHunter/Materials/matMonsterHunter.mat
 - Assets/MonsterHunter/FBX/RunL.anim
@@ -372,6 +373,7 @@ Assets:
 - Assets/MonsterHunter/VFX/SDTBlink.prefab
 - Assets/MonsterHunter/Icons/Skin/texPrestigeSkin.png
 - Assets/MonsterHunter/VFX/UppercutSparkEffect.prefab
+- Assets/MonsterHunter/FBX/animMonsterHunter2.fbx
 - Assets/MonsterHunter/HUD/texBlankKey.png
 - Assets/MonsterHunter/VFX/SwordSlash/FireSlashMat.mat
 - Assets/MonsterHunter/FBX/old/Animations/Default/FreefallR.anim
@@ -398,6 +400,7 @@ Assets:
 - Assets/MonsterHunter/VFX/SwordSlash/FireSlashAB.mat
 - Assets/MonsterHunter/HUD/texBasicPanel.png
 - Assets/MonsterHunter/FBX/old/Animations/Default/AimPitchShoot2.anim
+- Assets/MonsterHunter/Materials/matMonsterHunterSilver.mat
 - Assets/MonsterHunter/FBX/old/Animations/Greatshield/RunR.anim
 - Assets/MonsterHunter/FBX/old/Animations/Default/SprintF.anim
 - Assets/MonsterHunter/Icons/Skill/texSpardaSkillIcon.png
