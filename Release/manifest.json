@@ -1,8 +1,8 @@
 {
-    "name": "MonsterHunter",
-    "version_number": "0.0.1",
+    "name": "CommanderMod",
+    "version_number": "2.0.0",
     "website_url": "",
-    "description": "",
+    "description": "Adds the Commander, an original surviver that replaces Mercenary",
     "dependencies": [
         "bbepis-BepInExPack-5.4.1905",
         "tristanmcpherson-R2API-5.0.5",
