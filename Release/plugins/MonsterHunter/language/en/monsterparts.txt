@@ -1,0 +1,33 @@
+{
+	strings: {
+ 	 "ROB_BEETLECARAPACE_NAME": "Beetle Carapace",
+	 "ROB_BEETLECARAPACE_DESC": "Beetle Queen material.",
+	 
+	 "ROB_BEETLEPLATE_NAME": "Beetle Plate",
+	 "ROB_BEETLEPLATE_DESC": "Very rare Beetle Queen material.",
+
+	 "ROB_IMPFEELER_NAME": "Imp Feeler",
+	 "ROB_IMPFEELER_DESC": "Imp Overlord material.",
+
+	 "ROB_IMPEYE_NAME": "Imp Eye",
+	 "ROB_IMPEYE_DESC": "Very rare Imp Overlord material.",
+
+	 "ROB_TITANCHUNK_NAME": "Titanite Chunk",
+	 "ROB_TITANCHUNK_DESC": "Stone Titan material.",
+
+	 "ROB_BLASTFLUID_NAME": "Distilled Blast Fluid",
+	 "ROB_BLASTFLUID_DESC": "Very rare Stone Titan material.",
+
+	 "ROB_VAGRANTTENTACLE_NAME": "Vagrant Tentacle",
+	 "ROB_VAGRANTTENTACLE_DESC": "Wandering Vagrant material.",
+
+	 "ROB_VAGRANTGEM_NAME": "Vagrant Gem",
+	 "ROB_VAGRANTGEM_DESC": "Very rare Wandering Vagrant material.",
+
+	 "ROB_ANCIENTWISPSHARD_NAME": "Wisp Shard",
+	 "ROB_ANCIENTWISPSHARD_DESC": "Ancient Wisp material.",
+
+	 "ROB_ANCIENTWISPSPINEL_NAME": "Wisp Spinel",
+	 "ROB_ANCIENTWISPSPINEL_DESC": "Very rare Ancient Wisp material."
+	 }
+}

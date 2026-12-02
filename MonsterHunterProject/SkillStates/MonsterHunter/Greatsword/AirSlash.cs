@@ -137,7 +137,8 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                     {
                         if (base.characterMotor.velocity != Vector3.zero) this.storedVelocity = base.characterMotor.velocity;
                         this.hitStopCachedState = base.CreateHitStopCachedState(base.characterMotor, this.animator, "Action.playbackRate");
-                        this.hitPauseTimer = 0.1f + (this.charge * 0.15f);
+                        this.hitPauseTimer = 0.04f + (this.charge * 0.07f);
+                        if (this.isBoosted) this.hitPauseTimer *= 2f;
                         this.inHitPause = true;
                         this.hitCount++;
                         this.hitPauseTimer /= this.hitCount;

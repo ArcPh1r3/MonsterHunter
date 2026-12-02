@@ -88,6 +88,7 @@ namespace MonsterHunter.Content.Survivors
         //internal static SkillDef lockOnSkillDef;
         //internal static SkillDef trickSkillDef;
         internal static SkillDef chargeSlashSkillDef;
+        internal static SkillDef parrySkillDef;
 
         // scepter
         //public static SkillDef holyWaterScepterSkillDef;
@@ -644,6 +645,31 @@ namespace MonsterHunter.Content.Survivors
                     keywordTokens = new string[0]
                 });
 
+            parrySkillDef = Modules.Skills.CreateSkillDef(new SkillDefInfo
+            {
+                skillName = "MonsterHunterParry",
+                skillNameToken = "ROB_MONSTERHUNTER_BODY_PARRY_NAME",
+                skillDescriptionToken = "ROB_MONSTERHUNTER_BODY_PARRY_DESCRIPTION",
+                icon = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texWIPIcon"),
+                activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.MonsterHunter.Skill.ChargeTackleMobile)),
+                activationStateMachineName = "Weapon",
+                baseMaxStock = 1,
+                baseRechargeInterval = 10f,
+                beginSkillCooldownOnSkillEnd = true,
+                canceledFromSprinting = false,
+                forceSprintDuringState = false,
+                fullRestockOnAssign = true,
+                interruptPriority = EntityStates.InterruptPriority.PrioritySkill,
+                resetCooldownTimerOnUse = true,
+                isCombatSkill = true,
+                mustKeyPress = false,
+                cancelSprintingOnActivation = true,
+                rechargeStock = 1,
+                requiredStock = 1,
+                stockToConsume = 1,
+                keywordTokens = new string[0]
+            });
+
             Modules.Skills.AddUtilitySkills(prefab, tackleSkillDef);
 
             //Modules.Skills.AddUnlockablesToFamily(skillLocator.utility.skillFamily, null);
@@ -711,6 +737,27 @@ namespace MonsterHunter.Content.Survivors
                 defaultRenderers);
 
             skins.Add(defaultSkin);
+            #endregion
+
+            #region SilverSkin
+            SkinDef silverSkin = Modules.Skins.NewSkinDef(model,
+                "ROB_MONSTERHUNTER_BODY_SILVER_SKIN_NAME",
+                Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texDefaultSkin"),
+                defaultRenderers);
+
+            silverSkin.skinDefParams.meshReplacements = new SkinDefParams.MeshReplacement[]
+            {
+                new SkinDefParams.MeshReplacement
+                {
+                    mesh = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Mesh>("meshMonsterHunter"),
+                    renderer = mainRenderer,
+                }
+            };
+
+            Material silverMat = Modules.MonsterHunterAssets.CreateMaterial("matMonsterHunterSilver");
+            silverSkin.skinDefParams.rendererInfos[0].defaultMaterial = silverMat;
+
+            skins.Add(silverSkin);
             #endregion
 
             #region HyperSkin

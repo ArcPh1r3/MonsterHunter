@@ -37,21 +37,6 @@
 	 "ROB_MONSTERHUNTER_BODY_SPECIAL_SCEPTER_NAME": "<color=#A556FF>Perfect Judgement</color>",
 	 "ROB_DMONSTERHUNTER_BODY_SPECIAL_SCEPTER_DESCRIPTION": "Unleash <style=cIsDamage>all of your power</style> at once, bathing nearby enemies in <style=cIsDamage>lethal damage</style>. <style=cIsHealth>Expends all of your SDT Gauge.</style>\n<color=#d299ff>SCEPTER: Ravage your foes with summoned swords while active.</color>",
 
-	 "KEYWORD_MIGHTY": "<style=cKeywordName>Mighty</style><style=cSub><style=cIsDamage>Damage</style> scales with <style=cIsHealth>bonus health</style>.",
-
-	 "ROB_BEETLECARAPACE_NAME": "Beetle Carapace",
-	 "ROB_BEETLECARAPACE_DESC": "Beetle Queen material.",
-	 
-	 "ROB_BEETLEPLATE_NAME": "Beetle Plate",
-	 "ROB_BEETLEPLATE_DESC": "Very rare Beetle Queen material.",
-
-	 "ROB_IMPEYE_NAME": "Imp Eye",
-	 "ROB_IMPEYE_DESC": "Very rare Imp Overlord material.",
-
-	 "ROB_TITANCHUNK_NAME": "Titanic Chunk",
-	 "ROB_TITANCHUNK_DESC": "Stone Titan material.",
-
-	 "ROB_BLASTFLUID_NAME": "Distilled Blast Fluid",
-	 "ROB_BLASTFLUID_DESC": "Very rare Stone Titan material."
+	 "KEYWORD_MIGHTY": "<style=cKeywordName>Mighty</style><style=cSub><style=cIsDamage>Damage</style> scales with <style=cIsHealth>bonus health</style>."
 	 }
 }
