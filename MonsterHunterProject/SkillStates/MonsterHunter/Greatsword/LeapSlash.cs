@@ -24,8 +24,10 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
         private float stopwatch;
         private Animator animator;
         private BaseState.HitStopCachedState hitStopCachedState;
+        private Vector3 storedVelocity;
         private float previousAirControl;
         private bool hasHit;
+        private int hitCount = 0;
 
         public override void OnEnter()
         {
@@ -119,6 +121,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 
         public override void OnExit()
         {
+            this.stopwatch = 99f;
             this.FireAttack();
             base.OnExit();
 
@@ -140,12 +143,12 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                     //EffectManager.SimpleMuzzleFlash(this.swordController.swingEffect, base.gameObject, "SwingDown", true);
                     //UnityEngine.Object.Instantiate(this.swordController.swingEffect, FindModelChild("SwingDown"));
 
-                    base.characterMotor.velocity *= 0.25f;
+                    //base.characterMotor.velocity *= 0.25f;
                     base.characterMotor.velocity += Vector3.up * -LeapSlash.dropVelocity;
                 }
             }
 
-            if (base.isAuthority)
+            if (base.isAuthority && this.stopwatch >= this.duration + 0.15f)
             {
                 Ray aimRay = base.GetAimRay();
 
@@ -153,16 +156,19 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                 {
                     if (!this.inHitPause)
                     {
+                        if (base.characterMotor.velocity != Vector3.zero) this.storedVelocity = base.characterMotor.velocity;
                         this.hitStopCachedState = base.CreateHitStopCachedState(base.characterMotor, this.animator, "Action.playbackRate");
-                        this.hitPauseTimer = 0.4f / this.attackSpeedStat;
+                        this.hitPauseTimer = 0.1f + (this.charge * 0.15f);
                         this.inHitPause = true;
+                        this.hitCount++;
+                        this.hitPauseTimer /= this.hitCount;
                     }
 
                     if (!this.hasHit)
                     {
                         this.hasHit = true;
                         //if (base.skillLocator.utility.skillDef.skillNameToken == "PALADIN_UTILITY_DASH_NAME") base.skillLocator.utility.RunRecharge(1f);
-                        this.monsterHunter.gritHandler.TryProc();
+                        if (this.charge > 0f) this.monsterHunter.gritHandler.TryProc();
                     }
                 }
             }
@@ -172,9 +178,32 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
         {
             base.FixedUpdate();
             base.StartAimMode(0.5f, false);
-            this.stopwatch += Time.deltaTime;
+            this.stopwatch += Time.fixedDeltaTime;
             this.monsterHunter.jumpLockoutStopwatch = 0.1f;
             this.characterBody.outOfCombatStopwatch = 0f;
+            this.hitPauseTimer -= Time.fixedDeltaTime;
+
+            if (this.hitPauseTimer <= 0f && this.inHitPause)
+            {
+                base.ConsumeHitStopCachedState(this.hitStopCachedState, base.characterMotor, this.animator);
+                this.inHitPause = false;
+                if (this.storedVelocity != Vector3.zero)
+                {
+                    this.characterMotor.Motor.ForceUnground();
+                    base.characterMotor.velocity = this.storedVelocity;
+                }
+            }
+
+            if (!this.inHitPause)
+            {
+                this.stopwatch += Time.deltaTime;
+            }
+            else
+            {
+                this.stopwatch += 0.05f * Time.deltaTime;
+                if (base.characterMotor) base.characterMotor.velocity = Vector3.zero;
+                if (this.animator) this.animator.SetFloat("Action.playbackRate", 0.05f);
+            }
 
             this.monsterHunter.SetZoom(0.25f + (this.charge * -2.5f), 1f);
 

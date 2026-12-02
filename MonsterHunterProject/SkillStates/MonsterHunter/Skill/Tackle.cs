@@ -101,6 +101,8 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Skill
 
         public override void OnExit()
         {
+            this.characterMotor.disableAirControlUntilCollision = false;
+
             base.OnExit();
 
             base.characterBody.bodyFlags &= ~CharacterBody.BodyFlags.IgnoreFallDamage;
@@ -117,6 +119,8 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Skill
             this.characterBody.isSprinting = true;
             this.characterDirection.forward = this.slipVector;
             this.characterDirection.moveVector = this.slipVector;
+
+            this.characterMotor.disableAirControlUntilCollision = this.characterMotor.velocity.y >= -0.5f;
 
             if (base.isAuthority)
             {

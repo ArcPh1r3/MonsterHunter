@@ -174,6 +174,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.HunterArts
         public override void FixedUpdate()
         {
             base.FixedUpdate();
+            this.StartAimMode(0.5f);
             if (this.animator) this.animator.SetBool("inCombat", true);
             this.hitPauseTimer -= Time.deltaTime;
 
