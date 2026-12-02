@@ -1,4 +1,6 @@
-﻿using RoR2.ContentManagement;
+﻿using RoR2;
+using RoR2.ContentManagement;
+using System.Collections.Generic;
 
 namespace MonsterHunter.Modules
 {
@@ -6,6 +8,8 @@ namespace MonsterHunter.Modules
     {
         internal ContentPack contentPack = new ContentPack();
         public string identifier => MainPlugin.MODUID;
+
+        public static List<EntityStateConfiguration> entityStateConfigurations = new List<EntityStateConfiguration>();
 
         public void Initialize()
         {
@@ -37,6 +41,7 @@ namespace MonsterHunter.Modules
             contentPack.skillFamilies.Add(Skills.skillFamilies.ToArray());
             contentPack.survivorDefs.Add(Prefabs.survivorDefinitions.ToArray());
             contentPack.unlockableDefs.Add(Content.Survivors.MonsterHunter.unlockableDefs.ToArray());
+            contentPack.entityStateConfigurations.Add(entityStateConfigurations.ToArray());
 
             args.ReportProgress(1f);
             yield break;

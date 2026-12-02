@@ -23,6 +23,23 @@ namespace MonsterHunter.Modules
 
         public static ConfigEntry<bool> showAllParts;
 
+
+        internal static ConfigEntry<bool> CharacterEnableConfig(string characterName)
+        {
+            return Config.BindAndOptions("01 - General",
+                         "Enabled",
+                         true,
+                         "Set to false to disable this character", true);
+        }
+
+        internal static ConfigEntry<bool> ForceUnlockConfig(string characterName)
+        {
+            return Config.BindAndOptions("01 - General",
+                         "Force Unlock",
+                         false,
+                         "Makes this character unlocked by default", true);
+        }
+
         internal static void ReadConfig()
         {
             cursed
@@ -74,10 +91,10 @@ false,
             {
                 description = name;
             }
-
+            description += $"\nDefault: {defaultValue}";
             if (restartRequired)
             {
-                description += " (restart required)";
+                description += "\n(restart required)";
             }
 
             ConfigEntry<T> configEntry = myConfig.Bind(section, name, defaultValue, description);
@@ -188,21 +205,22 @@ false,
             return null;
         }
 
-
-        internal static ConfigEntry<bool> CharacterEnableConfig(string characterName)
+        public static ComboTimingConfig ConfigureCombo(string section, string prefix,
+            float baseDuration = 1.2f,
+            float startTime = 0.34f,
+            float endTime = 0.5f,
+            float earlyTime = 0.75f) => ConfigureCombo(new ComboTimingConfig(), section, prefix, baseDuration, startTime, endTime, earlyTime);
+        public static ComboTimingConfig ConfigureCombo(this ComboTimingConfig comboConfig, string section, string prefix,
+            float baseDuration = 1.2f,
+            float startTime = 0.34f,
+            float endTime = 0.5f,
+            float earlyTime = 0.75f)
         {
-            return Config.BindAndOptions("01 - General",
-                         "Enabled",
-                         true,
-                         "Set to false to disable this character", true);
-        }
-
-        internal static ConfigEntry<bool> ForceUnlockConfig(string characterName)
-        {
-            return Config.BindAndOptions("01 - General",
-                         "Force Unlock",
-                         false,
-                         "Makes this character unlocked by default", true);
+            comboConfig.baseDuration = BindAndOptions(section, prefix + "baseDuration", baseDuration, 0f, 5f);
+            comboConfig.startTime    = BindAndOptions(section, prefix + "startTime", startTime, 0f, 5f);
+            comboConfig.endTime      = BindAndOptions(section, prefix + "endTime", endTime, 0f, 5f);
+            comboConfig.earlyExitTime= BindAndOptions(section, prefix + "earlyExitTime", earlyTime, 0f, 5f);
+            return comboConfig;
         }
 
         public static bool GetKeyPressed(ConfigEntry<KeyboardShortcut> entry)
@@ -218,6 +236,14 @@ false,
         }
     }
 
+
+    public class ComboTimingConfig
+    {
+        public ConfigEntry<float> baseDuration;
+        public ConfigEntry<float> startTime;
+        public ConfigEntry<float> endTime;
+        public ConfigEntry<float> earlyExitTime;
+    }
 
     public class StageSpawnInfo 
     {

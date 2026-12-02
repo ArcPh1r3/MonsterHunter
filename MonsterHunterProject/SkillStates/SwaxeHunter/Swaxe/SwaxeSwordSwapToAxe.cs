@@ -8,9 +8,8 @@ namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
     //uppercut
     public class SwaxeSwordSwapToAxe : Combo
     {
-
-        public override float lungeVelocityInput => 0;
-        public override float lungeVelocityForward => 0;
+        public override float lungeVelocityInput => 2;
+        public override float lungeVelocityForward => 2;
         public override float lungeVelocityY => SwaxeHunter.m2s_uppercut_lungeVelocityY.Value;
 
         private bool hasPlayedAnimation2;

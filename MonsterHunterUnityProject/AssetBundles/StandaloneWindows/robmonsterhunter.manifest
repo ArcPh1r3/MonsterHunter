@@ -1,15 +1,15 @@
 ManifestFileVersion: 0
-CRC: 650733139
+CRC: 3079569567
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: d5963f630908dfb1c0d47a0ce4288eb6
+    Hash: 39f2a0b9aee2c189348656c321e1b793
   TypeTreeHash:
     serializedVersion: 2
-    Hash: cb9b0c8b1abaec0ac76acb0d3f9deae8
+    Hash: 5fcbbd349d211b00b65136b20adbad71
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: d5963f630908dfb1c0d47a0ce4288eb6
+    Hash: 39f2a0b9aee2c189348656c321e1b793
 HashAppended: 0
 ClassTypes:
 - Class: 1
@@ -48,6 +48,12 @@ ClassTypes:
   Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
 - Class: 114
   Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 86a3c098a7891ca4fa79f9f07fdfa0ae, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 3fa837e1e64c202478ed4eee9aa2233f, type: 3}
 - Class: 115
   Script: {instanceID: 0}
 - Class: 128
@@ -73,6 +79,14 @@ ClassTypes:
 SerializeReferenceClassIdentifiers:
 - AssemblyName: Assembly-CSharp
   ClassName: ChildLocator/NameTransformPair
+- AssemblyName: Assembly-CSharp
+  ClassName: HG.GeneralSerializer.SerializedField
+- AssemblyName: Assembly-CSharp
+  ClassName: HG.GeneralSerializer.SerializedFieldCollection
+- AssemblyName: Assembly-CSharp
+  ClassName: HG.GeneralSerializer.SerializedValue
+- AssemblyName: Assembly-CSharp
+  ClassName: HG.SerializableSystemType
 - AssemblyName: Unity.TextMeshPro
   ClassName: TMPro.FaceInfo_Legacy
 - AssemblyName: Unity.TextMeshPro
@@ -106,6 +120,7 @@ SerializeReferenceClassIdentifiers:
 - AssemblyName: UnityEngine.UI
   ClassName: UnityEngine.UI.MaskableGraphic/CullStateChangedEvent
 Assets:
+- Assets/MonsterHunter/HUD/texInsufficient.png
 - Assets/MonsterHunter/FBX/old/Animations/Greatshield/Descend.anim
 - Assets/MonsterHunter/Textures/texDSDHeight.png
 - Assets/MonsterHunter/VFX/texGroundSlashDecal.png
@@ -128,7 +143,7 @@ Assets:
 - Assets/MonsterHunter/VFX/DeflectEffect.prefab
 - Assets/MonsterHunter/VFX/SimpleGlyph.prefab
 - Assets/MonsterHunter/HUD/texWeaponBackground.png
-- Assets/MonsterHunter/Materials/SwaxeTemp/Connect Part_Base_color.png
+- Assets/MonsterHunter/_SwaxeHunter/SwaxeTemp/Connect Part_Base_color.png
 - Assets/MonsterHunter/Textures/texDSD.png
 - Assets/MonsterHunter/FBX/old/Animations/Greatshield/Idle.anim
 - Assets/MonsterHunter/FBX/old/SDT/FlyN.anim
@@ -139,8 +154,8 @@ Assets:
 - Assets/MonsterHunter/VFX/SwordSlash/FireSlash2_Black 2.png
 - Assets/MonsterHunter/FBX/old/Animations/Misc/SoulIdle.anim
 - Assets/MonsterHunter/FBX/old/Animations/Greatshield/DescendFast.anim
+- Assets/MonsterHunter/_SwaxeHunter/SwaxeTemp/matSwaxeConnect.mat
 - Assets/MonsterHunter/HUD/Tackle/Gear (1).controller
-- Assets/MonsterHunter/Materials/SwaxeTemp/matSwaxeConnect.mat
 - Assets/MonsterHunter/FBX/old/Animations/Sword/SprintF.anim
 - Assets/MonsterHunter/Icons/Skin/texLeonSkin.png
 - Assets/MonsterHunter/FBX/old/Animations/Yamato/Armature_Uppercut.anim
@@ -204,13 +219,13 @@ Assets:
 - Assets/MonsterHunter/VFX/RedGlyph.prefab
 - Assets/MonsterHunter/FBX/old/Animations/Greatshield/Charge.anim
 - Assets/MonsterHunter/Textures/texSinDevilTriggerOld.png
-- Assets/MonsterHunter/Materials/SwaxeTemp/AxePart_Base_color.png
+- Assets/MonsterHunter/_SwaxeHunter/SwaxeTemp/AxePart_Base_color.png
 - Assets/MonsterHunter/FBX/pillarparticle.fbx
 - Assets/MonsterHunter/VFX/matGlyph 1.mat
 - Assets/MonsterHunter/FBX/LightImpact.anim
 - Assets/MonsterHunter/VFX/texChargeRing.png
 - Assets/MonsterHunter/FBX/old/Animations/Yamato/RunB.anim
-- Assets/MonsterHunter/Materials/SwaxeTemp/Materials/Sword Part_Base_color.mat
+- Assets/MonsterHunter/_SwaxeHunter/SwaxeTemp/Materials/Sword Part_Base_color.mat
 - Assets/MonsterHunter/Materials/texPlaceholder.png
 - Assets/MonsterHunter/Textures/texSinDevilTriggerEmission.png
 - Assets/MonsterHunter/FBX/old/Animations/Nero/RunR.anim
@@ -250,7 +265,7 @@ Assets:
 - Assets/MonsterHunter/Icons/Weapon/texRebellionIcon.png
 - Assets/MonsterHunter/FBX/meshBerserker.mesh
 - Assets/MonsterHunter/FBX/old/Animations/Default/DescendFast.anim
-- Assets/MonsterHunter/Materials/SwaxeTemp/matSwaxeSword.mat
+- Assets/MonsterHunter/_SwaxeHunter/SwaxeTemp/matSwaxeSword.mat
 - Assets/MonsterHunter/FBX/Descend.anim
 - Assets/MonsterHunter/FBX/old/Animations/Misc/PillarSpawn.anim
 - Assets/MonsterHunter/VFX/SimpleGlyphBlue.prefab
@@ -295,16 +310,16 @@ Assets:
 - Assets/MonsterHunter/FBX/old/Animations/Yamato/Armature_Combo2Air.anim
 - Assets/MonsterHunter/FBX/old/Animations/Default/CssIdleIn.anim
 - Assets/MonsterHunter/FBX/old/maskDanteFreefall.mask
+- Assets/MonsterHunter/_SwaxeHunter/TempSwaxe.prefab
 - Assets/MonsterHunter/FBX/old/Animations/Greatshield/RunL.anim
 - Assets/MonsterHunter/HUD/texBlankButton.png
-- Assets/MonsterHunter/VFX/matGlyph.mat
 - Assets/MonsterHunter/FBX/old/Animations/Sword/RunF.anim
 - Assets/MonsterHunter/Icons/Weapon/texYamatoIcon.png
 - Assets/MonsterHunter/VFX/BlueGlyph.prefab
-- Assets/MonsterHunter/TempSwaxe.prefab
 - Assets/MonsterHunter/VFX/matGlyphBlue.mat
-- Assets/MonsterHunter/VFX/SwordSlash/FireSlash3.tga
+- Assets/MonsterHunter/VFX/matGlyph.mat
 - Assets/MonsterHunter/FBX/old/Animations/Yamato/Armature_HeavySlash.anim
+- Assets/MonsterHunter/VFX/SwordSlash/FireSlash3.tga
 - Assets/MonsterHunter/VFX/GlyphCircle.controller
 - Assets/MonsterHunter/FBX/old/Animations/Default/ReadyGuns.anim
 - Assets/MonsterHunter/FBX/old/Animations/Default/SlideIn.anim
@@ -339,18 +354,18 @@ Assets:
 - Assets/MonsterHunter/VFX/SDTSpawn.prefab
 - Assets/MonsterHunter/FBX/old/Animations/Yamato/Descend.anim
 - Assets/MonsterHunter/FBX/CSSIdle.anim
+- Assets/MonsterHunter/_SwaxeHunter/SwaxeTemp/matSwaxeAxe.mat
 - Assets/MonsterHunter/FBX/DefaultPose.anim
-- Assets/MonsterHunter/HUD/NewOverlay.controller
 - Assets/MonsterHunter/FBX/old/Animations/Sword/RunB.anim
 - Assets/MonsterHunter/FBX/old/DanteSin.fbx
 - Assets/MonsterHunter/FBX/old/SDT/FlyL.anim
 - Assets/MonsterHunter/Icons/Skill/texBlankIcon.png
-- Assets/MonsterHunter/Materials/SwaxeTemp/matSwaxeAxe.mat
 - Assets/MonsterHunter/FBX/old/Animations/Greatshield/RunB.anim
-- Assets/MonsterHunter/Materials/SwaxeTemp/Sword Part_Base_color.png
+- Assets/MonsterHunter/_SwaxeHunter/SwaxeTemp/Sword Part_Base_color.png
 - Assets/MonsterHunter/FBX/old/maskDanteLeftArm.mask
 - Assets/MonsterHunter/Icons/Weapon/texOverlordIcon.png
 - Assets/MonsterHunter/FBX/old/DanteGauntlets.fbx
+- Assets/MonsterHunter/HUD/NewOverlay.controller
 - Assets/MonsterHunter/FBX/old/maskDanteGesture.mask
 - Assets/MonsterHunter/animMonsterHunterDisplay.controller
 - Assets/MonsterHunter/VFX/SDTBlink.prefab
@@ -416,5 +431,5 @@ Assets:
 - Assets/MonsterHunter/HUD/Tackle/animTackleGauge.controller
 - Assets/MonsterHunter/Materials/Tex_0000_0.jpg
 - Assets/MonsterHunter/VFX/texEmber.tif
-- Assets/MonsterHunter/HUD/texInsufficient.png
+- Assets/MonsterHunter/_SwaxeHunter/escSwaxeSwordSpecial.asset
 Dependencies: []

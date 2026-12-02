@@ -27,6 +27,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 1.268, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364432}
   m_RootOrder: 4
@@ -71,6 +72,7 @@ Transform:
   m_LocalRotation: {x: -0.6963643, y: -0.12278771, z: 0.12278771, w: 0.6963643}
   m_LocalPosition: {x: 0.25, y: 0.25, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1302656091358445007}
   m_RootOrder: 1
@@ -101,6 +103,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4974792228898272837}
   - {fileID: 1298637141228133186}
@@ -139,6 +142,7 @@ Transform:
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: -0.24, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1235484297320497516}
   m_RootOrder: 4
@@ -169,6 +173,7 @@ Transform:
   m_LocalRotation: {x: 0.5, y: 0.5, z: -0.5, w: -0.5}
   m_LocalPosition: {x: 0.25, y: 0.5, z: 0.35}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1302656091358445007}
   m_RootOrder: 8
@@ -200,6 +205,7 @@ Transform:
   m_LocalRotation: {x: -0.50000006, y: -0.4999999, z: -0.5, w: 0.5}
   m_LocalPosition: {x: 0.000000059604645, y: 0, z: 0}
   m_LocalScale: {x: 0.7792136, y: 0.7792136, z: 0.7792136}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364432}
   m_RootOrder: 2
@@ -215,10 +221,12 @@ SkinnedMeshRenderer:
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -336,6 +344,7 @@ Transform:
   m_LocalRotation: {x: 0.24184482, y: -0.66446304, z: 0.66446304, w: -0.24184482}
   m_LocalPosition: {x: -0.25, y: 0.75, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 480705569532320235}
   m_RootOrder: 3
@@ -366,6 +375,7 @@ Transform:
   m_LocalRotation: {x: -0.37992814, y: 0.5963679, z: -0.5963679, w: -0.37992814}
   m_LocalPosition: {x: -1.5, y: 0, z: -0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1235484297320497516}
   m_RootOrder: 0
@@ -396,6 +406,7 @@ Transform:
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: -0.7071068}
   m_LocalPosition: {x: -0.5, y: 0, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1302656091358445007}
   m_RootOrder: 7
@@ -426,6 +437,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 480705569532320235}
   - {fileID: 1302656091358445007}
@@ -460,6 +472,7 @@ Transform:
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: -0.69, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1235484297320497516}
   m_RootOrder: 5
@@ -490,6 +503,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1235484297320497516}
   m_RootOrder: 6
@@ -520,6 +534,7 @@ Transform:
   m_LocalRotation: {x: -0.75841063, y: 0.059182808, z: -0.56325483, w: 0.32257503}
   m_LocalPosition: {x: 0.25, y: -1, z: 0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 480705569532320235}
   m_RootOrder: 6
@@ -550,6 +565,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 27856795087450597}
   m_RootOrder: 1
@@ -580,6 +596,7 @@ Transform:
   m_LocalRotation: {x: -0.6963643, y: 0.12278771, z: -0.12278771, w: 0.6963643}
   m_LocalPosition: {x: 0, y: 0, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 480705569532320235}
   m_RootOrder: 5
@@ -610,6 +627,7 @@ Transform:
   m_LocalRotation: {x: 0.5, y: -0.5, z: 0.5, w: -0.5}
   m_LocalPosition: {x: 0.25, y: 0.5, z: 0.35}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1302656091358445007}
   m_RootOrder: 9
@@ -640,6 +658,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1.38, z: 4}
   m_LocalScale: {x: 7.871664, y: 8.42695, z: 12.015841}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8972849615707872416}
   m_RootOrder: 0
@@ -670,6 +689,7 @@ Transform:
   m_LocalRotation: {x: -0.6830127, y: 0.1830127, z: -0.1830127, w: 0.6830127}
   m_LocalPosition: {x: -0.75, y: 1, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1302656091358445007}
   m_RootOrder: 4
@@ -700,6 +720,7 @@ Transform:
   m_LocalRotation: {x: -0.13614434, y: 1.7626128e-10, z: -0.00000013008295, w: 0.99068904}
   m_LocalPosition: {x: 0.0000000030267984, y: 0.09029908, z: -0.00000010764052}
   m_LocalScale: {x: 0.99999994, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364430}
   m_RootOrder: 0
@@ -730,6 +751,7 @@ Transform:
   m_LocalRotation: {x: -0.61237246, y: -0.35355335, z: 0.35355335, w: 0.61237246}
   m_LocalPosition: {x: -0.5, y: 0, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1302656091358445007}
   m_RootOrder: 2
@@ -760,6 +782,7 @@ Transform:
   m_LocalRotation: {x: -0.6903455, y: -0.1530461, z: -0.1530461, w: 0.6903455}
   m_LocalPosition: {x: 0.75, y: -0.75, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1235484297320497516}
   m_RootOrder: 2
@@ -790,6 +813,7 @@ Transform:
   m_LocalRotation: {x: 0.24184482, y: -0.66446304, z: 0.66446304, w: -0.24184482}
   m_LocalPosition: {x: 0.5, y: 0.25, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1302656091358445007}
   m_RootOrder: 6
@@ -820,6 +844,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5432105223568445827}
   - {fileID: 8919281812627446600}
@@ -858,6 +883,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 1.88, z: 3.7}
   m_LocalScale: {x: 3.7305722, y: 7.600143, z: 9.005682}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364432}
   m_RootOrder: 7
@@ -888,6 +914,7 @@ Transform:
   m_LocalRotation: {x: 0.24184482, y: -0.66446304, z: 0.66446304, w: -0.24184482}
   m_LocalPosition: {x: -0.25, y: 0.75, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 480705569532320235}
   m_RootOrder: 0
@@ -918,6 +945,7 @@ Transform:
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0.27, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1235484297320497516}
   m_RootOrder: 3
@@ -948,6 +976,7 @@ Transform:
   m_LocalRotation: {x: -0.15607452, y: 0.85972106, z: 0.48626107, w: 0.008402066}
   m_LocalPosition: {x: -0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364432}
   m_RootOrder: 3
@@ -978,6 +1007,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 27856795087450597}
   m_RootOrder: 0
@@ -1008,6 +1038,7 @@ Transform:
   m_LocalRotation: {x: -0.6963643, y: 0.12278771, z: -0.12278771, w: 0.6963643}
   m_LocalPosition: {x: 0.25, y: 0.25, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 480705569532320235}
   m_RootOrder: 1
@@ -1038,6 +1069,7 @@ Transform:
   m_LocalRotation: {x: -0.6830127, y: 0.1830127, z: -0.1830127, w: 0.6830127}
   m_LocalPosition: {x: -0.25, y: 0.75, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 480705569532320235}
   m_RootOrder: 4
@@ -1068,6 +1100,7 @@ Transform:
   m_LocalRotation: {x: -0.18683673, y: -0.734383, z: 0.58317405, w: -0.29271445}
   m_LocalPosition: {x: 0.5, y: 0.25, z: -0.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1302656091358445007}
   m_RootOrder: 0
@@ -1098,6 +1131,7 @@ Transform:
   m_LocalRotation: {x: -0.4967319, y: -0.409576, z: -0.2867883, w: 0.70940644}
   m_LocalPosition: {x: 2, y: 0.75, z: -0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1235484297320497516}
   m_RootOrder: 1
@@ -1128,6 +1162,7 @@ Transform:
   m_LocalRotation: {x: 0.43045935, y: -0.56098557, z: 0.56098557, w: -0.43045935}
   m_LocalPosition: {x: -1, y: 0, z: 2}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 480705569532320235}
   m_RootOrder: 2
@@ -1158,6 +1193,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8397904317805211228}
   - {fileID: 8428573111541953132}
@@ -1190,6 +1226,7 @@ Transform:
   m_LocalRotation: {x: -0.07484087, y: 0.042503007, z: 0.7634768, w: 0.6400747}
   m_LocalPosition: {x: 0.000000012572855, y: 0.044290435, z: -0.000000020489097}
   m_LocalScale: {x: 1, y: 1, z: 1.0000001}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364454}
   m_RootOrder: 0
@@ -1220,6 +1257,7 @@ Transform:
   m_LocalRotation: {x: -0.02272214, y: 0.025481561, z: 0.47044957, w: 0.8817662}
   m_LocalPosition: {x: -0.0069246953, y: 0.10991458, z: -0.005733054}
   m_LocalScale: {x: 1, y: 1, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364452}
   m_Father: {fileID: 6733660618677364426}
@@ -1251,6 +1289,7 @@ Transform:
   m_LocalRotation: {x: 0.16089793, y: 0.08925101, z: -0.061999466, w: 0.98097}
   m_LocalPosition: {x: 0.00000018626451, y: 0.28036243, z: 0.0000000949949}
   m_LocalScale: {x: 1, y: 0.9999999, z: 0.9999997}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364426}
   m_Father: {fileID: 6733660618677364394}
@@ -1282,6 +1321,7 @@ Transform:
   m_LocalRotation: {x: 0.43193263, y: -0.097969115, z: 0.25182602, w: 0.86047655}
   m_LocalPosition: {x: -0.00000008195639, y: 0.28036296, z: -0.000000059604645}
   m_LocalScale: {x: 1, y: 0.9999998, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364424}
   m_Father: {fileID: 6733660618677364392}
@@ -1313,6 +1353,7 @@ Transform:
   m_LocalRotation: {x: 0.06784091, y: -0.055004735, z: -0.2687005, w: 0.95925605}
   m_LocalPosition: {x: 0.015942879, y: 0.11266521, z: 0.0154919}
   m_LocalScale: {x: 0.99999994, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364470}
   m_Father: {fileID: 6733660618677364424}
@@ -1344,6 +1385,7 @@ Transform:
   m_LocalRotation: {x: -0.100335605, y: 0.10010967, z: 0.76543236, w: 0.62771344}
   m_LocalPosition: {x: 0.00000007636845, y: 0.04167196, z: -0.000000005122274}
   m_LocalScale: {x: 1, y: 0.99999994, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364476}
   m_RootOrder: 0
@@ -1374,6 +1416,7 @@ Transform:
   m_LocalRotation: {x: -0.11653854, y: -0.0806716, z: -0.64160705, w: 0.7538244}
   m_LocalPosition: {x: -0.000000095926225, y: 0.04167176, z: 0.00000008009374}
   m_LocalScale: {x: 0.9999999, y: 0.99999994, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364464}
   m_RootOrder: 0
@@ -1404,6 +1447,7 @@ Transform:
   m_LocalRotation: {x: 0.042821698, y: 0.70580894, z: 0.705809, w: 0.042821698}
   m_LocalPosition: {x: -0.4976986, y: 0.33458582, z: 1.1803762}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364364}
   m_RootOrder: 7
@@ -1434,6 +1478,7 @@ Transform:
   m_LocalRotation: {x: 0.036511667, y: -0.7061635, z: 0.7061636, w: -0.036511675}
   m_LocalPosition: {x: 0.7248689, y: 1.5897514, z: -0.035722617}
   m_LocalScale: {x: 1.183138, y: 0.99999994, z: 1.0021468}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364364}
   m_RootOrder: 6
@@ -1464,6 +1509,7 @@ Transform:
   m_LocalRotation: {x: 0.051344156, y: -0.013697134, z: 0.4729646, w: 0.8794775}
   m_LocalPosition: {x: -0.014548466, y: 0.09583213, z: 0.013000658}
   m_LocalScale: {x: 1, y: 0.9999999, z: 0.9999999}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364466}
   m_Father: {fileID: 6733660618677364426}
@@ -1495,6 +1541,7 @@ Transform:
   m_LocalRotation: {x: -0.055214718, y: 0.7049477, z: 0.7049478, w: -0.05521472}
   m_LocalPosition: {x: 1.0137594, y: 0.5839381, z: 0.9329746}
   m_LocalScale: {x: 0.99999994, y: 1, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364364}
   m_RootOrder: 8
@@ -1525,6 +1572,7 @@ Transform:
   m_LocalRotation: {x: -0.11761112, y: -0.26410753, z: 0.7565973, w: 0.5864942}
   m_LocalPosition: {x: -0.11168562, y: 0.3467149, z: 0.01236999}
   m_LocalScale: {x: 0.9999998, y: 0.9999998, z: 0.9999999}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364394}
   m_Father: {fileID: 6733660618677364434}
@@ -1556,6 +1604,7 @@ Transform:
   m_LocalRotation: {x: 0.69185716, y: 0.057587445, z: 0.055522364, w: 0.71758944}
   m_LocalPosition: {x: 6.617445e-24, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 0.99999994, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364434}
   m_Father: {fileID: 6733660618677364440}
@@ -1587,6 +1636,7 @@ Transform:
   m_LocalRotation: {x: -0.4752019, y: -0.42205825, z: 0.61244035, w: -0.47007105}
   m_LocalPosition: {x: 0.11168561, y: 0.34671494, z: 0.012370162}
   m_LocalScale: {x: 0.99999994, y: 0.9999998, z: 0.9999998}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364392}
   m_Father: {fileID: 6733660618677364434}
@@ -1618,6 +1668,7 @@ Transform:
   m_LocalRotation: {x: -0.079829715, y: -0.0627163, z: -0.3323716, w: 0.937669}
   m_LocalPosition: {x: 0.008920509, y: 0.12472874, z: -0.031894583}
   m_LocalScale: {x: 1, y: 0.99999994, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364366}
   m_Father: {fileID: 6733660618677364424}
@@ -1649,6 +1700,7 @@ Transform:
   m_LocalRotation: {x: -0.044866957, y: 0.010685924, z: 0.7747568, w: 0.63057494}
   m_LocalPosition: {x: 0.000000020256266, y: 0.04858307, z: 0.0000000020954758}
   m_LocalScale: {x: 0.99999994, y: 1, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364372}
   m_RootOrder: 0
@@ -1679,6 +1731,7 @@ Transform:
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071067}
   m_LocalPosition: {x: -0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364440}
   - {fileID: 6733660618677364428}
@@ -1718,6 +1771,7 @@ Transform:
   m_LocalRotation: {x: -0.04574763, y: -0.0058627035, z: -0.70343643, w: 0.70926017}
   m_LocalPosition: {x: 0.000000033527613, y: 0.04858302, z: 0.00000006519258}
   m_LocalScale: {x: 0.9999999, y: 0.9999999, z: 1.0000001}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364360}
   m_RootOrder: 0
@@ -1748,6 +1802,7 @@ Transform:
   m_LocalRotation: {x: -0.114105634, y: -0.16452183, z: -0.42777056, w: 0.8814334}
   m_LocalPosition: {x: 0.0022189151, y: 0.12207642, z: -0.058296874}
   m_LocalScale: {x: 0.99999994, y: 1, z: 0.9999999}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364374}
   m_Father: {fileID: 6733660618677364424}
@@ -1779,6 +1834,7 @@ Transform:
   m_LocalRotation: {x: -0.05938818, y: -0.07504934, z: 0.7293594, w: 0.6774035}
   m_LocalPosition: {x: 0.000000009546056, y: 0.04370752, z: -0.0000000055879354}
   m_LocalScale: {x: 0.99999994, y: 0.99999994, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364380}
   m_RootOrder: 0
@@ -1809,6 +1865,7 @@ Transform:
   m_LocalRotation: {x: -0.092742726, y: 0.033280518, z: 0.44810414, w: 0.8885347}
   m_LocalPosition: {x: -0.0066004246, y: 0.111486875, z: -0.0325479}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364362}
   m_Father: {fileID: 6733660618677364426}
@@ -1840,6 +1897,7 @@ Transform:
   m_LocalRotation: {x: -0.045095436, y: 0.08441386, z: -0.597273, w: 0.79630756}
   m_LocalPosition: {x: -0.00000004749745, y: 0.0437077, z: 0.000000078231096}
   m_LocalScale: {x: 0.99999994, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364368}
   m_RootOrder: 0
@@ -1870,6 +1928,7 @@ Transform:
   m_LocalRotation: {x: -0.08120602, y: -0.02851692, z: -0.6374846, w: 0.7656408}
   m_LocalPosition: {x: -0.000000014901161, y: 0.0442904, z: -0.000000019557774}
   m_LocalScale: {x: 1.0000001, y: 0.99999994, z: 1.0000001}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364378}
   m_RootOrder: 0
@@ -1900,6 +1959,7 @@ Transform:
   m_LocalRotation: {x: -0.01112263, y: -0.070272714, z: -0.319207, w: 0.94501054}
   m_LocalPosition: {x: 0.008199692, y: 0.12353782, z: -0.004978341}
   m_LocalScale: {x: 1, y: 1, z: 1.0000001}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364376}
   m_Father: {fileID: 6733660618677364424}
@@ -1931,6 +1991,7 @@ Transform:
   m_LocalRotation: {x: -0.106966175, y: 0.14467964, z: 0.5379161, w: 0.8235729}
   m_LocalPosition: {x: -0.0013883084, y: 0.11309915, z: -0.05884587}
   m_LocalScale: {x: 1, y: 1, z: 0.9999999}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364370}
   m_Father: {fileID: 6733660618677364426}
@@ -1962,6 +2023,7 @@ Transform:
   m_LocalRotation: {x: 0.053560644, y: -0.68229103, z: 0.72687984, w: -0.05706087}
   m_LocalPosition: {x: 6.617445e-24, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1.0000001, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364410}
   - {fileID: 6733660618677364408}
@@ -1994,6 +2056,7 @@ Transform:
   m_LocalRotation: {x: -0.06178771, y: 0.52242774, z: 0.84735686, w: 0.07237413}
   m_LocalPosition: {x: -0.3182056, y: 0.10290319, z: 0.035375994}
   m_LocalScale: {x: 0.99999994, y: 0.99999994, z: 0.99999976}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364364}
   m_RootOrder: 3
@@ -2024,6 +2087,7 @@ Transform:
   m_LocalRotation: {x: -0.009634501, y: 0.70704126, z: -0.7070411, w: 0.009634502}
   m_LocalPosition: {x: 0.6750288, y: 0.7876125, z: -1.5538462}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364364}
   m_RootOrder: 2
@@ -2054,6 +2118,7 @@ Transform:
   m_LocalRotation: {x: 0.13167965, y: 0.69473773, z: -0.69473773, w: -0.13167967}
   m_LocalPosition: {x: -0.46586484, y: 1.1255158, z: 0.0038075522}
   m_LocalScale: {x: 1.1618955, y: 1, z: 1.0267001}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364364}
   m_RootOrder: 5
@@ -2084,6 +2149,7 @@ Transform:
   m_LocalRotation: {x: 0.37381083, y: 0.44785166, z: 0.7629527, w: -0.2785635}
   m_LocalPosition: {x: 0.28851384, y: 0.10290317, z: -0.30274776}
   m_LocalScale: {x: 1, y: 1, z: 0.9999999}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364364}
   m_RootOrder: 4
@@ -2114,6 +2180,7 @@ Transform:
   m_LocalRotation: {x: 0.48163733, y: -0.3890531, z: 0.084674336, w: 0.7807006}
   m_LocalPosition: {x: 0.000000026077032, y: 0.29228243, z: -0.00000016391277}
   m_LocalScale: {x: 1, y: 1.0000001, z: 1.0000001}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364464}
   - {fileID: 6733660618677364378}
@@ -2150,6 +2217,7 @@ Transform:
   m_LocalRotation: {x: 0.08895422, y: 0.5477198, z: 0.11172871, w: 0.82438266}
   m_LocalPosition: {x: -0.00000000721775, y: 0.30550855, z: -0.000000013737008}
   m_LocalScale: {x: 1, y: 1.0000001, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364476}
   - {fileID: 6733660618677364454}
@@ -2186,6 +2254,7 @@ Transform:
   m_LocalRotation: {x: -0.12166343, y: -0.6965616, z: 0.6965616, w: 0.12166343}
   m_LocalPosition: {x: -1.4523766, y: 0.94739866, z: -0.1577487}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364364}
   m_RootOrder: 1
@@ -2216,6 +2285,7 @@ Transform:
   m_LocalRotation: {x: 0.1855245, y: -0.16122267, z: 0.016050808, w: 0.96919054}
   m_LocalPosition: {x: 0.0000000121071935, y: 0.39791352, z: -0.020212136}
   m_LocalScale: {x: 0.99999994, y: 0.99999994, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7734944377552173574}
   m_Father: {fileID: 6733660618677364434}
@@ -2232,6 +2302,8 @@ GameObject:
   - component: {fileID: 6733660618677364432}
   - component: {fileID: 6733660618686712122}
   - component: {fileID: 612100335}
+  - component: {fileID: 1097935930551170878}
+  - component: {fileID: 5971953139546706981}
   m_Layer: 0
   m_Name: mdlMonsterHunter
   m_TagString: Untagged
@@ -2249,6 +2321,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364442}
   - {fileID: 8603661221054467336}
@@ -2263,7 +2336,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &6733660618686712122
 Animator:
-  serializedVersion: 3
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2276,10 +2349,12 @@ Animator:
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &612100335
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2371,6 +2446,36 @@ MonoBehaviour:
     transform: {fileID: 6333343776930914364}
   - name: UpslashMuzzle
     transform: {fileID: 2378530424452614692}
+--- !u!114 &1097935930551170878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6733660618677205744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fa837e1e64c202478ed4eee9aa2233f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  groupName: Lunge
+  hitBoxes:
+  - {fileID: 5558236241021511100}
+--- !u!114 &5971953139546706981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6733660618677205744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fa837e1e64c202478ed4eee9aa2233f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  groupName: Discharge
+  hitBoxes:
+  - {fileID: 5629079735970597026}
 --- !u!1 &6733660618677205746
 GameObject:
   m_ObjectHideFlags: 0
@@ -2397,6 +2502,7 @@ Transform:
   m_LocalRotation: {x: -0.014798996, y: 0.07477183, z: -0.0011097908, w: 0.9970903}
   m_LocalPosition: {x: 4.1523562e-11, y: 0.14786598, z: 0.0000000013213095}
   m_LocalScale: {x: 0.99999994, y: 1, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364430}
   - {fileID: 6733660618677364352}
@@ -2430,6 +2536,7 @@ Transform:
   m_LocalRotation: {x: 0.58648276, y: -0.18673328, z: 0.011968033, w: 0.78805166}
   m_LocalPosition: {x: -0.000000031664968, y: 0.4947513, z: 0.000000011175871}
   m_LocalScale: {x: 1, y: 0.99999994, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364404}
   m_Father: {fileID: 6733660618677364444}
@@ -2461,6 +2568,7 @@ Transform:
   m_LocalRotation: {x: 0.55940783, y: 0.022374785, z: 0.029271446, w: 0.8280734}
   m_LocalPosition: {x: -0.000000007450581, y: 0.4947514, z: 0.000000004656613}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364406}
   m_Father: {fileID: 6733660618677364446}
@@ -2492,6 +2600,7 @@ Transform:
   m_LocalRotation: {x: -0.7071068, y: -3.2428304e-16, z: -3.2428307e-16, w: 0.7071067}
   m_LocalPosition: {x: -2.3279345e-16, y: 1.187836, z: -0.040848795}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364382}
   - {fileID: 6733660618677364356}
@@ -2524,6 +2633,7 @@ Transform:
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: -0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364364}
   m_Father: {fileID: 6733660618677364432}
@@ -2555,6 +2665,7 @@ Transform:
   m_LocalRotation: {x: -0.1681659, y: 0.010100846, z: -0.045416575, w: 0.98466015}
   m_LocalPosition: {x: 0.000000014901161, y: 0.4627783, z: 0.000000011175871}
   m_LocalScale: {x: 0.99999964, y: 1.0000001, z: 0.9999999}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364436}
   m_Father: {fileID: 6733660618677364408}
@@ -2586,6 +2697,7 @@ Transform:
   m_LocalRotation: {x: -0.2290233, y: -0.009554618, z: 0.053192746, w: 0.97191954}
   m_LocalPosition: {x: -0.000000013038516, y: 0.46277815, z: -0.0000000055879354}
   m_LocalScale: {x: 1, y: 1.0000004, z: 0.9999999}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364438}
   m_Father: {fileID: 6733660618677364410}
@@ -2618,6 +2730,7 @@ Transform:
     w: 1}
   m_LocalPosition: {x: 0.000013947487, y: 0.36151344, z: 0.00010480732}
   m_LocalScale: {x: 1, y: 1, z: 1.0000001}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364396}
   m_RootOrder: 0
@@ -2649,6 +2762,7 @@ Transform:
     w: 1}
   m_LocalPosition: {x: -0.000013876706, y: 0.36151335, z: 0.00010479987}
   m_LocalScale: {x: 1.0000001, y: 1, z: 1.0000001}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364398}
   m_RootOrder: 0
@@ -2679,6 +2793,7 @@ Transform:
   m_LocalRotation: {x: 0.22054845, y: -0.7024854, z: -0.099845186, w: 0.66925603}
   m_LocalPosition: {x: 0.000000037252903, y: 0.14921065, z: 0.000000117346644}
   m_LocalScale: {x: 0.99999976, y: 0.9999997, z: 0.99999976}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364462}
   m_Father: {fileID: 6733660618677364358}
@@ -2710,6 +2825,7 @@ Transform:
   m_LocalRotation: {x: 0.35186464, y: -0.53704983, z: 0.22765663, w: 0.73208004}
   m_LocalPosition: {x: -0.0000005736947, y: 0.14921065, z: -0.000000033527613}
   m_LocalScale: {x: 1.0000001, y: 1.0000006, z: 1.0000004}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364456}
   m_Father: {fileID: 6733660618677364352}
@@ -2741,6 +2857,7 @@ Transform:
   m_LocalRotation: {x: 0.6498197, y: 0.019700272, z: -0.051076017, w: 0.75811446}
   m_LocalPosition: {x: 0.049943298, y: 0.104454964, z: -0.054158714}
   m_LocalScale: {x: 1.0000001, y: 1.0000002, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364384}
   - {fileID: 7268622000752330505}
@@ -2773,6 +2890,7 @@ Transform:
   m_LocalRotation: {x: 0.01926736, y: -0.12516296, z: -0.043080196, w: 0.99101317}
   m_LocalPosition: {x: -0.044460032, y: 0.105909824, z: 0.035318732}
   m_LocalScale: {x: 1, y: 0.99999994, z: 1.0000001}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364386}
   m_Father: {fileID: 6733660618677364426}
@@ -2804,6 +2922,7 @@ Transform:
   m_LocalRotation: {x: -0.01823745, y: 0.00900531, z: 0.26327682, w: 0.9645059}
   m_LocalPosition: {x: -0.00000019744039, y: 0.07027988, z: -0.0000000027939677}
   m_LocalScale: {x: 0.99999994, y: 1.0000001, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364402}
   m_RootOrder: 0
@@ -2834,6 +2953,7 @@ Transform:
   m_LocalRotation: {x: 0.0060005495, y: 0.027037332, z: -0.40679806, w: 0.9130982}
   m_LocalPosition: {x: 0.01870993, y: 0.047496114, z: 0.04246463}
   m_LocalScale: {x: 0.99999994, y: 0.9999998, z: 0.9999999}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364400}
   m_Father: {fileID: 6733660618677364424}
@@ -2865,6 +2985,7 @@ Transform:
   m_LocalRotation: {x: 0.17599314, y: 0.0001598074, z: 0.02922547, w: 0.98395747}
   m_LocalPosition: {x: -0.0000000060535967, y: 0.14879915, z: -0.0000000037252903}
   m_LocalScale: {x: 0.99999994, y: 1, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364436}
   m_RootOrder: 0
@@ -2895,6 +3016,7 @@ Transform:
   m_LocalRotation: {x: 0.17693077, y: -0.00016027008, z: -0.02287362, w: 0.98395747}
   m_LocalPosition: {x: -0.0000000081490725, y: 0.14879915, z: -9.313226e-10}
   m_LocalScale: {x: 0.9999999, y: 1, z: 0.9999999}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364438}
   m_RootOrder: 0
@@ -2925,6 +3047,7 @@ Transform:
   m_LocalRotation: {x: -0.0127487695, y: -0.21587798, z: 0.175838, w: 0.96037245}
   m_LocalPosition: {x: -0.12252962, y: 0.17634284, z: -0.057232216}
   m_LocalScale: {x: 0.99999976, y: 0.99999994, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364444}
   m_Father: {fileID: 6733660618677364382}
@@ -2956,6 +3079,7 @@ Transform:
   m_LocalRotation: {x: 0.13827518, y: 0.14950286, z: -0.15199685, w: 0.9671742}
   m_LocalPosition: {x: 0.122529574, y: 0.17634273, z: -0.057232313}
   m_LocalScale: {x: 0.99999976, y: 0.99999994, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364446}
   m_Father: {fileID: 6733660618677364382}
@@ -2987,6 +3111,7 @@ Transform:
   m_LocalRotation: {x: -0.48491526, y: 0.13968347, z: -0.09698823, w: 0.85786885}
   m_LocalPosition: {x: 0.000000048428774, y: 0.07027999, z: 0.000000011175871}
   m_LocalScale: {x: 1, y: 1, z: 0.9999998}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364414}
   m_RootOrder: 0
@@ -3017,11 +3142,56 @@ Transform:
   m_LocalRotation: {x: -0.03644112, y: -0.06801594, z: 0.3346334, w: 0.9391839}
   m_LocalPosition: {x: -0.02925532, y: 0.03723143, z: 0.040186543}
   m_LocalScale: {x: 0.99999994, y: 0.99999994, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6733660618677364412}
   m_Father: {fileID: 6733660618677364426}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: -32.3956, y: -23.462479, z: 50.89661}
+--- !u!1 &6808870172730943850
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 633816160028622256}
+  - component: {fileID: 5629079735970597026}
+  m_Layer: 0
+  m_Name: DischargeHitbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &633816160028622256
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6808870172730943850}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.49, z: 2.03}
+  m_LocalScale: {x: 5.4076705, y: 4.880327, z: 5.3057446}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8972849615707872416}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5629079735970597026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6808870172730943850}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86a3c098a7891ca4fa79f9f07fdfa0ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6836061386278405371
 GameObject:
   m_ObjectHideFlags: 0
@@ -3049,6 +3219,7 @@ Transform:
   m_LocalRotation: {x: 0.000000021855694, y: 0, z: -0, w: 1}
   m_LocalPosition: {x: -0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364432}
   m_RootOrder: 1
@@ -3064,10 +3235,12 @@ SkinnedMeshRenderer:
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -3185,10 +3358,55 @@ Transform:
   m_LocalRotation: {x: -0.57922804, y: -0.40557975, z: 0.18301257, w: 0.6830128}
   m_LocalPosition: {x: 0, y: 0, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1302656091358445007}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 320, y: 270, z: 70}
+--- !u!1 &7249553582854705193
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 925183958087759179}
+  - component: {fileID: 5558236241021511100}
+  m_Layer: 0
+  m_Name: LungeHitbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &925183958087759179
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7249553582854705193}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 1.56}
+  m_LocalScale: {x: 2.9345856, y: 3.0215, z: 3.5591462}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8972849615707872416}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5558236241021511100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7249553582854705193}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86a3c098a7891ca4fa79f9f07fdfa0ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7480295916196120384
 GameObject:
   m_ObjectHideFlags: 0
@@ -3215,6 +3433,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1.54, z: 0}
   m_LocalScale: {x: 1.2889, y: 12.34018, z: 4.672907}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364396}
   m_RootOrder: 1
@@ -3245,6 +3464,7 @@ Transform:
   m_LocalRotation: {x: 0.29883623, y: -0.5416752, z: 0.64085644, w: -0.45451957}
   m_LocalPosition: {x: 0, y: 1.5, z: 0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1302656091358445007}
   m_RootOrder: 3
@@ -3275,6 +3495,7 @@ Transform:
   m_LocalRotation: {x: 0.6830127, y: -0.18301265, z: 0.6830127, w: -0.18301265}
   m_LocalPosition: {x: 0.35, y: 0.4, z: 1.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 480705569532320235}
   m_RootOrder: 7
@@ -3305,6 +3526,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5002681679099820950}
   - {fileID: 4841444311890703551}
@@ -3345,6 +3567,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 1.199, z: 1.065}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6733660618677364432}
   m_RootOrder: 6
@@ -3375,9 +3598,12 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 1.27, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8348722235245510116}
   - {fileID: 6194089176987818626}
+  - {fileID: 925183958087759179}
+  - {fileID: 633816160028622256}
   m_Father: {fileID: 6733660618677364432}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3407,6 +3633,7 @@ Transform:
   m_LocalRotation: {x: 0.5, y: -0.5, z: 0.5, w: -0.5}
   m_LocalPosition: {x: 0.25, y: 0.5, z: 0.35}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1235484297320497516}
   m_RootOrder: 7

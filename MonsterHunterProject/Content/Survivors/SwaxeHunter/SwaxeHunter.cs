@@ -111,12 +111,42 @@ namespace MonsterHunter.Content.Survivors
         [Configure(configSectionSkills, 2000f, max = 10000f)]
         public static ConfigEntry<float> m2s_uppercut_force;
 
+        [Configure(configSectionSkills, 7f, max = 100f)]
+        public static ConfigEntry<float> m4s_dash_velocity;
+
+        [Configure(configSectionSkills, 0.3f, max = 10)]
+        public static ConfigEntry<float> m4s_dash_delay;
+
+        [Configure(configSectionSkills, 1, max = 10)]
+        public static ConfigEntry<float> m4s_discharge_damage;
+        [Configure(configSectionSkills, 0.2f, max = 10)]
+        public static ConfigEntry<float> m4s_discharge_interval;
+        [Configure(configSectionSkills, 1, max = 10)]
+        public static ConfigEntry<float> m4s_end_time;
+        [Configure(configSectionSkills, 25, max = 100)]
+        public static ConfigEntry<float> m4s_end_vel_z;
+        [Configure(configSectionSkills, 20f, max = 100)]
+        public static ConfigEntry<float> m4s_end_vel_y;
+
+
+        public static ComboTimingConfig m2s_tosword1;
+        public static ComboTimingConfig m2s_tosword2;
+        public static ComboTimingConfig m4s_Dash;
+        public static ComboTimingConfig m4s_discharge;
+
         internal void CreateCharacter()
         {
             instance = this;
 
             Config.InitConfigAttributes(typeof(SwaxeHunter));
-
+            m2s_tosword1 = Config.ConfigureCombo(configSectionSkills, "m2s_swaxetosword1_", 
+               1.2f, 0.34f,0.5f,0.6f);
+            m2s_tosword2 = Config.ConfigureCombo(configSectionSkills, "m2s_swaxetosword2_",
+                0.8f, 0.2f, 0.5f, 0.5f);
+            m4s_Dash = Config.ConfigureCombo(configSectionSkills, "m4s_swaxeSwordSpecialDash_",
+                0.6f, 0.1f, 0.8f, 0.75f);
+            m4s_discharge = Config.ConfigureCombo(configSectionSkills, "m4s_discharge_",
+                0.5f, 0.1f, 1f, 0.75f);
             //forceUnlock = Modules.Config.ForceUnlockConfig("Dante");
 
             string nameFormat = "ACHIEVEMENT_{0}_NAME";
@@ -142,13 +172,13 @@ namespace MonsterHunter.Content.Survivors
             displayPrefab = Modules.Prefabs.CreateDisplayPrefab("MonsterHunterDisplay", characterPrefab);
             displayPrefab.GetComponentInChildren<CharacterModel>().gameObject.AddComponent<ModelSkinController>().skins = characterPrefab.GetComponentInChildren<ModelSkinController>().skins.ToArray();
 
-            UnityEngine.Object.Instantiate(Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<GameObject>("TempSwaxe"), displayPrefab.GetComponentInChildren<ChildLocator>().FindChild("HandR"));
+            UnityEngine.Object.Instantiate(Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<GameObject>("TempSwaxe"), displayPrefab.GetComponentInChildren<ChildLocator>().FindChild("WeaponR"));
             
             Modules.MonsterHunterAssets.ConvertAllRenderersToHopooShader(displayPrefab);
 
             displayPrefab.GetComponentInChildren<ChildLocator>().FindChildGameObject("SwordModel").SetActive(false);
 
-            var survivorDef = Modules.Prefabs.RegisterNewSurvivor(characterPrefab, displayPrefab, "MONSTERHUNTER");
+            var survivorDef = Modules.Prefabs.RegisterNewSurvivor(characterPrefab, displayPrefab, "SWAXEHUNTER");
             survivorDef.desiredSortPosition = 3.861f;
             //if (forceUnlock.Value) Modules.Prefabs.RegisterNewSurvivor(characterPrefab, displayPrefab, "DANTE");
             //else Modules.Prefabs.RegisterNewSurvivor(characterPrefab, displayPrefab, "DANTE", characterUnlockableDef);
@@ -294,7 +324,7 @@ namespace MonsterHunter.Content.Survivors
 
             ChildLocator childLocator = newPrefab.GetComponentInChildren<ChildLocator>();
 
-            var swaxe = UnityEngine.Object.Instantiate(Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<GameObject>("TempSwaxe"), childLocator.FindChild("HandR"));
+            var swaxe = UnityEngine.Object.Instantiate(Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<GameObject>("TempSwaxe"), childLocator.FindChild("WeaponR"));
             Modules.MonsterHunterAssets.ConvertAllRenderersToHopooShader(swaxe);
 
             childLocator.FindChildGameObject("SwordModel").SetActive(false);
@@ -620,7 +650,7 @@ namespace MonsterHunter.Content.Survivors
             #endregion
 
             #region Secondary
-            SkillDef chargeSlashSkillDef = Modules.Skills.CreateSkillDef(new SkillDefInfo
+            SkillDef secondary = Modules.Skills.CreateSkillDef(new SkillDefInfo
             {
                 skillName = "MonsterHunterChargeSlash",
                 skillNameToken = "ROB_MONSTERHUNTER_BODY_SECONDARY_NAME",
@@ -637,7 +667,7 @@ namespace MonsterHunter.Content.Survivors
                 interruptPriority = EntityStates.InterruptPriority.Skill,
                 resetCooldownTimerOnUse = true,
                 isCombatSkill = true,
-                mustKeyPress = false,
+                mustKeyPress = true,
                 cancelSprintingOnActivation = true,
                 rechargeStock = 1,
                 requiredStock = 1,
@@ -647,7 +677,7 @@ namespace MonsterHunter.Content.Survivors
                 }
             });
 
-            Modules.Skills.AddSecondarySkills(prefab, chargeSlashSkillDef);
+            Modules.Skills.AddSecondarySkills(prefab, secondary);
             swaxeComponent.AxeSet.secondary = skillLocator.secondary;
             #endregion
 
@@ -736,7 +766,7 @@ namespace MonsterHunter.Content.Survivors
             #endregion
 
             #region Secondary
-            var chargeSlashSkillDef = Modules.Skills.CreateSkillDef(new SkillDefInfo
+            var secondary = Modules.Skills.CreateSkillDef(new SkillDefInfo
             {
                 skillName = "MonsterHunterChargeSlash",
                 skillNameToken = "ROB_MONSTERHUNTER_BODY_SECONDARY_NAME",
@@ -753,7 +783,7 @@ namespace MonsterHunter.Content.Survivors
                 interruptPriority = EntityStates.InterruptPriority.Skill,
                 resetCooldownTimerOnUse = true,
                 isCombatSkill = true,
-                mustKeyPress = false,
+                mustKeyPress = true,
                 cancelSprintingOnActivation = true,
                 rechargeStock = 1,
                 requiredStock = 1,
@@ -766,7 +796,7 @@ namespace MonsterHunter.Content.Survivors
 
             var secondarySlot = Skills.CreateGenericSkillWithSkillFamily(prefab, "sword secondary");
 
-            Modules.Skills.AddSkillsToFamily(secondarySlot._skillFamily, chargeSlashSkillDef);
+            Modules.Skills.AddSkillsToFamily(secondarySlot._skillFamily, secondary);
 
             swaxeComponent.SwordSet.secondary = secondarySlot;
             #endregion
@@ -808,14 +838,14 @@ namespace MonsterHunter.Content.Survivors
             #endregion
 
             #region Special
-            SkillDef moonbreakerSkillDef = Modules.Skills.CreateSkillDef(new SkillDefInfo
+            SkillDef special = Modules.Skills.CreateSkillDef(new SkillDefInfo
             {
                 skillName = "MonsterHunterMoonbreaker",
                 skillNameToken = "ROB_MONSTERHUNTER_BODY_MOONBREAKER_NAME",
                 skillDescriptionToken = "ROB_MONSTERHUNTER_BODY_MOONBREAKER_DESCRIPTION",
                 icon = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texEbonyIvoryIcon"),
-                activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.MonsterHunter.HunterArts.Moonbreaker)),
-                activationStateMachineName = "Weapon",
+                activationState = new EntityStates.SerializableEntityStateType(typeof(SwaxeSwordSpecial)),
+                activationStateMachineName = "Body",
                 baseMaxStock = 1,
                 baseRechargeInterval = 8f,
                 beginSkillCooldownOnSkillEnd = false,
@@ -835,7 +865,7 @@ namespace MonsterHunter.Content.Survivors
 
             var specialSlot = Skills.CreateGenericSkillWithSkillFamily(prefab, "sword special");
 
-            Modules.Skills.AddSkillsToFamily(specialSlot._skillFamily, moonbreakerSkillDef);
+            Modules.Skills.AddSkillsToFamily(specialSlot._skillFamily, special);
 
             swaxeComponent.SwordSet.special = specialSlot;
 

@@ -81,7 +81,7 @@ namespace MonsterHunter
             //devilArmTier.canRestack
 
             new Content.Survivors.MonsterHunter().CreateCharacter();
-            // new Content.Survivors.SwaxeHunter().CreateCharacter(); sry sweeper was null in my assets </3 -★
+            new Content.Survivors.SwaxeHunter().CreateCharacter();
 
             Hook();
 

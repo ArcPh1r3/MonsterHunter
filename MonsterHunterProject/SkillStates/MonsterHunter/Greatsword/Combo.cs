@@ -11,17 +11,20 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 {
     public class Combo : BaseMonsterHunterSkillState, SteppedSkillDef.IStepSetter
     {
-        public virtual float damageCoefficient => 3.4f;
         public virtual float baseDuration => 1.2f;
-        public virtual float attackRecoil => 3f;
-        public virtual float hitHopVelocity => 6f;
         public virtual float attackStartTime => 0.34f;
         public virtual float attackEndTime => 0.5f;
         public virtual float earlyExitTime => 0.75f;
+        public virtual float damageCoefficient => 3.4f;
+        public virtual float attackRecoil => 3f;
+        public virtual float hitHopVelocity => 6f;
         public virtual float hitpauseDuration => 0.25f;
         public virtual float lungeVelocityInput => 16f;
         public virtual float lungeVelocityForward => 6f;
         public virtual float lungeVelocityY => 8f;
+        public virtual bool ignoreAttackSpeed => false;
+        public virtual string hitBoxGroupName => "Sword";
+
         public int swingIndex;
 
         protected bool inCombo;
@@ -39,11 +42,12 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
         protected Vector3 storedVelocity;
         protected GameObject swingEffectInstance;
         protected bool storedJump;
+        protected bool hasCalledEarlyExit;
 
         public override void OnEnter()
         {
             base.OnEnter();
-            this.duration = this.baseDuration / this.attackSpeedStat;
+            this.duration = ignoreAttackSpeed ? this.baseDuration : this.baseDuration / this.attackSpeedStat;
             this.earlyExitDuration = this.duration * this.earlyExitTime;
             this.hasFired = false;
             this.cancelling = false;
@@ -59,7 +63,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 
             if (modelTransform)
             {
-                hitBoxGroup = Array.Find<HitBoxGroup>(modelTransform.GetComponents<HitBoxGroup>(), (HitBoxGroup element) => element.groupName == "Sword");
+                hitBoxGroup = Array.Find<HitBoxGroup>(modelTransform.GetComponents<HitBoxGroup>(), (HitBoxGroup element) => element.groupName == hitBoxGroupName);
             }
 
             //if (this.swingIndex > 1) {
@@ -255,20 +259,28 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 
             if (base.isAuthority)
             {
-                //if (base.fixedAge >= this.earlyExitDuration && base.inputBank.skill1.down)
-                //{
-                //    var nextSwing = new Slash();
-                //    nextSwing.swingIndex = this.swingIndex + 1;
-                //    this.outer.SetNextState(nextSwing);
-                //    return;
-                //} 
+                if (base.fixedAge >= this.earlyExitDuration && !hasCalledEarlyExit)
+                {
+                    hasCalledEarlyExit = true;
+                    OnEarlyExitAuthority();
+                } 
 
                 if (this.stopwatch >= this.duration)
                 {
-                    this.outer.SetNextStateToMain();
+                    SetNextStateAuthority();
                     return;
                 }
             }
+        }
+
+        protected virtual void OnEarlyExitAuthority()
+        {
+
+        }
+
+        protected virtual void SetNextStateAuthority()
+        {
+            this.outer.SetNextStateToMain();
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()
