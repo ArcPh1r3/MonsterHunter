@@ -9,7 +9,7 @@ namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
     {
         public override float lungeVelocityInput => 2;
         public override float lungeVelocityForward => 2;
-        public override float lungeVelocityY => 0;
+        public override float lungeVelocityY => 2;
 
         public override float baseDuration => SwaxeHunter.m2s_tosword1.baseDuration.Value;
         public override float attackStartTime => SwaxeHunter.m2s_tosword1.startTime.Value;
@@ -57,7 +57,7 @@ namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
     {
         public override float lungeVelocityInput => 2;
         public override float lungeVelocityForward => 2;
-        public override float lungeVelocityY => 0;
+        public override float lungeVelocityY => 2;
 
         public override float baseDuration =>    SwaxeHunter.m2s_tosword2.baseDuration.Value;
         public override float attackStartTime => SwaxeHunter.m2s_tosword2.startTime.Value;

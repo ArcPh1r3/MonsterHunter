@@ -45,12 +45,17 @@ namespace MonsterHunter.Modules
             entityStates.Add(typeof(SkillStates.SwaxeHunterStates.Swaxe.SwaxeAxeCombo));
             entityStates.Add(typeof(SkillStates.SwaxeHunterStates.Swaxe.SwaxeAxeSwapToSword));
             entityStates.Add(typeof(SkillStates.SwaxeHunterStates.Swaxe.SwaxeAxeSwapToSwordSwing2));
+            entityStates.Add(typeof(SkillStates.SwaxeHunterStates.Swaxe.SwaxeAxeFadeSlash));
+            entityStates.Add(typeof(SkillStates.SwaxeHunterStates.Swaxe.SwaxeAxeSpecial));
+            EntityStateConfiguration escSwaxeAxeSpecial = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<EntityStateConfiguration>("escSwaxeAxeSpecial");
+            ContentPacks.entityStateConfigurations.Add(escSwaxeAxeSpecial);
+
             entityStates.Add(typeof(SkillStates.SwaxeHunterStates.Swaxe.SwaxeSwordCombo));
             entityStates.Add(typeof(SkillStates.SwaxeHunterStates.Swaxe.SwaxeSwordSwapToAxe));
+            
             entityStates.Add(typeof(SkillStates.SwaxeHunterStates.Swaxe.SwaxeSwordSpecial));
             EntityStateConfiguration escSwaxeSwordSpecial = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<EntityStateConfiguration>("escSwaxeSwordSpecial");
             ContentPacks.entityStateConfigurations.Add(escSwaxeSwordSpecial);
-
             entityStates.Add(typeof(SkillStates.SwaxeHunterStates.Swaxe.SwaxeSwordSpecialDischarge));
             entityStates.Add(typeof(SkillStates.SwaxeHunterStates.Swaxe.SwaxeSwordSpecialDischargeLatched));
             entityStates.Add(typeof(SkillStates.SwaxeHunterStates.Swaxe.SwaxeSwordSpecialDischargeExit));

@@ -1,15 +1,15 @@
 ManifestFileVersion: 0
-CRC: 3079569567
+CRC: 998792063
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: 39f2a0b9aee2c189348656c321e1b793
+    Hash: 56f2dc10bc0550d4b9a1a85b45dc2203
   TypeTreeHash:
     serializedVersion: 2
     Hash: 5fcbbd349d211b00b65136b20adbad71
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: 39f2a0b9aee2c189348656c321e1b793
+    Hash: 56f2dc10bc0550d4b9a1a85b45dc2203
 HashAppended: 0
 ClassTypes:
 - Class: 1
@@ -279,10 +279,10 @@ Assets:
 - Assets/MonsterHunter/Icons/Weapon/texQueenIcon.png
 - Assets/MonsterHunter/VFX/SwordSlash/FireSlash3 1.tga
 - Assets/MonsterHunter/FBX/FreefallL.anim
-- Assets/MonsterHunter/FBX/FreefallN.anim
+- Assets/MonsterHunter/_SwaxeHunter/Sword AXE.fbx
 - Assets/MonsterHunter/HUD/RobTackleGauge.prefab
 - Assets/MonsterHunter/FBX/old/Animations/Nero/RunF.anim
-- Assets/MonsterHunter/FBX/Sword AXE.fbx
+- Assets/MonsterHunter/FBX/FreefallN.anim
 - Assets/MonsterHunter/VFX/texMoonsThin.png
 - Assets/MonsterHunter/FBX/old/SDT/FlyF.anim
 - Assets/MonsterHunter/HUD/texRadialInner.png
@@ -344,6 +344,7 @@ Assets:
 - Assets/MonsterHunter/VFX/texSpeedLine.png
 - Assets/MonsterHunter/FBX/RunF.anim
 - Assets/MonsterHunter/Icons/Skin/texMasterySkin.png
+- Assets/MonsterHunter/_SwaxeHunter/escSwaxeAxeSpecial.asset
 - Assets/MonsterHunter/Icons/Skill/texColossusSkillIcon.png
 - Assets/MonsterHunter/FBX/old/DanteGreatshield.fbx
 - Assets/MonsterHunter/Icons/Skill/texTricksterIcon.png

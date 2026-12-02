@@ -104,36 +104,65 @@ namespace MonsterHunter.Content.Survivors
         public const string bodyNameToken = "ROB_MONSTERHUNTER_BODY_NAME";
 
 
-        public const string configSectionSkills = "skills";
+        public const string configSectionSkills = "skillse";
         [Configure(configSectionSkills, 18f, max = 100f)]
         public static ConfigEntry<float> m2s_uppercut_lungeVelocityY;
 
         [Configure(configSectionSkills, 2000f, max = 10000f)]
         public static ConfigEntry<float> m2s_uppercut_force;
 
+        [Configure(configSectionSkills, 15f, max = 100f)]
+        public static ConfigEntry<float> m3a_fade_velocityZ;
+        [Configure(configSectionSkills, 0.8f, max = 1f)]
+        public static ConfigEntry<float> m3_fade_gather_percent;
+        [Configure(configSectionSkills, 0.5f, max = 11f)]
+        public static ConfigEntry<float> m3_fade_gather_time;
+        [Configure(configSectionSkills, 0, min = -100, max = 110)]
+        public static ConfigEntry<float> m3_fade_gather_forward;
+        [Configure(configSectionSkills, 11f, max = 110)]
+        public static ConfigEntry<float> m3_fade_gather_y;
+        [Configure(configSectionSkills, 1f, min = -110, max = 110)]
+        public static ConfigEntry<float> m3_fade_gather_final;
+
         [Configure(configSectionSkills, 7f, max = 100f)]
         public static ConfigEntry<float> m4s_dash_velocity;
-
         [Configure(configSectionSkills, 0.3f, max = 10)]
         public static ConfigEntry<float> m4s_dash_delay;
 
-        [Configure(configSectionSkills, 1, max = 10)]
+        [Configure(configSectionSkills, 1f, max = 10)]
         public static ConfigEntry<float> m4s_discharge_damage;
         [Configure(configSectionSkills, 0.2f, max = 10)]
         public static ConfigEntry<float> m4s_discharge_interval;
-        [Configure(configSectionSkills, 1, max = 10)]
+        [Configure(configSectionSkills, 1f, max = 10)]
+        public static ConfigEntry<float> m4s_discharge_latchoffset;
+
+        [Configure(configSectionSkills, 1f, max = 10)]
         public static ConfigEntry<float> m4s_end_time;
-        [Configure(configSectionSkills, 25, max = 100)]
+        [Configure(configSectionSkills, 25f, max = 100)]
         public static ConfigEntry<float> m4s_end_vel_z;
         [Configure(configSectionSkills, 20f, max = 100)]
         public static ConfigEntry<float> m4s_end_vel_y;
 
 
+
+        [Configure(configSectionSkills, 5f, max = 100f)]
+        public static ConfigEntry<float> m4a_dash_velocity;
+        [Configure(configSectionSkills, 1000f, max = 10000f)]
+        public static ConfigEntry<float> m4a_dash_force;
+        [Configure(configSectionSkills, 1000f, max = 10000f)]
+        public static ConfigEntry<float> m4a_dash_forceY;
+        [Configure(configSectionSkills, 0.5f, max = 10)]
+        public static ConfigEntry<float> m4a_dash_delay;
+        [Configure(configSectionSkills, 0.3f, max = 100f)]
+        public static ConfigEntry<float> m4a_dash_interval;
+
         public static ComboTimingConfig m2s_tosword1;
         public static ComboTimingConfig m2s_tosword2;
+        public static ComboTimingConfig m3a_fade;
         public static ComboTimingConfig m4s_Dash;
         public static ComboTimingConfig m4s_discharge;
-
+        public static ComboTimingConfig m4a_Dash;
+        
         internal void CreateCharacter()
         {
             instance = this;
@@ -143,10 +172,14 @@ namespace MonsterHunter.Content.Survivors
                1.2f, 0.34f,0.5f,0.6f);
             m2s_tosword2 = Config.ConfigureCombo(configSectionSkills, "m2s_swaxetosword2_",
                 0.8f, 0.2f, 0.5f, 0.5f);
-            m4s_Dash = Config.ConfigureCombo(configSectionSkills, "m4s_swaxeSwordSpecialDash_",
+            m3a_fade = Config.ConfigureCombo(configSectionSkills, "m3a_fade_",
+               1.2f, 0.34f, 0.5f, 0.6f);
+            m4s_Dash = Config.ConfigureCombo(configSectionSkills, "m4s_Dash_",
                 0.6f, 0.1f, 0.8f, 0.75f);
             m4s_discharge = Config.ConfigureCombo(configSectionSkills, "m4s_discharge_",
                 0.5f, 0.1f, 1f, 0.75f);
+            m4a_Dash = Config.ConfigureCombo(configSectionSkills, "m4a_Dash_",
+                1.2f, 0.1f, 0.8f, 0.75f);
             //forceUnlock = Modules.Config.ForceUnlockConfig("Dante");
 
             string nameFormat = "ACHIEVEMENT_{0}_NAME";
@@ -688,7 +721,7 @@ namespace MonsterHunter.Content.Survivors
                 skillNameToken = "ROB_MONSTERHUNTER_BODY_TACKLE_NAME",
                 skillDescriptionToken = "ROB_MONSTERHUNTER_BODY_TACKLE_DESCRIPTION",
                 icon = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texSpardaIcon"),
-                activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.MonsterHunter.Skill.ChargeTackleMobile)),
+                activationState = new EntityStates.SerializableEntityStateType(typeof(SwaxeAxeFadeSlash)),
                 activationStateMachineName = "Weapon",
                 baseMaxStock = 1,
                 baseRechargeInterval = 10f,
@@ -720,7 +753,7 @@ namespace MonsterHunter.Content.Survivors
                 skillNameToken = "ROB_MONSTERHUNTER_BODY_MOONBREAKER_NAME",
                 skillDescriptionToken = "ROB_MONSTERHUNTER_BODY_MOONBREAKER_DESCRIPTION",
                 icon = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texMeleeIcon"),
-                activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.MonsterHunter.HunterArts.Moonbreaker)),
+                activationState = new EntityStates.SerializableEntityStateType(typeof(SwaxeAxeSpecial)),
                 activationStateMachineName = "Weapon",
                 baseMaxStock = 1,
                 baseRechargeInterval = 8f,
@@ -744,7 +777,7 @@ namespace MonsterHunter.Content.Survivors
 
             //Modules.Skills.AddUnlockablesToFamily(skillLocator.special.skillFamily, null, crossUnlockableDef, pistolUnlockableDef);
             #endregion
-        }
+}
 
         private static void AddSwordSkills(GameObject prefab, SkillLocator skillLocator, SwaxeSwapComponent swaxeComponent)
         {
