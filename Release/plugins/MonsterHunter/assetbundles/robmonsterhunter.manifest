@@ -1,9 +1,9 @@
 ManifestFileVersion: 0
-CRC: 3560301145
+CRC: 377794823
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: 26e2ce80f6640fabb4e1dfa1e1b039d5
+    Hash: d7e7f93f292d995f2ebf99946b4405c3
   TypeTreeHash:
     serializedVersion: 2
     Hash: 6a75414caa5f398de629995da01b4b7f
@@ -242,6 +242,7 @@ Assets:
 - Assets/MonsterHunter/HUD/Tackle/New Animation.anim
 - Assets/MonsterHunter/Textures/texSinDevilTriggerEmission.png
 - Assets/MonsterHunter/FBX/old/SDT/RunB.anim
+- Assets/MonsterHunter/Textures/texMonsterHunterSilver.png
 - Assets/MonsterHunter/HUD/texTackleGaugeGear.png
 - Assets/MonsterHunter/FBX/old/Animations/Yamato/Descend.anim
 - Assets/MonsterHunter/HUD/texRadialSelectionOuter.png
@@ -355,6 +356,7 @@ Assets:
 - Assets/MonsterHunter/HUD/texWeaponBackground.png
 - Assets/MonsterHunter/FBX/Idle.anim
 - Assets/MonsterHunter/Textures/texDSDHeight.png
+- Assets/MonsterHunter/Materials/matMonsterHunterSilver.mat
 - Assets/MonsterHunter/VFX/matRing.mat
 - Assets/MonsterHunter/_SwaxeHunter/SwaxeTemp/Sword Part_Base_color.png
 - Assets/MonsterHunter/HUD/texItemExclamation.png
