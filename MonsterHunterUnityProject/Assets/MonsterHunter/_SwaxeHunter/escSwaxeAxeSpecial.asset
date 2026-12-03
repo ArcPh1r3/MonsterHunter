@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
+  m_Name: escSwaxeAxeSpecial
+  m_EditorClassIdentifier: 
+  targetType:
+    assemblyQualifiedName: MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe.SwaxeAxeSpecial,
+      MonsterHunter, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  serializedFieldsCollection:
+    serializedFields:
+    - fieldName: duration
+      fieldValue:
+        stringValue: 0.5
+        objectValue: {fileID: 0}
+    - fieldName: lungeMinVelocity
+      fieldValue:
+        stringValue: 0
+        objectValue: {fileID: 0}
+    - fieldName: lungeMaxVelocity
+      fieldValue:
+        stringValue: 11
+        objectValue: {fileID: 0}
+    - fieldName: velocityCurve
+      fieldValue:
+        stringValue: '{"preWrapMode":8,"postWrapMode":8,"keys":[{"time":0.0,"value":0.0,"inTangent":0.0,"outTangent":0.0,"inWeight":0.0,"outWeight":0.0,"weightedMode":0,"tangentMode":0},{"time":0.020856212824583055,"value":0.0,"inTangent":0.0,"outTangent":0.0,"inWeight":0.0,"outWeight":0.0,"weightedMode":0,"tangentMode":0},{"time":0.11649394035339356,"value":0.04767139256000519,"inTangent":1.4064403772354127,"outTangent":8.76213550567627,"inWeight":0.37952661514282229,"outWeight":0.04058036953210831,"weightedMode":0,"tangentMode":1},{"time":0.17817814648151399,"value":0.9981842041015625,"inTangent":0.0,"outTangent":0.0,"inWeight":0.3333333432674408,"outWeight":0.3333333432674408,"weightedMode":0,"tangentMode":0},{"time":0.5808992981910706,"value":0.9494590759277344,"inTangent":-0.372083455324173,"outTangent":-0.3684375286102295,"inWeight":0.09421973675489426,"outWeight":0.2774227559566498,"weightedMode":0,"tangentMode":1},{"time":0.7219914793968201,"value":0.1017906591296196,"inTangent":-0.2077905684709549,"outTangent":-0.2077905684709549,"inWeight":0.3091295659542084,"outWeight":0.0,"weightedMode":0,"tangentMode":0},{"time":1.0,"value":0.0,"inTangent":0.0,"outTangent":0.0,"inWeight":0.0,"outWeight":0.0,"weightedMode":0,"tangentMode":0}]}'
+        objectValue: {fileID: 0}
+    - fieldName: forceUnground
+      fieldValue:
+        stringValue: 0
+        objectValue: {fileID: 0}
+    - fieldName: doNotSetFakeActorLayer
+      fieldValue:
+        stringValue: 1
+        objectValue: {fileID: 0}
+    - fieldName: movementInputDirection
+      fieldValue:
+        stringValue: 0
+        objectValue: {fileID: 0}
+    - fieldName: useRootMotion
+      fieldValue:
+        stringValue: 0
+        objectValue: {fileID: 0}

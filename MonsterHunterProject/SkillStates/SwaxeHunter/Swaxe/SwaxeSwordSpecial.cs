@@ -2,11 +2,14 @@
 using MonsterHunter.Content.Components;
 using MonsterHunter.Content.Survivors;
 using MonsterHunter.SkillStates.MonsterHunter.Greatsword;
+using Rewired.UI;
 using RoR2;
 using RoR2BepInExPack.GameAssetPathsBetter;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.Networking;
 
 namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
 {
@@ -22,6 +25,7 @@ namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
 
         private float delayStopwatch;
         private HurtBox hitTarget;
+        private Vector3 hitOffset;
 
         public override void OnEnter()
         {
@@ -30,6 +34,36 @@ namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
             base.OnEnter(); 
 
             PlayAnimation("FullBody, Override", "Combo1", "Action.playbackRate", 1);
+
+            attack.modifyOutgoingOverlapInfoCallback = overlapCallback;
+        }
+
+        private void overlapCallback(List<OverlapAttack.OverlapInfo> hitList)
+        {
+            float closestDistance = float.PositiveInfinity;
+            OverlapAttack.OverlapInfo closestHit = default;
+            for (int i = 0; i < hitList.Count; i++)
+            {
+                if (hitList[i].hurtBox.healthComponent.body.rigidbody.mass < 250)
+                {
+                    continue;
+                }
+                var sqrDistance = (hitList[i].hitPosition - characterBody.corePosition).sqrMagnitude;
+                if (sqrDistance < closestDistance)
+                {
+                    closestDistance = sqrDistance;
+                    closestHit = hitList[i];
+                }
+            }
+
+            //didn't find anything
+            if(closestDistance == float.PositiveInfinity)
+            {
+                return;
+            }
+
+            hitTarget = closestHit.hurtBox;
+            hitOffset = closestHit.hitPosition - closestHit.hurtBox.transform.position - characterDirection.forward * SwaxeHunter.m4s_discharge_latchoffset.Value;
         }
 
         public override void FixedUpdate()
@@ -47,6 +81,7 @@ namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
             {
                 var state = new SwaxeSwordSpecialDischargeLatched();
                 state.targetHurtBox = hitTarget;
+                state.offset = hitOffset;
                 outer.SetNextState(state);
             }
         }
@@ -54,12 +89,6 @@ namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
         protected override void SetNextStateAuthority()
         {
             outer.SetNextState(new SwaxeSwordSpecialDischarge());
-        }
-
-        protected override void OnHitAuthority()
-        {
-            base.OnHitAuthority();
-            hitTarget = hitResults[0];
         }
 
         public override void FireAttackEnter()
@@ -78,7 +107,126 @@ namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
 
     public class SwaxeSwordSpecialDischargeLatched : SwaxeSwordSpecialDischarge
     {
-        internal HurtBox targetHurtBox;
+        public HurtBox targetHurtBox;
+        public Vector3 offset;
+
+        private GameObject _anchor;
+
+
+        private Vector3 _initialPosition;
+        private Vector3 _lastPosition;
+
+        private Quaternion _lastRotation;
+
+        private Transform _modelTransform;
+
+        public override void OnEnter()
+        {
+            base.OnEnter();
+
+            characterBody.fakeActorCounter++;
+
+            _anchor = new GameObject("aliemAnchor");
+            _anchor.transform.SetParent(targetHurtBox.transform);
+            _anchor.transform.position = targetHurtBox.transform.position + offset;
+            _anchor.transform.rotation = Util.QuaternionSafeLookRotation(-offset);
+
+            _modelTransform = GetModelTransform();
+            _initialPosition = _modelTransform ? _modelTransform.position : transform.position;
+            _lastPosition = _initialPosition;
+
+            _lastRotation = transform.rotation;
+
+            this.modelLocator.enabled = false;
+        }
+        public override void Update()
+        {
+            base.Update();
+
+            if (targetHurtBox != null)
+            {
+                UpdateRidingPosition();
+            }
+        }
+        private void UpdateRidingPosition(bool fixedUpdate = false)
+        {
+            Vector3 lerpPosition = Vector3.Lerp(_initialPosition, _anchor.transform.position, base.fixedAge * 3);
+
+            lerpPosition = Vector3.Lerp(_lastPosition, lerpPosition, 0.5f);
+
+            characterMotor.Motor.SetPosition(lerpPosition);
+
+            if (_modelTransform)
+            {
+                _modelTransform.position = lerpPosition;
+                Quaternion rotation = Quaternion.Lerp(_lastRotation, _anchor.transform.rotation, 0.1f);
+                _modelTransform.rotation = rotation;
+                characterDirection.forward = -offset;
+                _lastRotation = rotation;
+            }
+
+            _lastPosition = lerpPosition;
+        }
+
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+
+            if (targetHurtBox.healthComponent.alive)
+            {
+                if (base.isAuthority && base.characterMotor)
+                {
+                    characterMotor.moveDirection = Vector3.zero;
+                    characterMotor.velocity = Vector3.zero;
+                    characterMotor.rootMotion = Vector3.zero;
+
+                    if (targetHurtBox != null )
+                    {
+                        UpdateRidingPosition(true);
+                    }
+                    else
+                    {
+                        StopRiding();
+                        return;
+                    }
+                }
+            }
+            else
+            {
+                StopRiding();
+                return;
+            }
+        }
+
+        private void StopRiding()
+        {
+            if (modelLocator.enabled)
+            {
+                return;
+            }
+            characterBody.fakeActorCounter--;
+            modelLocator.enabled = true;
+            UnityEngine.Object.Destroy(_anchor);
+        }
+
+        public override void OnExit()
+        {
+            StopRiding();
+            base.OnExit();
+        }
+
+        public override void OnSerialize(NetworkWriter writer)
+        {
+            base.OnSerialize(writer);
+            writer.Write((Vector3)offset);
+            writer.Write(HurtBoxReference.FromHurtBox(targetHurtBox));
+        }
+        public override void OnDeserialize(NetworkReader reader)
+        {
+            base.OnDeserialize(reader);
+            offset = reader.ReadVector3();
+            targetHurtBox = reader.ReadHurtBoxReference().ResolveHurtBox();
+        }
     }
 
     public class SwaxeSwordSpecialDischarge : Combo
@@ -90,11 +238,11 @@ namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
         public override float earlyExitTime => SwaxeHunter.m4s_discharge.earlyExitTime.Value;
         public override string hitBoxGroupName => "Discharge";
         public override bool ignoreAttackSpeed => true;
-
-        public float baseRepeatInterval => SwaxeHunter.m4s_discharge_interval.Value;
         public override float lungeVelocityInput => 0;
         public override float lungeVelocityForward => 0;
         public override float lungeVelocityY => 0;
+
+        public float baseRepeatInterval => SwaxeHunter.m4s_discharge_interval.Value;
 
         private float repeatInterval;
         private float repeatStopwatch;

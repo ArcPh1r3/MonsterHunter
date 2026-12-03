@@ -19,6 +19,7 @@ namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
         public virtual float hitpauseDuration => 0.25f;
         public virtual string hitboxGroupName => "Sword";
 
+        protected bool hitstopAvailable = true;
         protected float earlyExitDuration;
         protected float hitPauseTimer;
         protected bool inHitPause;
@@ -68,7 +69,7 @@ namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
 
         protected virtual void OnHitAuthority()
         {
-            if (!this.inHitPause)
+            if (!this.inHitPause && hitstopAvailable)
             {
                 //if (base.characterMotor.velocity != Vector3.zero) this.storedVelocity = base.characterMotor.velocity;
                 this.hitPauseTimer = hitpauseDuration / this.attackSpeedStat;
@@ -152,7 +153,7 @@ namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
                 fixedAge -= Time.deltaTime;
                 lungeStopwatch -= Time.deltaTime;
                 this.stopwatch += 0.05f * Time.deltaTime;
-                if (this.animator) this.animator.SetFloat("Action.playbackRate", 0.05f);
+                //if (this.animator) this.animator.SetFloat("Action.playbackRate", 0.05f);
             }
 
             float startTime = this.attackStartTime;
