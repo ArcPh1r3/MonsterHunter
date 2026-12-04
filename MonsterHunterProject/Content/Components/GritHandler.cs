@@ -27,6 +27,7 @@ namespace MonsterHunter.Content.Components
         public float regenTimer;
         private float regenTickStopwatch;
         private bool onCooldown = false;
+        private bool isMax = false;
 
         private void Awake()
         {
@@ -79,7 +80,14 @@ namespace MonsterHunter.Content.Components
                     }
                     this.cachedHealth = this.healthComponent.combinedHealthFraction;
 
-                    if (this.grit >= 0.5f) this.grit = 0.5f;
+                    if (this.grit >= 0.5f)
+                    {
+                        if (!this.isMax) this.MaxGritEffect();
+
+                        this.grit = 0.5f;
+                        this.isMax = true;
+                    }
+                    else this.isMax = false;
                     if (this.healthComponent.healthFraction >= 1f) this.grit = 0f;
                 }
             }
@@ -126,7 +134,7 @@ namespace MonsterHunter.Content.Components
         public void TryProc()
         {
             if (this.cooldown > 0f) return;
-            if (this.grit <= 0.1f) return;
+            if (this.grit <= 0.05f) return;
             
             if (this.monsterHunter.HasEnchantment(EnchantmentCatalog.Ravenous))
             {
@@ -138,11 +146,11 @@ namespace MonsterHunter.Content.Components
 
                 if (NetworkServer.active) this.healthComponent.Heal(this.grit * this.healthComponent.fullCombinedHealth, default(ProcChainMask), false);
 
+                this.AddGritOverlay(this.grit);
                 this.grit = 0f;
 
                 //Chat.AddMessage("Grit procced, healing for " + this.healthComponent.fullCombinedHealth * this.regenAmount + " over 10 seconds");
 
-                this.AddGritOverlay();
                 return;
             }
 
@@ -151,24 +159,27 @@ namespace MonsterHunter.Content.Components
             this.cooldown = 8f;
             this.regenTimer = 3f;
             this.regenAmount = this.grit;
+            this.AddGritOverlay(this.grit);
             this.grit = 0f;
 
             //Chat.AddMessage("Grit procced, healing for " + this.healthComponent.fullCombinedHealth * this.regenAmount + " over 10 seconds");
 
-            this.AddGritOverlay();
         }
 
-        private void AddGritOverlay()
+        private void AddGritOverlay(float cachedGrit)
         {
             if (this.characterBody.modelLocator && this.characterBody.modelLocator.modelTransform)
             {
+                float intensity = Util.Remap(cachedGrit, 0f, 0.5f, 0.25f, 3f);
                 TemporaryOverlayInstance temporaryOverlay = TemporaryOverlayManager.AddOverlay(this.characterBody.modelLocator.modelTransform.gameObject);
                 temporaryOverlay.duration = 1f;
                 temporaryOverlay.destroyComponentOnEnd = true;
                 temporaryOverlay.originalMaterial = Modules.MonsterHunterAssets.gritOverlay1;
                 temporaryOverlay.inspectorCharacterModel = this.characterBody.modelLocator.modelTransform.GetComponent<CharacterModel>();
-                temporaryOverlay.alphaCurve = AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
+                temporaryOverlay.alphaCurve = AnimationCurve.EaseInOut(0f, intensity, 1f, 0f);
                 temporaryOverlay.animateShaderAlpha = true;
+
+                intensity = Util.Remap(cachedGrit, 0f, 0.5f, 0.25f, 1f);
                 TemporaryOverlayInstance temporaryOverlay2 = TemporaryOverlayManager.AddOverlay(this.characterBody.modelLocator.modelTransform.gameObject);
                 temporaryOverlay2.duration = this.overlayDuration;
                 temporaryOverlay2.destroyComponentOnEnd = true;
@@ -176,6 +187,30 @@ namespace MonsterHunter.Content.Components
                 temporaryOverlay2.inspectorCharacterModel = this.characterBody.modelLocator.modelTransform.GetComponent<CharacterModel>();
                 temporaryOverlay2.alphaCurve = AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
                 temporaryOverlay2.animateShaderAlpha = true;
+            }
+        }
+
+        private void MaxGritEffect()
+        {
+            Util.PlaySound("sfx_mh_charge", this.gameObject);
+            if (this.characterBody.modelLocator && this.characterBody.modelLocator.modelTransform)
+            {
+                float intensity = 2f;
+                TemporaryOverlayInstance temporaryOverlay = TemporaryOverlayManager.AddOverlay(this.characterBody.modelLocator.modelTransform.gameObject);
+                temporaryOverlay.duration = 0.5f;
+                temporaryOverlay.destroyComponentOnEnd = true;
+                temporaryOverlay.originalMaterial = Modules.MonsterHunterAssets.gritOverlay1;
+                temporaryOverlay.inspectorCharacterModel = this.characterBody.modelLocator.modelTransform.GetComponent<CharacterModel>();
+                temporaryOverlay.alphaCurve = AnimationCurve.EaseInOut(0f, intensity, 1f, 0f);
+                temporaryOverlay.animateShaderAlpha = true;
+
+                temporaryOverlay = TemporaryOverlayManager.AddOverlay(this.characterBody.modelLocator.modelTransform.gameObject);
+                temporaryOverlay.duration = 0.25f;
+                temporaryOverlay.destroyComponentOnEnd = true;
+                temporaryOverlay.originalMaterial = Addressables.LoadAssetAsync<Material>("RoR2/DLC2/Chef/matYesChefOverlay.mat").WaitForCompletion();
+                temporaryOverlay.inspectorCharacterModel = this.characterBody.modelLocator.modelTransform.GetComponent<CharacterModel>();
+                temporaryOverlay.alphaCurve = AnimationCurve.EaseInOut(0f, 5f, 1f, 0f);
+                temporaryOverlay.animateShaderAlpha = true;
             }
         }
     }

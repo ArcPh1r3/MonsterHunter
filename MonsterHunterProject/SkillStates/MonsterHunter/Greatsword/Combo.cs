@@ -44,6 +44,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
         protected Vector3 storedVelocity;
         protected GameObject swingEffectInstance;
         protected bool storedJump;
+        protected bool sprintBuffer;
         protected bool hasCalledEarlyExit;
 
         public override void OnEnter()
@@ -222,7 +223,17 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             base.FixedUpdate();
             if (this.animator) this.animator.SetBool("inCombat", true);
             this.hitPauseTimer -= Time.deltaTime;
-            if (!this.HasEnchantment(EnchantmentCatalog.Agile) && this.stopwatch <= (this.attackStartTime * this.duration)) this.characterBody.isSprinting = false;
+            if (this.inputBank.rawSprintInput.justPressed) this.sprintBuffer = true;
+
+            if (!this.HasEnchantment(EnchantmentCatalog.Agile))
+            {
+                if (this.stopwatch <= (this.attackStartTime * this.duration)) this.characterBody.isSprinting = false;
+                else
+                {
+                    if (this.sprintBuffer) this.characterBody.isSprinting = true;
+                    this.sprintBuffer = false;
+                }
+            }
 
             if (!this.hasFired) this.characterMotor.moveDirection *= 0.2f;
 
