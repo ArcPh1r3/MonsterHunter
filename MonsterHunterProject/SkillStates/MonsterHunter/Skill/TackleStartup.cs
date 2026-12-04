@@ -4,6 +4,7 @@ using RoR2;
 using System;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.Networking;
 
 namespace MonsterHunter.SkillStates.MonsterHunter.Skill
 {
@@ -32,11 +33,14 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Skill
                 temporaryOverlay.alphaCurve = AnimationCurve.EaseInOut(0f, 30f, 1f, 0f);
                 temporaryOverlay.animateShaderAlpha = true;
             }
+
+            if (NetworkServer.active) this.characterBody.AddBuff(RoR2Content.Buffs.HiddenInvincibility);
         }
 
         public override void OnExit()
         {
             base.OnExit();
+            if (NetworkServer.active) this.characterBody.RemoveBuff(RoR2Content.Buffs.HiddenInvincibility);
         }
 
         public override void FixedUpdate()

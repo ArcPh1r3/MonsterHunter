@@ -357,6 +357,94 @@
 								</Action>
 							</ChildrenList>
 						</Event>
+						<Event Name="sfx_mh_chargeslash_impact" ID="{175062F9-7F4E-49D1-A920-05FFD2E652BC}">
+							<ChildrenList>
+								<Action Name="" ID="{1151AE4A-67B9-4CED-A56D-DEE674B24A7B}" ShortID="554012174">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="sfx_mh_chargeslash_impact" ID="{22AF897F-C988-4B06-99D4-ACB4DFC92E5F}" WorkUnitID="{FE3FA7C5-9E89-40FE-8C7C-97CE0994E519}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="sfx_mh_tcs_impact" ID="{533313B5-CADD-40A3-8942-F10E2CF34D99}">
+							<ChildrenList>
+								<Action Name="" ID="{7D662B46-9468-4A53-96FD-7B20B361B6A2}" ShortID="508462904">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="sfx_mh_tcs_impact" ID="{97F0A804-E20B-4EC3-96FA-EE55FAD9E758}" WorkUnitID="{FE3FA7C5-9E89-40FE-8C7C-97CE0994E519}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="sfx_mh_charge2_01" ID="{05382CE8-7A48-4A1E-BC68-453CE637466C}">
+							<ChildrenList>
+								<Action Name="" ID="{808EDD73-6591-495F-8A69-793794035B36}" ShortID="878374692">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="sfx_mh_charge2_01" ID="{B8BFEC2D-EAD0-4792-B9D8-358B1B94F4C9}" WorkUnitID="{FE3FA7C5-9E89-40FE-8C7C-97CE0994E519}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="sfx_mh_charge2_02" ID="{AAFE058B-263C-40A6-8595-7DD614AA23BE}">
+							<ChildrenList>
+								<Action Name="" ID="{C6AEEE86-7857-4D9C-8F0D-9646B34A2553}" ShortID="595902587">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="sfx_mh_charge2_02" ID="{F0D766EF-F260-41A4-9950-D1542CEC91D7}" WorkUnitID="{FE3FA7C5-9E89-40FE-8C7C-97CE0994E519}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="sfx_mh_charge2_03" ID="{E7DD0186-9684-4887-BC29-0E4A05E9444C}">
+							<ChildrenList>
+								<Action Name="" ID="{FFA8C680-83AA-45ED-97BD-88D4686B07FC}" ShortID="1012303204">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="sfx_mh_charge2_03" ID="{D02AEEBF-5140-4153-B41C-4FAF92E1841B}" WorkUnitID="{FE3FA7C5-9E89-40FE-8C7C-97CE0994E519}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="sfx_mh_bbq_success" ID="{1436220B-0446-4406-8C17-D01FAB49E6C0}">
+							<ChildrenList>
+								<Action Name="" ID="{489707B7-470C-42BC-A9EE-C75AD22110B9}" ShortID="831514005">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="sfx_mh_bbq_success" ID="{E20FE8E8-BE61-4F27-ABDC-2A16C56871D6}" WorkUnitID="{FE3FA7C5-9E89-40FE-8C7C-97CE0994E519}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="sfx_mh_charge_release" ID="{6427F46C-3AEE-4DA6-A32B-0A7A115882F1}">
+							<ChildrenList>
+								<Action Name="" ID="{A6193E35-2874-471D-AC9E-9B6A1141ADEF}" ShortID="267187878">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="sfx_mh_charge_release" ID="{E63BFC20-D040-4DBE-A611-EF784F0BA576}" WorkUnitID="{FE3FA7C5-9E89-40FE-8C7C-97CE0994E519}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="sfx_mh_sotasty" ID="{CBEEF307-23AF-46B1-BD07-D16F328F68B0}">
+							<ChildrenList>
+								<Action Name="" ID="{B2241CFD-5EEE-4AF0-B414-BEBF8EE19F27}" ShortID="360109793">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="sfx_mh_sotasty" ID="{9A21E01C-E551-4530-A3A6-3D9F70005CEA}" WorkUnitID="{FE3FA7C5-9E89-40FE-8C7C-97CE0994E519}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
 					</ChildrenList>
 				</Folder>
 			</ChildrenList>

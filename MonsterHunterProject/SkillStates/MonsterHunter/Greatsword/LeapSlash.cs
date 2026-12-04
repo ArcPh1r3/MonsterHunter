@@ -14,6 +14,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
         public static float leapDuration = 0.6f;
         public static float dropVelocity = 18f;
 
+        public bool isBoosted;
         public int charge;
         private float duration;
         private bool hasFired;
@@ -75,9 +76,11 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                 hitBoxGroup = Array.Find<HitBoxGroup>(modelTransform.GetComponents<HitBoxGroup>(), (HitBoxGroup element) => element.groupName == hitboxString);
             }
 
-            base.PlayAnimation("FullBody, Override", "ChargeAir", "Action.playbackRate", this.duration);
+            if (this.isBoosted) base.PlayAnimation("FullBody, Override", "ChargeAirBoosted", "Action.playbackRate", this.duration);
+            else base.PlayAnimation("FullBody, Override", "ChargeAir", "Action.playbackRate", this.duration);
             //Util.PlaySound(Modules.Sounds.Lunge, base.gameObject);
             //Util.PlaySound(Modules.Sounds.Cloth2, base.gameObject);
+            if (this.isBoosted) this.charge++;
 
             float dmg = LeapSlash.damageCoefficient;
 
@@ -102,6 +105,13 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             {
                 this.attack.hitEffectPrefab = Modules.MonsterHunterAssets.finisherImpactEffect;
                 this.attack.damageType = DamageTypeCombo.GenericSecondary | DamageType.Stun1s;
+
+                if (this.isBoosted)
+                {
+                    this.attack.hitEffectPrefab = Modules.MonsterHunterAssets.tcsImpactEffect;
+                    this.attack.damageType = DamageTypeCombo.GenericSecondary | DamageType.Stun1s | DamageType.BonusToLowHealth;
+                    this.attack.impactSound = Modules.MonsterHunterAssets.tcsImpactSoundEvent.index;
+                }
             }
 
             // for every 1% of basemaxhealth in bonus health, add 1% to the damage
@@ -135,7 +145,8 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             {
                 this.hasFired = true;
                 this.PlaySound("sfx_mh_swing");
-                base.PlayAnimation("FullBody, Override", "AirSlash", "Action.playbackRate", 0.25f);
+                if (this.isBoosted) base.PlayAnimation("FullBody, Override", "AirSlashBoosted", "Action.playbackRate", 0.25f);
+                else base.PlayAnimation("FullBody, Override", "AirSlash", "Action.playbackRate", 0.25f);
 
                 if (base.isAuthority)
                 {
@@ -158,7 +169,8 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                     {
                         if (base.characterMotor.velocity != Vector3.zero) this.storedVelocity = base.characterMotor.velocity;
                         this.hitStopCachedState = base.CreateHitStopCachedState(base.characterMotor, this.animator, "Action.playbackRate");
-                        this.hitPauseTimer = 0.1f + (this.charge * 0.15f);
+                        this.hitPauseTimer = 0.04f + (this.charge * 0.07f);
+                        if (this.isBoosted) this.hitPauseTimer *= 2.25f;
                         this.inHitPause = true;
                         this.hitCount++;
                         this.hitPauseTimer /= this.hitCount;
@@ -168,7 +180,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                     {
                         this.hasHit = true;
                         //if (base.skillLocator.utility.skillDef.skillNameToken == "PALADIN_UTILITY_DASH_NAME") base.skillLocator.utility.RunRecharge(1f);
-                        if (this.charge > 0f) this.monsterHunter.gritHandler.TryProc();
+                        if (this.charge > 0f) this.monsterHunter.gritHandler.TryProcAuthority();
                     }
                 }
             }

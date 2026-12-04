@@ -171,6 +171,12 @@ ModelImporter:
   - first:
       74: 8787239878443526864
     second: Armature|TryParry
+  - first:
+      74: 4011886650491234054
+    second: Armature|RestIdle
+  - first:
+      74: 6097445964565033097
+    second: Armature|RestIdleIn
   externalObjects: {}
   materials:
     materialImportMode: 1

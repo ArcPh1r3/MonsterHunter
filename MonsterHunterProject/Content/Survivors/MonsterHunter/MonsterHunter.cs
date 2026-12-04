@@ -16,7 +16,6 @@ using UnityEngine.AddressableAssets;
 using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using Rewired.ComponentControls.Effects;
 
 namespace MonsterHunter.Content.Survivors
 {
@@ -579,7 +578,7 @@ namespace MonsterHunter.Content.Survivors
                 "Weapon",
                 "ROB_MONSTERHUNTER_BODY_PRIMARY_NAME",
                 "ROB_MONSTERHUNTER_BODY_PRIMARY_DESCRIPTION",
-                Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texWIPIcon"), false);
+                Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texWIPIcon"), true);
 
             Modules.Skills.AddPrimarySkills(prefab, primary);
             #endregion

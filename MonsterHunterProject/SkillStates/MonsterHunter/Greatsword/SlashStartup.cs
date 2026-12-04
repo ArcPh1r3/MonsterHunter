@@ -14,6 +14,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 
         public float baseDuration = 0.4f;
         public int charge;
+        public bool isBoosted;
 
         private float duration;
         private float hitPauseTimer;
@@ -44,6 +45,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 
             //Util.PlaySound(Modules.Sounds.Lunge, base.gameObject);
             //Util.PlaySound(Modules.Sounds.Cloth2, base.gameObject);
+            if (this.isBoosted) this.charge++;
 
             float dmg = SlashStartup.damageCoefficient;
 
@@ -68,6 +70,13 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             {
                 this.attack.hitEffectPrefab = Modules.MonsterHunterAssets.finisherImpactEffect;
                 this.attack.damageType = DamageTypeCombo.GenericSecondary | DamageType.Stun1s;
+
+                if (this.isBoosted)
+                {
+                    this.attack.hitEffectPrefab = Modules.MonsterHunterAssets.tcsImpactEffect;
+                    this.attack.damageType = DamageTypeCombo.GenericSecondary | DamageType.Stun1s | DamageType.BonusToLowHealth;
+                    this.attack.impactSound = Modules.MonsterHunterAssets.tcsImpactSoundEvent.index;
+                }
             }
 
             // for every 1% of basemaxhealth in bonus health, add 1% to the damage
@@ -133,13 +142,14 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                         {
                             if (base.characterMotor.velocity != Vector3.zero) this.storedVelocity = base.characterMotor.velocity;
                             this.hitStopCachedState = base.CreateHitStopCachedState(base.characterMotor, this.animator, "Action.playbackRate");
-                            this.hitPauseTimer = 0.2f + (this.charge * 0.15f);
+                            this.hitPauseTimer = 0.04f + (this.charge * 0.07f);
+                            if (this.isBoosted) this.hitPauseTimer *= 2.25f;
                             this.inHitPause = true;
                             this.hitCount++;
                             this.hitPauseTimer /= this.hitCount;
                         }
 
-                        if (this.charge > 0f) this.monsterHunter.gritHandler.TryProc();
+                        if (this.charge > 0f) this.monsterHunter.gritHandler.TryProcAuthority();
                     }
                 }
             }

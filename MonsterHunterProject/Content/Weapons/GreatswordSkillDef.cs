@@ -6,6 +6,6 @@ namespace MonsterHunter.Content.Greatswords
 {
     public class GreatswordSkillDef : SkillDef
     {
-        public GreatswordDef greatswordDef;
+        public WeaponDef greatswordDef;
     }
 }

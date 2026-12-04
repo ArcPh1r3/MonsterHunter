@@ -1,9 +1,11 @@
 ﻿using EntityStates;
+using MonsterHunter.Content.Enchantments;
 using RoR2;
 using RoR2.Projectile;
 using RoR2.Skills;
 using System;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -47,13 +49,13 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
         public override void OnEnter()
         {
             base.OnEnter();
+            if (!this.HasEnchantment(EnchantmentCatalog.Agile)) this.characterBody.isSprinting = false;
             this.duration = ignoreAttackSpeed ? this.baseDuration : this.baseDuration / this.attackSpeedStat;
             this.earlyExitDuration = this.duration * this.earlyExitTime;
             this.hasFired = false;
             this.cancelling = false;
             this.animator = base.GetModelAnimator();
             base.StartAimMode(0.5f + this.duration, false);
-            base.characterBody.isSprinting = false;
             base.characterBody.outOfCombatStopwatch = 0f;
 
             this.characterBody.OnJump += this.CharacterBody_OnJump;
@@ -73,7 +75,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             //}
 
             //Util.PlaySound(Modules.Sounds.Cloth1, base.gameObject);
-            PlayEnterAnimation();
+            this.PlayEnterAnimation();
 
             float dmg = this.damageCoefficient;
 
@@ -91,6 +93,8 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             this.attack.isCrit = base.RollCrit();
             this.attack.impactSound = Modules.MonsterHunterAssets.swordImpactSoundEvent.index;
 
+            if (this.HasEnchantment(EnchantmentCatalog.FireAspect)) attack.damageType |= DamageType.IgniteOnHit;
+
             if (this.attack.isCrit) this.attack.hitEffectPrefab = Modules.MonsterHunterAssets.critImpactEffect;
 
             this.PlaySound("sfx_mh_swordfoley");
@@ -98,7 +102,6 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 
         protected virtual void PlayEnterAnimation()
         {
-
             //Slash1 is first swing, Slash2 is second swing
             string animString = "Combo" + (1 + swingIndex);//"Slash" + (1 + swingIndex).ToString();
             //SlashCombo1 is Slash1 but coming off Slash2
@@ -172,7 +175,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             if (!this.hasFired)
             {
                 this.hasFired = true;
-                FireAttackEnter();
+                this.FireAttackEnter();
             }
 
             if (base.isAuthority)
@@ -190,8 +193,8 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             if (this.characterMotor)
             {
                 this.characterMotor.Motor.ForceUnground();
-                this.characterMotor.velocity = (this.inputBank.moveVector * lungeVelocityInput) + (this.characterDirection.forward * lungeVelocityForward);
-                this.characterMotor.velocity.y = lungeVelocityY;
+                this.characterMotor.velocity = (this.inputBank.moveVector * this.lungeVelocityInput) + (this.characterDirection.forward * this.lungeVelocityForward);
+                this.characterMotor.velocity.y = this.lungeVelocityY;
             }
 
             if (base.isAuthority)
@@ -219,6 +222,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             base.FixedUpdate();
             if (this.animator) this.animator.SetBool("inCombat", true);
             this.hitPauseTimer -= Time.deltaTime;
+            if (!this.HasEnchantment(EnchantmentCatalog.Agile) && this.stopwatch <= (this.attackStartTime * this.duration)) this.characterBody.isSprinting = false;
 
             if (!this.hasFired) this.characterMotor.moveDirection *= 0.2f;
 
@@ -230,7 +234,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                 this.inHitPause = false;
                 if (this.storedVelocity != Vector3.zero)
                 {
-                    characterMotor.Motor.ForceUnground();
+                    this.characterMotor.Motor.ForceUnground();
                     base.characterMotor.velocity = this.storedVelocity;
                 }
                 if (this.swingEffectInstance)
@@ -259,15 +263,15 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 
             if (base.isAuthority)
             {
-                if (base.fixedAge >= this.earlyExitDuration && !hasCalledEarlyExit)
+                if (base.fixedAge >= this.earlyExitDuration && !this.hasCalledEarlyExit)
                 {
-                    hasCalledEarlyExit = true;
-                    OnEarlyExitAuthority();
+                    this.hasCalledEarlyExit = true;
+                    this.OnEarlyExitAuthority();
                 } 
 
                 if (this.stopwatch >= this.duration)
                 {
-                    SetNextStateAuthority();
+                    this.SetNextStateAuthority();
                     return;
                 }
             }
@@ -303,7 +307,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 
             if (this.swingIndex > 1)
             {
-                ((SteppedSkillDef.InstanceData)activatorSkillSlot.skillInstanceData).step = 0;
+                ((SteppedSkillDef.InstanceData)this.activatorSkillSlot.skillInstanceData).step = 0;
                 this.swingIndex = 0;
                 this.inCombo = true;
             }

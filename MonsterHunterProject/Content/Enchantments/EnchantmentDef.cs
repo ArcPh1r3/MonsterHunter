@@ -1,10 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using UnityEngine;
 
-namespace MonsterHunter.Content.Enchantments
+[CreateAssetMenu(fileName = "enc", menuName = "ScriptableObjects/EnchantmentDef", order = 1)]
+public class EnchantmentDef : ScriptableObject
 {
-    internal class EnchantmentDef
-    {
-    }
+    [Header("General")]
+    public string nameToken = "";
+    public string descriptionToken = "";
+    public Sprite icon = null;
+
+    [HideInInspector]
+    public ushort index; // assigned at runtime
 }

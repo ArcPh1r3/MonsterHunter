@@ -1,4 +1,6 @@
-﻿using EntityStates;
+﻿using BepInEx;
+using EntityStates;
+using MonsterHunter.Content.Greatswords;
 using MonsterHunter.Modules;
 using R2API.Networking;
 using R2API.Networking.Interfaces;
@@ -14,6 +16,7 @@ namespace MonsterHunter.Content.Components
 {
     public class MonsterHunterController : NetworkBehaviour
     {
+        public WeaponDef weaponDef { get; private set; }
         public GritHandler gritHandler { get; private set; }
 
         public float storedChargeValue = 0f;
@@ -31,6 +34,7 @@ namespace MonsterHunter.Content.Components
         public float baseTurnSpeed { get; private set; }
         public HealthComponent healthComponent { get; private set; }
         public Animator animator { get; private set; }
+        public RuntimeAnimatorController animatorController { get; private set; }
         public CharacterBody characterBody { get; private set; }
         public CharacterDirection characterDirection { get; private set; }
         public ModelSkinController skinController { get; private set; }
@@ -48,6 +52,7 @@ namespace MonsterHunter.Content.Components
         public float jumpLockoutStopwatch;
         private float notMovingStopwatch;
         private float zoomResetStopwatch;
+        private GameObject weaponModelInstance;
 
         public GameObject tackleEffect;
 
@@ -60,6 +65,21 @@ namespace MonsterHunter.Content.Components
             }
         }
 
+        public bool HasEnchantment(string enchantment)
+        {
+            if (!this.weaponDef) return false;
+
+            if (this.weaponDef.enchantments != null && this.weaponDef.enchantments.Length > 0)
+            {
+                for (int i = 0; i < this.weaponDef.enchantments.Length; i++)
+                {
+                    if (!this.weaponDef.enchantments[i].IsNullOrWhiteSpace() && this.weaponDef.enchantments[i] == enchantment) return true;
+                }
+            }
+
+            return false;
+        }
+
         private void Awake()
         {
             this.gritHandler = this.gameObject.AddComponent<GritHandler>();
@@ -69,6 +89,7 @@ namespace MonsterHunter.Content.Components
             this.baseTurnSpeed = this.GetComponent<CharacterDirection>().turnSpeed;
             Transform modelTransform = this.GetComponent<ModelLocator>().modelTransform;
             this.animator = modelTransform.GetComponent<Animator>();
+            if (this.animator) this.animatorController = this.animator.runtimeAnimatorController;
             this.childLocator = modelTransform.GetComponent<ChildLocator>();
             this.characterModel = modelTransform.GetComponent<CharacterModel>();
             this.skillLocator = this.GetComponent<SkillLocator>();
@@ -104,7 +125,85 @@ namespace MonsterHunter.Content.Components
 
         private void ValidateWeapon()
         {
-            //this.EquipWeapon(this.weaponTracker.equippedIndex);
+            this.EquipWeapon(0);
+        }
+
+        public void EquipWeapon(int index = 0)
+        {
+            // lots of leftover code from hunk here. clean up later, might be useful
+            /*if (index >= this.weaponTracker.weaponData.Length)
+            {
+                this.weaponTracker.ValidateWeapons();
+                this.weaponDef = Modules.Weapons.NoWeapon.instance.weaponDef;
+                this.HandleAnimationLayer();
+                if (this.heldWeaponInstance) Destroy(this.heldWeaponInstance);
+                if (this.backWeaponInstance) Destroy(this.backWeaponInstance);
+
+                this.crosshairPrefab = this.weaponDef.crosshairPrefab;
+                this.characterBody._defaultCrosshairPrefab = this.crosshairPrefab;
+
+                if (this.onWeaponUpdate == null) return;
+                this.onWeaponUpdate(this);
+                return;
+            }
+
+            this.weaponTracker.equippedIndex = index;
+
+            if (this.weaponTracker.weaponData.Length <= 0)
+            {
+                this.weaponDef = Modules.Weapons.NoWeapon.instance.weaponDef;
+                this.HandleAnimationLayer();
+                if (this.heldWeaponInstance) Destroy(this.heldWeaponInstance);
+                if (this.backWeaponInstance) Destroy(this.backWeaponInstance);
+
+                this.crosshairPrefab = this.weaponDef.crosshairPrefab;
+                this.characterBody._defaultCrosshairPrefab = this.crosshairPrefab;
+
+                if (this.onWeaponUpdate == null) return;
+                this.onWeaponUpdate(this);
+                return;
+            }
+
+            this.weaponDef = this.weaponTracker.weaponData[index].weaponDef;
+            if (!this.weaponDef) return;*/
+
+            this.weaponDef = WeaponCatalog.GetWeaponDef(index);
+
+            // model
+            GameObject modelPrefab = this.weaponDef.modelPrefab;
+            if (!modelPrefab) modelPrefab = Content.Weapons.Greatsword.IronGreatsword.instance.modelPrefab;
+
+            Transform baseSord = this.childLocator.FindChild("SwordModel");
+            if (baseSord) baseSord.gameObject.SetActive(false);
+
+            if (this.weaponModelInstance) Destroy(this.weaponModelInstance);
+
+            if (modelPrefab)
+            {
+                string muzzleString = "WeaponR";
+
+                this.weaponModelInstance = GameObject.Instantiate(modelPrefab);
+                this.weaponModelInstance.transform.parent = this.childLocator.FindChild(muzzleString);
+                this.weaponModelInstance.transform.localPosition = Vector3.zero;
+                this.weaponModelInstance.transform.localRotation = Quaternion.identity;
+                this.weaponModelInstance.transform.localScale = Vector3.one;
+                // TODO rendererinfos. look at itemdisplay code for this
+            }
+
+            // crosshair
+            //this.crosshairPrefab = this.weaponDef.crosshairPrefab;
+            //this.characterBody._defaultCrosshairPrefab = this.crosshairPrefab;
+
+            this.HandleAnimatorOverride();
+        }
+
+        private void HandleAnimatorOverride()
+        {
+            if (this.animator && this.weaponDef)
+            {
+                if (this.weaponDef.animatorOverride) this.animator.runtimeAnimatorController = this.weaponDef.animatorOverride;
+                else this.animator.runtimeAnimatorController = this.animatorController;
+            }
         }
 
         private void SetInventoryHook()
@@ -130,21 +229,36 @@ namespace MonsterHunter.Content.Components
 
         private void Inventory_onItemAddedClient(ItemIndex obj)
         {
+            if (this.inventory)
+            {
+                if (ItemCatalog.GetItemDef(obj) == RoR2Content.Items.FlatHealth)
+                {
+                    if (!this.inventory.gameObject.GetComponent<SOTASTY>())
+                    {
+                        this.inventory.gameObject.AddComponent<SOTASTY>();
+                        Util.PlaySound("sfx_mh_bbq_success", this.gameObject);
+                        this.Invoke("MMMMSOTASTY", 0.75f);
+                    }
+                }
+            }
+
             if (onInventoryUpdate != null)
             {
                 onInventoryUpdate(this.inventory);
             }
         }
 
+        private void MMMMSOTASTY()
+        {
+            Util.PlaySound("sfx_mh_sotasty", this.gameObject);
+        }
+
         private void Update()
         {
-            /*if (Input.GetKeyDown(KeyCode.L))
-            {
-                if (WeaponPanel.instance)
-                {
-                    WeaponPanel.instance.targetHUD.gameObject.SetActive(!WeaponPanel.instance.targetHUD.gameObject.activeSelf);
-                }
-            }*/
+            if (Input.GetKeyDown(KeyCode.Alpha1)) this.EquipWeapon(0);
+            if (Input.GetKeyDown(KeyCode.Alpha2)) this.EquipWeapon(1);
+            if (Input.GetKeyDown(KeyCode.Alpha3)) this.EquipWeapon(2);
+            if (Input.GetKeyDown(KeyCode.Alpha4)) this.EquipWeapon(3);
         }
 
         private void FixedUpdate()

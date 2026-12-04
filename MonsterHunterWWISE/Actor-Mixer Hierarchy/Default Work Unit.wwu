@@ -6283,28 +6283,6 @@
 										<ActiveSource Name="sfx_mh_bbq" ID="{F4707C10-6F0A-4B7E-8DB7-C31C4A371C6A}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
-								<Sound Name="sfx_mh_bbq_success" ID="{E20FE8E8-BE61-4F27-ABDC-2A16C56871D6}" ShortID="213348995">
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{140D52C2-62AC-4006-AE21-98F493D2358C}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{92A1A0F3-7047-4165-95AE-D5CFCC30AE61}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="sfx_mh_bbq_success" ID="{D324500F-A597-4404-B260-75EE513CCFEE}">
-											<Language>SFX</Language>
-											<AudioFile>sfx_mh_bbq_success.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="345075012"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="sfx_mh_bbq_success" ID="{D324500F-A597-4404-B260-75EE513CCFEE}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
 								<Sound Name="sfx_mh_explosion" ID="{1867E907-3F97-49DC-80E9-85A78F355A39}" ShortID="35424973">
 									<ReferenceList>
 										<Reference Name="Conversion">
@@ -6369,28 +6347,6 @@
 									</ChildrenList>
 									<ActiveSourceList>
 										<ActiveSource Name="sfx_mh_itemget" ID="{FFEAFF4B-BD60-49F5-B308-68955FE8334F}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="sfx_mh_sotasty" ID="{9A21E01C-E551-4530-A3A6-3D9F70005CEA}" ShortID="821603682">
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{140D52C2-62AC-4006-AE21-98F493D2358C}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{92A1A0F3-7047-4165-95AE-D5CFCC30AE61}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="sfx_mh_sotasty" ID="{1B11F735-339A-428F-8667-206C40842F50}">
-											<Language>SFX</Language>
-											<AudioFile>sfx_mh_sotasty.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="151041400"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="sfx_mh_sotasty" ID="{1B11F735-339A-428F-8667-206C40842F50}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
 								<Sound Name="sfx_mh_tackle" ID="{D88248A2-250E-4BC9-A414-E34A46633FF2}" ShortID="253773278">
@@ -7952,6 +7908,119 @@
 										<ActiveSource Name="sfx_part_break" ID="{57505B00-EE67-4C5C-82AC-38F597A6ED1A}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
+								<Folder Name="ChargeSlash" ID="{6C60056E-B432-48EA-A9AB-B5118C7341C9}" ShortID="488190854">
+									<ChildrenList>
+										<Sound Name="sfx_mh_charge_release" ID="{E63BFC20-D040-4DBE-A611-EF784F0BA576}" ShortID="661446922">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-1</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{140D52C2-62AC-4006-AE21-98F493D2358C}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{92A1A0F3-7047-4165-95AE-D5CFCC30AE61}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="sfx_mh_charge_release" ID="{65B3333D-CAEB-4985-98E5-73B8D3DEAC9A}">
+													<Language>SFX</Language>
+													<AudioFile>sfx_mh_charge_release.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="995697365"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="sfx_mh_charge_release" ID="{65B3333D-CAEB-4985-98E5-73B8D3DEAC9A}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="sfx_mh_chargeslash_impact" ID="{22AF897F-C988-4B06-99D4-ACB4DFC92E5F}" ShortID="535347631">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>5</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{140D52C2-62AC-4006-AE21-98F493D2358C}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{92A1A0F3-7047-4165-95AE-D5CFCC30AE61}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="sfx_mh_chargeslash_impact" ID="{45CC64B3-836A-4A81-AFEA-A1D9A12D8409}">
+													<Language>SFX</Language>
+													<AudioFile>sfx_mh_chargeslash_impact.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="67866346"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="sfx_mh_chargeslash_impact" ID="{45CC64B3-836A-4A81-AFEA-A1D9A12D8409}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="sfx_mh_tackle_foley" ID="{7781BAFC-3442-44F9-B92C-C5B5D68333B9}" ShortID="812431661">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{140D52C2-62AC-4006-AE21-98F493D2358C}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{92A1A0F3-7047-4165-95AE-D5CFCC30AE61}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="sfx_mh_tackle_foley" ID="{B6A46812-4146-4750-A688-FA6E723C239E}">
+													<Language>SFX</Language>
+													<AudioFile>sfx_mh_tackle_foley.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="671299446"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="sfx_mh_tackle_foley" ID="{B6A46812-4146-4750-A688-FA6E723C239E}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="sfx_mh_tcs_impact" ID="{97F0A804-E20B-4EC3-96FA-EE55FAD9E758}" ShortID="79023418">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>5</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{140D52C2-62AC-4006-AE21-98F493D2358C}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{92A1A0F3-7047-4165-95AE-D5CFCC30AE61}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="sfx_mh_tcs_impact" ID="{FCD76A2D-3F1C-45CC-A6E6-670259DBDEE9}">
+													<Language>SFX</Language>
+													<AudioFile>sfx_mh_tcs_impact.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="968026014"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="sfx_mh_tcs_impact" ID="{FCD76A2D-3F1C-45CC-A6E6-670259DBDEE9}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</Folder>
 							</ChildrenList>
 						</ActorMixer>
 						<Folder Name="DONTE" ID="{711B0852-7A5F-4236-9D4B-5A98209AB151}" ShortID="199625760">
@@ -8227,6 +8296,161 @@
 							</ChildrenList>
 							<ActiveSourceList>
 								<ActiveSource Name="sfx_mh_passiveheal" ID="{F50F9334-E8CE-4D1B-9AC9-FEDD720748EF}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="sfx_mh_charge2_03" ID="{D02AEEBF-5140-4153-B41C-4FAF92E1841B}" ShortID="498859540">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="1"/>
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>2</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="Default Attenuation" ID="{1C16C885-97A9-48B9-99CA-62239B098C14}" WorkUnitID="{E9A01ADD-D16C-4AEF-92DB-DCF89FC42AD2}"/>
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{140D52C2-62AC-4006-AE21-98F493D2358C}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{92A1A0F3-7047-4165-95AE-D5CFCC30AE61}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="sfx_mh_charge2_03" ID="{C682F488-8006-4B74-9F64-B94B52682F91}">
+									<Language>SFX</Language>
+									<AudioFile>sfx_mh_charge2_03.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="482839865"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="sfx_mh_charge2_03" ID="{C682F488-8006-4B74-9F64-B94B52682F91}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="sfx_mh_charge2_02" ID="{F0D766EF-F260-41A4-9950-D1542CEC91D7}" ShortID="607933547">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="1"/>
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-1</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="Default Attenuation" ID="{1C16C885-97A9-48B9-99CA-62239B098C14}" WorkUnitID="{E9A01ADD-D16C-4AEF-92DB-DCF89FC42AD2}"/>
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{140D52C2-62AC-4006-AE21-98F493D2358C}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{92A1A0F3-7047-4165-95AE-D5CFCC30AE61}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="sfx_mh_charge2_02" ID="{45FF6722-7E91-4080-9ED0-CBF8452E833D}">
+									<Language>SFX</Language>
+									<AudioFile>sfx_mh_charge2_02.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="806819721"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="sfx_mh_charge2_02" ID="{45FF6722-7E91-4080-9ED0-CBF8452E833D}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="sfx_mh_charge2_01" ID="{B8BFEC2D-EAD0-4792-B9D8-358B1B94F4C9}" ShortID="1070977341">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="1"/>
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-3</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="Default Attenuation" ID="{1C16C885-97A9-48B9-99CA-62239B098C14}" WorkUnitID="{E9A01ADD-D16C-4AEF-92DB-DCF89FC42AD2}"/>
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{140D52C2-62AC-4006-AE21-98F493D2358C}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{92A1A0F3-7047-4165-95AE-D5CFCC30AE61}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="sfx_mh_charge2_01" ID="{710A6AF9-BF3B-4487-8779-803D3BD35953}">
+									<Language>SFX</Language>
+									<AudioFile>sfx_mh_charge2_01.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="148095255"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="sfx_mh_charge2_01" ID="{710A6AF9-BF3B-4487-8779-803D3BD35953}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="sfx_mh_sotasty" ID="{9A21E01C-E551-4530-A3A6-3D9F70005CEA}" ShortID="821603682">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="1"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="Default Attenuation" ID="{1C16C885-97A9-48B9-99CA-62239B098C14}" WorkUnitID="{E9A01ADD-D16C-4AEF-92DB-DCF89FC42AD2}"/>
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{140D52C2-62AC-4006-AE21-98F493D2358C}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{92A1A0F3-7047-4165-95AE-D5CFCC30AE61}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="sfx_mh_sotasty" ID="{1B11F735-339A-428F-8667-206C40842F50}">
+									<Language>SFX</Language>
+									<AudioFile>sfx_mh_sotasty.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="151041400"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="sfx_mh_sotasty" ID="{1B11F735-339A-428F-8667-206C40842F50}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="sfx_mh_bbq_success" ID="{E20FE8E8-BE61-4F27-ABDC-2A16C56871D6}" ShortID="213348995">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="1"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="Default Attenuation" ID="{1C16C885-97A9-48B9-99CA-62239B098C14}" WorkUnitID="{E9A01ADD-D16C-4AEF-92DB-DCF89FC42AD2}"/>
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{140D52C2-62AC-4006-AE21-98F493D2358C}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{92A1A0F3-7047-4165-95AE-D5CFCC30AE61}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="sfx_mh_bbq_success" ID="{D324500F-A597-4404-B260-75EE513CCFEE}">
+									<Language>SFX</Language>
+									<AudioFile>sfx_mh_bbq_success.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="345075012"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="sfx_mh_bbq_success" ID="{D324500F-A597-4404-B260-75EE513CCFEE}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 					</ChildrenList>
