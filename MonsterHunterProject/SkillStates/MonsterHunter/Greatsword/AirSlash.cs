@@ -81,6 +81,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 
             if (this.charge >= 1)
             {
+                this.PlaySound("sfx_mh_charge_release");
                 this.attack.hitEffectPrefab = Modules.MonsterHunterAssets.finisherImpactEffect;
                 this.attack.damageType = DamageTypeCombo.GenericSecondary | DamageType.Stun1s;
 
@@ -107,8 +108,6 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 
         public override void OnExit()
         {
-            this.stopwatch = 99f;
-            this.FireAttack();
             base.OnExit();
 
             base.characterBody.bodyFlags &= ~CharacterBody.BodyFlags.IgnoreFallDamage;
@@ -198,9 +197,14 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 
             if (base.isAuthority && base.characterMotor.isGrounded)
             {
-                this.GroundImpact();
-                this.outer.SetNextState(new SlashEnd());
-                return;
+                this.stopwatch = 99f;
+                this.FireAttack();
+                if (!this.inHitPause)
+                {
+                    this.GroundImpact();
+                    this.outer.SetNextState(new SlashEnd());
+                    return;
+                }
             }
         }
 

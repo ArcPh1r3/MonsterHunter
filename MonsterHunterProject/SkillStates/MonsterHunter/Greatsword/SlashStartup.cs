@@ -68,6 +68,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 
             if (this.charge >= 1)
             {
+                this.PlaySound("sfx_mh_charge_release");
                 this.attack.hitEffectPrefab = Modules.MonsterHunterAssets.finisherImpactEffect;
                 this.attack.damageType = DamageTypeCombo.GenericSecondary | DamageType.Stun1s;
 

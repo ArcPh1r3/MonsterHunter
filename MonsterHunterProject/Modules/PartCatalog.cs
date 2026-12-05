@@ -332,7 +332,7 @@ namespace MonsterHunter.Modules
         {
             if (bodyIndex == BodyIndex.None)
             {
-                Debug.LogWarning("PartCatalog.RollPartIndexFromBody : BodyIndex is None!!");
+                //Debug.LogWarning("PartCatalog.RollPartIndexFromBody : BodyIndex is None!!");
                 return null;
             }
 
@@ -342,7 +342,7 @@ namespace MonsterHunter.Modules
             }
             else
             {
-                Debug.LogWarning("PartCatalog.RollPartIndexFromBody : Failed to find WeightedSelection for body " + BodyCatalog.GetBodyName(bodyIndex));
+                //Debug.LogWarning("PartCatalog.RollPartIndexFromBody : Failed to find WeightedSelection for body " + BodyCatalog.GetBodyName(bodyIndex));
                 return null;
             }
         }
