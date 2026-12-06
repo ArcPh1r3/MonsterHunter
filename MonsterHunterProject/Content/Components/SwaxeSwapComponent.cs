@@ -33,6 +33,22 @@ namespace MonsterHunter.Content.Components
 
         private SkillLocator skillLocator;
 
+
+        [SerializeField]
+        private GameObject _currentSwaxe;
+        [SerializeField]
+        private Animator _currentSwaxeAnimator;
+
+        public GameObject currentSwaxe
+        {
+            get => _currentSwaxe;
+            set
+            {
+                _currentSwaxe = value;
+                _currentSwaxeAnimator = _currentSwaxe.GetComponent<Animator>();
+            }
+        }
+
         void Awake()
         {
             skillLocator = GetComponent<SkillLocator>();
@@ -56,8 +72,7 @@ namespace MonsterHunter.Content.Components
                 AxeSet.SetSkillLocator(skillLocator);
             }
 
-            TempAxeModel.SetActive(!isSwordSet);
-            TempSwordModel.SetActive(isSwordSet);
+            HG.AnimatorUtils.PlayAnimationOnAnimator(_currentSwaxeAnimator, "Base Layer", isSwordSet ? "ToSword" : "ToAxe");
         }
     }
 }

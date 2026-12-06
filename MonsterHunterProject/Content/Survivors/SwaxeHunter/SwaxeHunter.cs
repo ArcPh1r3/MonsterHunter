@@ -18,6 +18,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Rewired.ComponentControls.Effects;
 using MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe;
+using System;
 
 namespace MonsterHunter.Content.Survivors
 {
@@ -117,7 +118,7 @@ namespace MonsterHunter.Content.Survivors
         public static ConfigEntry<float> m3_fade_gather_percent;
         [Configure(configSectionSkills, 0.5f, max = 11f)]
         public static ConfigEntry<float> m3_fade_gather_time;
-        [Configure(configSectionSkills, 0, min = -100, max = 110)]
+        [Configure(configSectionSkills, 0f, min = -100, max = 110)]
         public static ConfigEntry<float> m3_fade_gather_forward;
         [Configure(configSectionSkills, 11f, max = 110)]
         public static ConfigEntry<float> m3_fade_gather_y;
@@ -162,7 +163,7 @@ namespace MonsterHunter.Content.Survivors
         public static ComboTimingConfig m4s_Dash;
         public static ComboTimingConfig m4s_discharge;
         public static ComboTimingConfig m4a_Dash;
-        
+
         internal void CreateCharacter()
         {
             instance = this;
@@ -202,14 +203,10 @@ namespace MonsterHunter.Content.Survivors
 
             characterPrefab = CreateBodyPrefab(true);
 
-            displayPrefab = Modules.Prefabs.CreateDisplayPrefab("MonsterHunterDisplay", characterPrefab);
+            displayPrefab = Modules.Prefabs.CreateDisplayPrefab("SwaxeHunterDisplay", characterPrefab);
             displayPrefab.GetComponentInChildren<CharacterModel>().gameObject.AddComponent<ModelSkinController>().skins = characterPrefab.GetComponentInChildren<ModelSkinController>().skins.ToArray();
 
-            UnityEngine.Object.Instantiate(Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<GameObject>("TempSwaxe"), displayPrefab.GetComponentInChildren<ChildLocator>().FindChild("WeaponR"));
-            
             Modules.MonsterHunterAssets.ConvertAllRenderersToHopooShader(displayPrefab);
-
-            displayPrefab.GetComponentInChildren<ChildLocator>().FindChildGameObject("SwordModel").SetActive(false);
 
             var survivorDef = Modules.Prefabs.RegisterNewSurvivor(characterPrefab, displayPrefab, "SWAXEHUNTER");
             survivorDef.desiredSortPosition = 3.861f;
@@ -329,7 +326,7 @@ namespace MonsterHunter.Content.Survivors
         private static GameObject CreateBodyPrefab(bool isPlayer)
         {
             #region Body
-            GameObject newPrefab = Modules.Prefabs.CreatePrefab(bodyName, "mdlMonsterHunter", new BodyInfo
+            GameObject newPrefab = Modules.Prefabs.CreatePrefab(bodyName, "mdlSwaxeHunter", new BodyInfo
             {
                 armor = 20f,
                 armorGrowth = 0f,
@@ -357,14 +354,10 @@ namespace MonsterHunter.Content.Survivors
 
             ChildLocator childLocator = newPrefab.GetComponentInChildren<ChildLocator>();
 
-            var swaxe = UnityEngine.Object.Instantiate(Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<GameObject>("TempSwaxe"), childLocator.FindChild("WeaponR"));
-            Modules.MonsterHunterAssets.ConvertAllRenderersToHopooShader(swaxe);
-
-            childLocator.FindChildGameObject("SwordModel").SetActive(false);
+            var swaxe = childLocator.FindChildGameObject("Swaxe");
 
             var swaxeSwapComponent = newPrefab.AddComponent<SwaxeSwapComponent>();
-            swaxeSwapComponent.TempAxeModel = swaxe.transform.GetChild(0).gameObject;
-            swaxeSwapComponent.TempSwordModel = swaxe.transform.GetChild(1).gameObject;
+            swaxeSwapComponent.currentSwaxe = swaxe;
 
             //childLocator.gameObject.AddComponent<Content.Components.DanteKatanaSfxHandler>();
 
@@ -375,6 +368,9 @@ namespace MonsterHunter.Content.Survivors
             //body.sprintingSpeedMultiplier = 1.75f;
 
             MonsterHunterController dante = newPrefab.AddComponent<Content.Components.MonsterHunterController>();
+
+            newPrefab.AddComponent<SwaxeCounterReporter>();
+
 
             // sword trail
             MeleeWeaponTrail trail = childLocator.FindChild("TrailBase").gameObject.AddComponent<MeleeWeaponTrail>();
@@ -841,7 +837,7 @@ namespace MonsterHunter.Content.Survivors
                 skillNameToken = "ROB_MONSTERHUNTER_BODY_TACKLE_NAME",
                 skillDescriptionToken = "ROB_MONSTERHUNTER_BODY_TACKLE_DESCRIPTION",
                 icon = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texMirageEdgeIcon"),
-                activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.MonsterHunter.Skill.ChargeTackleMobile)),
+                activationState = new EntityStates.SerializableEntityStateType(typeof(SwaxeSwordCounterSlash)),
                 activationStateMachineName = "Weapon",
                 baseMaxStock = 1,
                 baseRechargeInterval = 10f,

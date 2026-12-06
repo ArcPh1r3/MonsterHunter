@@ -17,4 +17,19 @@ public class ChildLocator : MonoBehaviour
 		get => transformPairs;
 		set => transformPairs = value;
 	}
+
+	void OnValidate()
+	{
+		for (int i = 0; i < transformPairs.Length; i++)
+		{
+			if (transformPairs[i].transform != null && string.IsNullOrEmpty(transformPairs[i].name))
+			{
+
+#if UNITY_EDITOR
+        UnityEditor.Undo.RecordObject(this, "tran");
+#endif
+                transformPairs[i].name = transformPairs[i].transform.name;
+			}
+		}
+	}
 }

@@ -19,6 +19,7 @@ namespace MonsterHunter.Modules
         internal static List<ItemDef> itemDefs = new List<ItemDef>();
 
         public static AssetBundle mainAssetBundle;
+        public static AssetBundle thunderkitAssetBundle;
 
         public static TMP_FontAsset hgFont;
 
@@ -70,11 +71,17 @@ namespace MonsterHunter.Modules
         internal static NetworkSoundEventDef kickImpactSoundEvent;
         internal static NetworkSoundEventDef tackleImpactSoundEvent;
 
+        public static GameObject counterHurtBoxPrefab;
+
         //public static Dictionary<ItemDef, string> customItemInteractionNotifications = new Dictionary<ItemDef, string>();
 
         internal static void PopulateAssets()
         {
             mainAssetBundle = AssetBundle.LoadFromFile(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(MainPlugin.instance.Info.Location), "assetbundles", "robmonsterhunter"));
+            thunderkitAssetBundle = AssetBundle.LoadFromFile(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(MainPlugin.instance.Info.Location), "assetbundles", "robmonsterhunterthunderkit"));
+
+            counterHurtBoxPrefab = thunderkitAssetBundle.LoadAsset<GameObject>("CounterHurtBox");
+            counterHurtBoxPrefab.AddComponent<SwaxeCounterHurtBox>();
 
             Modules.Config.InitROO(MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texMonsterHunterIcon"), " AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHHHHHHHHHHHHHHHHHHHHHHHHH");
 
