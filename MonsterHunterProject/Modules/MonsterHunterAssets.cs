@@ -31,6 +31,7 @@ namespace MonsterHunter.Modules
 
         internal static GameObject crosshairPrefab;
         internal static GameObject tackleCrosshairPrefab;
+        internal static GameObject dischargeCrosshairPrefab;
 
         public static GameObject itemGainedOrb;
 
@@ -43,6 +44,7 @@ namespace MonsterHunter.Modules
 
         internal static GameObject slashImpactEffect;
         internal static GameObject critImpactEffect;
+        internal static GameObject tcsImpactEffect;
         internal static GameObject redSlashImpactEffect;
         internal static GameObject finisherImpactEffect;
         internal static GameObject kickImpactEffect;
@@ -67,7 +69,11 @@ namespace MonsterHunter.Modules
         public static GameObject monsterPartSpawnEffect;
         public static GameObject monsterPartPickupSparkle;
 
+        public static Material gritOverlay1;
+        public static Material gritOverlay2;
+
         internal static NetworkSoundEventDef swordImpactSoundEvent;
+        internal static NetworkSoundEventDef tcsImpactSoundEvent;
         internal static NetworkSoundEventDef kickImpactSoundEvent;
         internal static NetworkSoundEventDef tackleImpactSoundEvent;
 
@@ -109,9 +115,34 @@ namespace MonsterHunter.Modules
 
             //
 
+            dischargeCrosshairPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Toolbot/ToolbotDualWieldCrosshair.prefab").WaitForCompletion().InstantiateClone("RobMonsterHunterDischargeCrosshair", false);
+            //crosshairPrefab.GetComponent<RawImage>().enabled = false;
+
+            dischargeCrosshairPrefab.transform.Find("StockCountHolder, Primary").gameObject.SetActive(false);
+            dischargeCrosshairPrefab.transform.Find("StockCountHolder, Secondary").gameObject.SetActive(false);
+            dischargeCrosshairPrefab.transform.Find("Box").gameObject.SetActive(false);
+
+            GameObject tackleGauge2 = GameObject.Instantiate(mainAssetBundle.LoadAsset<GameObject>("RobTackleGauge"));
+            tackleGauge2.transform.parent = dischargeCrosshairPrefab.transform;
+            tackleGauge2.transform.localPosition = Vector3.zero;
+            tackleGauge2.transform.localScale = Vector3.one * 1.5f;
+            tackleGauge2.AddComponent<Content.Components.UI.TackleGauge>();
+
+            //
+
             itemGainedOrb = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Common/VFX/ItemTakenOrbEffect.prefab").WaitForCompletion().InstantiateClone("RobMonsterHunterItemGainedOrb", false);
 
             AddNewEffectDef(itemGainedOrb, "sfx_mh_itemget");
+
+            //
+
+            gritOverlay1 = Material.Instantiate(Addressables.LoadAssetAsync<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Huntress.matHuntressFlashBright_mat).WaitForCompletion());
+            gritOverlay1.SetColor("_TintColor", new Color(1f, 0.5f, 0f, 1f));
+
+            //
+
+            gritOverlay2 = Material.Instantiate(Addressables.LoadAssetAsync<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Huntress.matHuntressFlashExpanded_mat).WaitForCompletion());
+            gritOverlay2.SetColor("_TintColor", new Color(1f, 0.5f, 0f, 1f));
 
             //
 
@@ -257,30 +288,80 @@ namespace MonsterHunter.Modules
 
             //
 
+            tcsImpactEffect = PrefabAPI.InstantiateClone(Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Merc/OmniImpactVFXSlashMerc.prefab").WaitForCompletion(), "RobMonsterHunterTCSImpactVFX", false);
+
+            tcsImpactEffect.transform.Find("Flash, Hard").localScale = new Vector3(9f, 9f, 9f);
+            tcsImpactEffect.transform.Find("Flash, Hard").GetComponent<ParticleSystemRenderer>().material = Addressables.LoadAssetAsync<Material>("RoR2/DLC1/VoidSurvivor/matVoidSurvivorBlasterCoreCorrupted.mat").WaitForCompletion();
+            tcsImpactEffect.transform.Find("Dash, Bright").localScale = new Vector3(7f, 7f, 7f);
+            tcsImpactEffect.transform.Find("Dash, Bright").GetComponent<ParticleSystemRenderer>().material = Addressables.LoadAssetAsync<Material>("RoR2/Base/Common/VFX/matBloodHumanLarge.mat").WaitForCompletion();
+            tcsImpactEffect .transform.Find("ScaledSmokeRing, Mesh").localScale = new Vector3(8f, 8f, 8f);
+            tcsImpactEffect.transform.Find("ScaledSmokeRing, Mesh").GetComponent<ParticleSystemRenderer>().material = Addressables.LoadAssetAsync<Material>("RoR2/Base/Common/VFX/matBloodHumanLarge.mat").WaitForCompletion();
+            tcsImpactEffect.transform.Find("Impact Slash").localScale = new Vector3(6f, 6f, 6f);
+            tcsImpactEffect.transform.Find("Impact Slash").GetComponent<ParticleSystemRenderer>().material = Addressables.LoadAssetAsync<Material>("RoR2/Base/Common/VFX/matBloodHumanLarge.mat").WaitForCompletion();
+            tcsImpactEffect.transform.Find("Scaled Hitspark 4, Directional (Random Color)").localScale = new Vector3(2f, 2f, 2f);
+            tcsImpactEffect.transform.Find("Scaled Hitspark 3, Radial (Random Color)").localScale = new Vector3(4f, 4f, 4f);
+            tcsImpactEffect.transform.Find("Scaled Hitspark 3, Radial (Random Color)").GetComponent<ParticleSystemRenderer>().material = Addressables.LoadAssetAsync<Material>("RoR2/DLC3/DroneScrapper/matDroneScrapperHitSpark.mat").WaitForCompletion();
+            tcsImpactEffect.transform.Find("Scaled Hitspark 2 (Random Color)").localScale = new Vector3(2f, 2f, 2f);
+            tcsImpactEffect.GetComponent<OmniEffect>().enabled = false;
+
+            sex2 = tcsImpactEffect.transform.Find("Impact Slash").GetComponent<ParticleSystem>().main;
+            sex2.startLifetimeMultiplier *= 8f;
+            sex2 = tcsImpactEffect.transform.Find("Dash, Bright").GetComponent<ParticleSystem>().main;
+            sex2.startLifetimeMultiplier *= 10f;
+            sex2 = tcsImpactEffect.transform.Find("ScaledSmokeRing, Mesh").GetComponent<ParticleSystem>().main;
+            sex2.startLifetimeMultiplier *= 8f;
+            sex2 = tcsImpactEffect.transform.Find("Flash, Hard").GetComponent<ParticleSystem>().main;
+            sex2.startLifetimeMultiplier *= 2f;
+
+            tcsImpactEffect.transform.Find("Scaled Hitspark 3, Radial (Random Color)").gameObject.SetActive(true);
+            tcsImpactEffect.transform.Find("Flash, Hard").gameObject.SetActive(true);
+            tcsImpactEffect.transform.Find("Dash, Bright").gameObject.SetActive(true);
+            tcsImpactEffect.transform.Find("ScaledSmokeRing, Mesh").gameObject.SetActive(true);
+            tcsImpactEffect.transform.Find("Impact Slash").gameObject.SetActive(true);
+            tcsImpactEffect.transform.Find("Scaled Hitspark 2 (Random Color)").gameObject.SetActive(true);
+            tcsImpactEffect.transform.Find("Flash, Hard").gameObject.SetActive(true);
+
+            foreach (ParticleSystem poopfart00 in tcsImpactEffect.GetComponentsInChildren<ParticleSystem>())
+            {
+                if (poopfart00)
+                {
+                    var shitandpiss = poopfart00.main;
+                    shitandpiss.playOnAwake = true;
+                }
+            }
+
+            v = tcsImpactEffect.GetComponent<VFXAttributes>();
+            v.vfxPriority = VFXAttributes.VFXPriority.Always;
+            v.DoNotPool = true;
+
+            AddNewEffectDef(tcsImpactEffect, "sfx_mh_chargeslash_impact");
+
+            //
+
             finisherImpactEffect = PrefabAPI.InstantiateClone(Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Merc/OmniImpactVFXSlashMerc.prefab").WaitForCompletion(), "RobMonsterHunterFinisherImpactVFX", false);
 
-            finisherImpactEffect.transform.Find("Flash, Hard").localScale = new Vector3(9f, 9f, 9f);
+            finisherImpactEffect.transform.Find("Flash, Hard").localScale = new Vector3(4f, 4f, 4f);
             finisherImpactEffect.transform.Find("Flash, Hard").GetComponent<ParticleSystemRenderer>().material = Addressables.LoadAssetAsync<Material>("RoR2/DLC1/VoidSurvivor/matVoidSurvivorBlasterCoreCorrupted.mat").WaitForCompletion();
-            finisherImpactEffect.transform.Find("Dash, Bright").localScale = new Vector3(7f, 7f, 7f);
+            finisherImpactEffect.transform.Find("Dash, Bright").localScale = new Vector3(5f, 5f, 5f);
             finisherImpactEffect.transform.Find("Dash, Bright").GetComponent<ParticleSystemRenderer>().material = Addressables.LoadAssetAsync<Material>("RoR2/Base/Common/VFX/matBloodHumanLarge.mat").WaitForCompletion();
-            finisherImpactEffect.transform.Find("ScaledSmokeRing, Mesh").localScale = new Vector3(8f, 8f,8f);
+            finisherImpactEffect.transform.Find("ScaledSmokeRing, Mesh").localScale = new Vector3(5f, 5f,5f);
             finisherImpactEffect.transform.Find("ScaledSmokeRing, Mesh").GetComponent<ParticleSystemRenderer>().material = Addressables.LoadAssetAsync<Material>("RoR2/Base/Common/VFX/matBloodHumanLarge.mat").WaitForCompletion();
-            finisherImpactEffect.transform.Find("Impact Slash").localScale = new Vector3(6f, 6f, 6f);
+            finisherImpactEffect.transform.Find("Impact Slash").localScale = new Vector3(4f, 4f, 4f);
             finisherImpactEffect.transform.Find("Impact Slash").GetComponent<ParticleSystemRenderer>().material = Addressables.LoadAssetAsync<Material>("RoR2/Base/Common/VFX/matBloodHumanLarge.mat").WaitForCompletion();
-            finisherImpactEffect.transform.Find("Scaled Hitspark 4, Directional (Random Color)").localScale = new Vector3(2f, 2f, 2f);
-            finisherImpactEffect.transform.Find("Scaled Hitspark 3, Radial (Random Color)").localScale = new Vector3(4f, 4f, 4f);
+            finisherImpactEffect.transform.Find("Scaled Hitspark 4, Directional (Random Color)").localScale = new Vector3(1f, 1f, 1f);
+            finisherImpactEffect.transform.Find("Scaled Hitspark 3, Radial (Random Color)").localScale = new Vector3(2f, 2f, 2f);
             finisherImpactEffect.transform.Find("Scaled Hitspark 3, Radial (Random Color)").GetComponent<ParticleSystemRenderer>().material = Addressables.LoadAssetAsync<Material>("RoR2/DLC3/DroneScrapper/matDroneScrapperHitSpark.mat").WaitForCompletion();
             finisherImpactEffect.transform.Find("Scaled Hitspark 2 (Random Color)").localScale = new Vector3(2f, 2f, 2f);
             finisherImpactEffect.GetComponent<OmniEffect>().enabled = false;
 
             sex2 = finisherImpactEffect.transform.Find("Impact Slash").GetComponent<ParticleSystem>().main;
-            sex2.startLifetimeMultiplier *= 8f;
+            sex2.startLifetimeMultiplier *= 5f;
             sex2 = finisherImpactEffect.transform.Find("Dash, Bright").GetComponent<ParticleSystem>().main;
-            sex2.startLifetimeMultiplier *= 10f;
+            sex2.startLifetimeMultiplier *= 7f;
             sex2 = finisherImpactEffect.transform.Find("ScaledSmokeRing, Mesh").GetComponent<ParticleSystem>().main;
-            sex2.startLifetimeMultiplier *= 8f;
+            sex2.startLifetimeMultiplier *= 5f;
             sex2 = finisherImpactEffect.transform.Find("Flash, Hard").GetComponent<ParticleSystem>().main;
-            sex2.startLifetimeMultiplier *= 2f;
+            sex2.startLifetimeMultiplier *= 1.5f;
 
             finisherImpactEffect.transform.Find("Scaled Hitspark 3, Radial (Random Color)").gameObject.SetActive(true);
             finisherImpactEffect.transform.Find("Flash, Hard").gameObject.SetActive(true);
@@ -303,7 +384,7 @@ namespace MonsterHunter.Modules
             v.vfxPriority = VFXAttributes.VFXPriority.Always;
             v.DoNotPool = true;
 
-            AddNewEffectDef(finisherImpactEffect, "");
+            AddNewEffectDef(finisherImpactEffect, "sfx_mh_chargeslash_impact");
 
             //
 
@@ -387,6 +468,7 @@ namespace MonsterHunter.Modules
             //
 
             swordImpactSoundEvent = CreateNetworkSoundEventDef("sfx_mh_sword_impact");
+            tcsImpactSoundEvent = CreateNetworkSoundEventDef("sfx_mh_tcs_impact");
             kickImpactSoundEvent = CreateNetworkSoundEventDef("sfx_mh_sword_impact");
             tackleImpactSoundEvent = CreateNetworkSoundEventDef("sfx_mh_tackle_impact");
 

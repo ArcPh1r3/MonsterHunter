@@ -63,8 +63,12 @@ namespace MonsterHunter
             Modules.Projectiles.RegisterProjectiles();
             new Modules.LanguageTokens();
 
+            InitEnchantments();
+            InitWeapons();
+
             NetworkingAPI.RegisterMessageType<Content.Components.SyncMonsterPartPickup>();
             NetworkingAPI.RegisterMessageType<Content.Components.SyncItemPickupNotification>();
+            NetworkingAPI.RegisterMessageType<Content.Components.SyncGritProc>();
 
             //devilArmTier = (ItemTierDef)ScriptableObject.CreateInstance<ItemTierDef
             /*Content.Survivors.MonsterHunter.devilArmTier = ItemTierDef.Instantiate(Addressables.LoadAssetAsync<ItemTierDef>("RoR2/Base/Common/BossTierDef.asset").WaitForCompletion());
@@ -81,7 +85,7 @@ namespace MonsterHunter
             //devilArmTier.canRestack
 
             new Content.Survivors.MonsterHunter().CreateCharacter();
-            new Content.Survivors.SwaxeHunter().CreateCharacter();
+            //new Content.Survivors.SwaxeHunter().CreateCharacter();
 
             Hook();
 
@@ -91,6 +95,33 @@ namespace MonsterHunter
             RoR2.ItemCatalog.availability.onAvailable += Availability_onAvailable;
 
             RoR2.ContentManagement.ContentManager.onContentPacksAssigned += LateSetup;
+        }
+
+        private void InitEnchantments()
+        {
+            new Content.Enchantments.Greatsword.Focus1().Init();
+            new Content.Enchantments.Greatsword.Focus2().Init();
+            new Content.Enchantments.Greatsword.Focus3().Init();
+            new Content.Enchantments.Greatsword.Fortify().Init();
+            new Content.Enchantments.Greatsword.Agile().Init();
+            new Content.Enchantments.Greatsword.Ravenous().Init();
+            new Content.Enchantments.Greatsword.FireAspect().Init();
+            new Content.Enchantments.Greatsword.RockSteady().Init();
+            new Content.Enchantments.Greatsword.TarMastery().Init();
+            new Content.Enchantments.Greatsword.MagmaSurge().Init();
+            new Content.Enchantments.Greatsword.StormSurge().Init();
+            new Content.Enchantments.Greatsword.Awaken().Init();
+            new Content.Enchantments.Greatsword.Looting().Init();
+            new Content.Enchantments.Greatsword.DivineBlessing().Init();
+        }
+
+        private void InitWeapons()
+        {
+            new Content.Weapons.Greatsword.IronGreatsword().Init();
+            new Content.Weapons.Greatsword.TitanSword().Init();
+            new Content.Weapons.Greatsword.MagmaWormGreatsword().Init();
+
+            new Content.Weapons.Swaxe.IronSwaxe().Init();
         }
 
         private void Availability_onAvailable()

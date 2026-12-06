@@ -3,6 +3,7 @@ using RoR2;
 using EntityStates;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Networking;
+using MonsterHunter.Content.Enchantments;
 
 namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 {
@@ -15,7 +16,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
         public float baseDuration = 1f;
 
         private float duration;
-        private float lateWindow = 0.9f;
+        private float lateWindow = 2f;
         private float stopwatch;
         public int charge = 0;
         private bool airSlash = false;
@@ -32,13 +33,12 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             this.isBoosted = this.monsterHunter.boostTimer > 0f;
             this.monsterHunter.boostTimer = 0f;
 
-            this.PlaySound("sfx_mh_charge_start");
-
             if (NetworkServer.active) this.characterBody.AddBuff(RoR2Content.Buffs.ArmorBoost);
 
             if (!this.isGrounded)
             {
                 this.PlaySound("sfx_mh_foley_02");
+                this.PlaySound("sfx_mh_charge_start");
                 //if (this.isBoosted) this.PlaySound("sfx_mh_foley_03");
                 if (this.isBoosted) base.PlayAnimation("FullBody, Override", "ChargeAirBoosted", "Action.playbackRate", this.duration);
                 else base.PlayAnimation("FullBody, Override", "ChargeAir", "Action.playbackRate", this.duration);
@@ -50,7 +50,8 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             else
             {
                 this.PlaySound("sfx_mh_foley_01");
-                base.PlayCrossfade("FullBody, Override", "ChargeGroundStart", "Action.playbackRate", this.duration * 0.6f, 0.1f);
+                this.PlaySound("sfx_mh_charge_start");
+                base.PlayCrossfade("FullBody, Override", "ChargeGroundStart", "Action.playbackRate", this.duration * 0.5f, 0.1f);
             }
 
             //this.cameraParams = this.GetComponent<CameraTargetParams>().cameraParams;
@@ -107,26 +108,30 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                             // no penalty for aerial slash (:
                             this.outer.SetNextState(new AirSlash
                             {
-                                charge = this.charge
+                                charge = this.charge,
+                                isBoosted = this.isBoosted
                             });
                             return;
                         }
                         else
                         {
-                            int newCharge = Mathf.RoundToInt(Mathf.Clamp(this.charge - 1, 0, Mathf.Infinity));
+                            // no overcharge. too harsh here
+                            //int newCharge = Mathf.RoundToInt(Mathf.Clamp(this.charge - 1, 0, Mathf.Infinity));
 
                             if (this.inputBank.moveVector.magnitude > 0.1f)
                             {
                                 this.outer.SetNextState(new LeapSlash
                                 {
-                                    charge = newCharge
+                                    charge = this.charge,
+                                    isBoosted = this.isBoosted
                                 });
                             }
                             else
                             {
                                 this.outer.SetNextState(new SlashStartup
                                 {
-                                    charge = newCharge
+                                    charge = this.charge,
+                                    isBoosted = this.isBoosted
                                 });
                             }
                             return;
@@ -136,7 +141,13 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             }
 
             float chargeTimer = this.duration;
-            if (this.charge == 0 && !this.airSlash) chargeTimer *= 0.6f;
+            if (this.charge == 0 && !this.airSlash) chargeTimer *= 0.5f;
+
+            // focus
+            if (this.HasEnchantment(EnchantmentCatalog.Focus1)) chargeTimer /= 1.1f;
+            if (this.HasEnchantment(EnchantmentCatalog.Focus2)) chargeTimer /= 1.2f;
+            if (this.HasEnchantment(EnchantmentCatalog.Focus3)) chargeTimer /= 1.3f;
+
             if (this.stopwatch >= chargeTimer)
             {
                 this.AddCharge();
@@ -159,14 +170,16 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                         {
                             this.outer.SetNextState(new LeapSlash
                             {
-                                charge = this.charge
+                                charge = this.charge,
+                                isBoosted = this.isBoosted
                             });
                         }
                         else
                         {
                             this.outer.SetNextState(new SlashStartup
                             {
-                                charge = this.charge
+                                charge = this.charge,
+                                isBoosted = this.isBoosted
                             });
                         }
                         return;
@@ -179,7 +192,8 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                         // standard aerial slash
                         this.outer.SetNextState(new AirSlash
                         {
-                            charge = this.charge
+                            charge = this.charge,
+                            isBoosted = this.isBoosted
                         });
                         return;
                     }
@@ -189,7 +203,8 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                         // grounded slash, but instant
                         this.outer.SetNextState(new AirSlash
                         {
-                            charge = this.charge
+                            charge = this.charge,
+                            isBoosted = this.isBoosted
                         });
                         return;
                     }
@@ -199,12 +214,14 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 
         private void AddCharge()
         {
+            if (this.skillLocator && this.skillLocator.secondary && this.skillLocator.secondary.stock == 0) return;
+
             this.charge++;
             this.stopwatch = 0f;
             if (this.skillLocator && this.skillLocator.secondary) this.skillLocator.secondary.DeductStock(1);
 
             // woo!
-            this.duration *= 0.95f;
+            this.duration *= 0.9f;
 
             // animate
             if (!this.airSlash)
@@ -222,13 +239,19 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
             // spawn effect
             if (!this.airSlash)
             {
-                this.PlaySound("sfx_mh_charge", pitch);
+                if (this.HasEnchantment(EnchantmentCatalog.RockSteady)) this.TryStun();
+
+                if (this.charge == 1) this.PlaySound("sfx_mh_charge2_01");
+                else if (this.charge == 2) this.PlaySound("sfx_mh_charge2_02");
+                else if (this.charge == 3) this.PlaySound("sfx_mh_charge2_03");
+                else this.PlaySound("sfx_mh_charge_air", pitch);
+                //this.PlaySound("sfx_mh_charge", pitch);
                 EffectManager.SpawnEffect(Modules.MonsterHunterAssets.groundPunchEffectPrefab, new EffectData
-                {
-                    origin = this.transform.position + (Vector3.up * -1.1f),
-                    rotation = Quaternion.identity,
-                    scale = 1f
-                }, false);
+                    {
+                        origin = this.transform.position + (Vector3.up * -1.1f),
+                        rotation = Quaternion.identity,
+                        scale = 1f
+                    }, false);
             }
             else this.PlaySound("sfx_mh_charge_air", pitch);
 
@@ -242,6 +265,31 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                 temporaryOverlay.inspectorCharacterModel = this.modelLocator.modelTransform.GetComponent<CharacterModel>();
                 temporaryOverlay.alphaCurve = AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
                 temporaryOverlay.animateShaderAlpha = true;
+            }
+        }
+
+        private void TryStun()
+        {
+            this.PlaySound("sfx_rob_heavyboot_land");
+
+            if (base.isAuthority)
+            {
+                BlastAttack blastAttack = new BlastAttack();
+                blastAttack.radius = 5f;
+                blastAttack.procCoefficient = 1f;
+                blastAttack.position = this.transform.position;
+                blastAttack.attacker = this.gameObject;
+                blastAttack.crit = false;
+                blastAttack.baseDamage = 0f;
+                blastAttack.falloffModel = BlastAttack.FalloffModel.None;
+                blastAttack.baseForce = 0f;
+                blastAttack.bonusForce = Vector3.up * 500f;
+                blastAttack.teamIndex = TeamComponent.GetObjectTeam(blastAttack.attacker);
+                blastAttack.damageType = DamageType.Stun1s | DamageType.BypassArmor | DamageType.BypassBlock | DamageType.NonLethal;
+                blastAttack.attackerFiltering = AttackerFiltering.NeverHitSelf;
+                blastAttack.losType = BlastAttack.LoSType.None;
+
+                blastAttack.Fire();
             }
         }
 

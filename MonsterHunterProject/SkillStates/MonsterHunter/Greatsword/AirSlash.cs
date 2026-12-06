@@ -81,8 +81,16 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 
             if (this.charge >= 1)
             {
+                this.PlaySound("sfx_mh_charge_release");
                 this.attack.hitEffectPrefab = Modules.MonsterHunterAssets.finisherImpactEffect;
                 this.attack.damageType = DamageTypeCombo.GenericSecondary | DamageType.Stun1s;
+
+                if (this.isBoosted)
+                {
+                    this.attack.hitEffectPrefab = Modules.MonsterHunterAssets.tcsImpactEffect;
+                    this.attack.damageType = DamageTypeCombo.GenericSecondary | DamageType.Stun1s | DamageType.BonusToLowHealth;
+                    this.attack.impactSound = Modules.MonsterHunterAssets.tcsImpactSoundEvent.index;
+                }
             }
 
             // for every 1% of basemaxhealth in bonus health, add 1% to the damage
@@ -100,8 +108,6 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 
         public override void OnExit()
         {
-            this.stopwatch = 99f;
-            this.FireAttack();
             base.OnExit();
 
             base.characterBody.bodyFlags &= ~CharacterBody.BodyFlags.IgnoreFallDamage;
@@ -138,7 +144,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                         if (base.characterMotor.velocity != Vector3.zero) this.storedVelocity = base.characterMotor.velocity;
                         this.hitStopCachedState = base.CreateHitStopCachedState(base.characterMotor, this.animator, "Action.playbackRate");
                         this.hitPauseTimer = 0.04f + (this.charge * 0.07f);
-                        if (this.isBoosted) this.hitPauseTimer *= 2f;
+                        if (this.isBoosted) this.hitPauseTimer *= 2.25f;
                         this.inHitPause = true;
                         this.hitCount++;
                         this.hitPauseTimer /= this.hitCount;
@@ -148,7 +154,7 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
                     {
                         this.hasHit = true;
                         //if (base.skillLocator.utility.skillDef.skillNameToken == "PALADIN_UTILITY_DASH_NAME") base.skillLocator.utility.RunRecharge(1f);
-                        if (this.charge > 0f) this.monsterHunter.gritHandler.TryProc();
+                        if (this.charge > 0f) this.monsterHunter.gritHandler.TryProcAuthority();
                     }
                 }
             }
@@ -191,9 +197,14 @@ namespace MonsterHunter.SkillStates.MonsterHunter.Greatsword
 
             if (base.isAuthority && base.characterMotor.isGrounded)
             {
-                this.GroundImpact();
-                this.outer.SetNextState(new SlashEnd());
-                return;
+                this.stopwatch = 99f;
+                this.FireAttack();
+                if (!this.inHitPause)
+                {
+                    this.GroundImpact();
+                    this.outer.SetNextState(new SlashEnd());
+                    return;
+                }
             }
         }
 

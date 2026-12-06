@@ -14,6 +14,12 @@ namespace MonsterHunter.SkillStates.MonsterHunter
 
         protected virtual void CancelAttack() { }
 
+        protected bool HasEnchantment(string enchantment)
+        {
+            if (!this.monsterHunter) return false;
+            return this.monsterHunter.HasEnchantment(enchantment);
+        }
+
         protected uint PlaySound(string soundString, bool useOverrides = true)
         {
             /*if (useOverrides && this.dante && this.dante.weaponDef)
