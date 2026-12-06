@@ -1,0 +1,32 @@
+{
+	strings: {
+ 	 "ROB_SWAXEHUNTER_BODY_NAME": "<color=#D52261>Hunter</color>",
+ 	 "ROB_SWAXEHUNTER_BODY_DESCRIPTION": "<color=#D52261>Hunter</color> is a equipped with a versatile Switch Axe, able to perform various attacks for any situation,.<color=#CCD3E0>\n\n< ! > Lion's Maw can cleave through hordes with ease.\n\n< ! > Savage Lash grants bonus armor while charging.\n\n< ! > Use Blast Dash to initiate a fight from a distance or escape a bad situation.\n\n< ! > Use Moonbreaker to reset your Savage Lash and dump out a ton of damage in a short time.",
+ 	 "ROB_SWAXEHUNTER_BODY_SUBTITLE": "Third-Rate and Clumsy",
+ 	 "ROB_SWAXEHUNTER_BODY_LORE": "<color=#F1EBAA>Let's rock with our cocks.</color>",
+ 	 "ROB_SWAXEHUNTER_BODY_OUTRO_FLAVOR": "..and so he Rathalos.",
+ 	 "ROB_SWAXEHUNTER_BODY_OUTRO_FAILURE": "..and so he Rathalos'nt.",
+
+ 	 "ROB_SWAXEHUNTER_BODY_DEFAULT_SKIN_NAME": "<color=#F1EBAA>Default</color>",
+ 	 "ROB_SWAXEHUNTER_BODY_HYPER_SKIN_NAME": "<color=#A556FF>John HYPERCUT</color>",
+ 	 "ROB_SWAXEHUNTER_BODY_BERSERK_SKIN_NAME": "<color=#A556FF>Berserker</color>",
+
+ 	 "ROB_SWAXEHUNTER_BODY_DEFAULT_SKIN_DESC": "This survivor's default skin.",
+ 	 "ROB_SWAXEHUNTER_BODY_HYPER_SKIN_DESC": "Wishlist <color=#A556FF>HYPERCUT</color>",
+ 	 "ROB_SWAXEHUNTER_BODY_BERSERK_SKIN_DESC": "",
+
+ 	 "ROB_SWAXEHUNTER_BODY_PRIMARY_AXE_NAME": "<color=#F1EBAA>Wide Swing</color>",
+ 	 "ROB_SWAXEHUNTER_BODY_PRIMARY_AXE_DESCRIPTION": "Swing in a <style=cIsDamage>wide arc</style> for <style=cIsDamage>500% damage</style>.<line-height=20%>\n</line-height>\nWhile in <style=cIsUtility>Sword Mode</style>, swing faster for <style=cIsDamage>340% damage</style>",
+
+ 	 "ROB_SWAXEHUNTER_BODY_SECONDARY_AXE_NAME": "<color=#F1EBAA>Morph Slash</color>",
+ 	 "ROB_SWAXEHUNTER_BODY_SECONDARY_AXE_DESCRIPTION": "<style=cIsUtility>Morph</style> and perform two sword slashes for <style=cIsDamage>2x300% damage</style>.<line-height=20%>\n</line-height>\nWhile in <style=cIsUtility>Sword Mode</style>, <style=cIsUtility>Morph</style> and perform an axe uppercut for <style=cIsDamage>500% damage</style>",
+
+	 "ROB_SWAXEHUNTER_BODY_UTILITY_AXE_NAME": "<color=#F1EBAA>Fade Swing</color>",
+	 "ROB_SWAXEHUNTER_BODY_UTILITY_AXE_DESCRIPTION": "<style=cIsDamage>stunning</style>. Swing and lunge backwards, <style=cIsUtility>pulling</style> enemies towards you.<line-height=20%>\n</line-height>\nWhile in <style=cIsUtility>Sword Mode</style>, <style=cIsUtility>block</style> all attacks and counter slash for <style=cIsDamage>3x damage absorbed</style>",
+
+	 "ROB_SWAXEHUNTER_BODY_SPECIAL_AXE_NAME": "<color=#F1EBAA>Explosive Morph</color>",
+	 "ROB_SWAXEHUNTER_BODY_SPECIAL_AXE_DESCRIPTION": "Dash and perform wide sweeps for <style=cIsDamage>3x400% damage</style>, and <style=cIsUtility>Morph</style>.<line-height=20%>\n</line-height>\nWhile in <style=cIsUtility>Sword Mode</style>, discharge for <style=cIsDamage>5x100% damage</style> and explode for <style=cIsDamage>1000% damage</style>.",
+
+	 "KEYWORD_MORPH": "<style=cKeywordName>Morph</style><style=cSub><style=cIsUtility>Transform</style> your weapon from <style=cIsUtility>Axe Mode</style> to <style=cIsUtility>Sword Mode</style> or visa versa, replacing all skills."
+	 }
+}

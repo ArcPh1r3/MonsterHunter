@@ -155,8 +155,8 @@ namespace MonsterHunter.Content.Survivors
             Config.InitConfigAttributes(typeof(SwaxeHunter));
             //forceUnlock = Modules.Config.ForceUnlockConfig("Dante");
 
-            string nameFormat = "ACHIEVEMENT_{0}_NAME";
-            string descFormat = "ACHIEVEMENT_{0}_DESCRIPTION";
+            //string nameFormat = "ACHIEVEMENT_{0}_NAME";
+            //string descFormat = "ACHIEVEMENT_{0}_DESCRIPTION";
 
             //LanguageAPI.Add(string.Format(nameFormat, Achievements.MonsterHunterCompletionAchievement.IDENTIFIER), "Hunter: Quest Complete");
             //LanguageAPI.Add(string.Format(descFormat, Achievements.MonsterHunterCompletionAchievement.IDENTIFIER), "As <color=#B70027>Hunter</color>, beat the game.");
@@ -223,7 +223,7 @@ namespace MonsterHunter.Content.Survivors
                 healthRegen = 1f,
                 jumpCount = 1,
                 maxHealth = 180f,
-                subtitleNameToken = "ROB_MONSTERHUNTER_BODY_SUBTITLE",
+                subtitleNameToken = "ROB_SWAXEHUNTER_BODY_SUBTITLE",
                 podPrefab = RoR2.LegacyResourcesAPI.Load<GameObject>("Prefabs/NetworkedObjects/SurvivorPod"),
                 moveSpeed = 7f,
                 acceleration = 80f,
@@ -560,9 +560,10 @@ namespace MonsterHunter.Content.Survivors
             SkillDef primary = Modules.Skills.CreatePrimarySteppedSkillDef(
                 new EntityStates.SerializableEntityStateType(typeof(SkillStates.SwaxeHunterStates.Swaxe.SwaxeAxeCombo)),
                 "Weapon",
-                "primary axe",
-                "ROB_MONSTERHUNTER_BODY_PRIMARY_DESCRIPTION",
-                Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texSpardaIcon"), false);
+                "ROB_SWAXEHUNTER_BODY_PRIMARY_AXE_NAME",
+                "ROB_SWAXEHUNTER_BODY_PRIMARY_AXE_DESCRIPTION",
+                Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texSpardaIcon"), 
+                false);
 
             Modules.Skills.AddPrimarySkills(prefab, primary);
             swaxeComponent.AxeSet.primary = skillLocator.primary;
@@ -571,9 +572,9 @@ namespace MonsterHunter.Content.Survivors
             #region Secondary
             SkillDef secondary = Modules.Skills.CreateSkillDef(new SkillDefInfo
             {
-                skillName = "MonsterHunterChargeSlash",
-                skillNameToken = "ROB_MONSTERHUNTER_BODY_SECONDARY_NAME",
-                skillDescriptionToken = "ROB_MONSTERHUNTER_BODY_SECONDARY_DESCRIPTION",
+                skillName = "SwaxeHunterSecondaryAxe",
+                skillNameToken = "ROB_SWAXEHUNTER_BODY_SECONDARY_AXE_NAME",
+                skillDescriptionToken = "ROB_SWAXEHUNTER_BODY_SECONDARY_AXE_DESCRIPTION",
                 icon = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texWIPIcon"),
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SwaxeAxeSwapToSword)),
                 activationStateMachineName = "Weapon",
@@ -593,6 +594,7 @@ namespace MonsterHunter.Content.Survivors
                 stockToConsume = 1,
                 keywordTokens = new string[]
                 {
+                    "KEYWORD_MORPH"
                 }
             });
 
@@ -603,9 +605,9 @@ namespace MonsterHunter.Content.Survivors
             #region Utility
             SkillDef tackleSkillDef = Modules.Skills.CreateSkillDef(new SkillDefInfo
             {
-                skillName = "MonsterHunterTackle",
-                skillNameToken = "ROB_MONSTERHUNTER_BODY_TACKLE_NAME",
-                skillDescriptionToken = "ROB_MONSTERHUNTER_BODY_TACKLE_DESCRIPTION",
+                skillName = "SwaxeHunterUtilityAxe",
+                skillNameToken = "ROB_SWAXEHUNTER_BODY_UTILITY_AXE_NAME",
+                skillDescriptionToken = "ROB_SWAXEHUNTER_BODY_UTILITY_AXE_DESCRIPTION",
                 icon = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texSpardaIcon"),
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SwaxeAxeFadeSlash)),
                 activationStateMachineName = "Weapon",
@@ -623,7 +625,10 @@ namespace MonsterHunter.Content.Survivors
                 rechargeStock = 1,
                 requiredStock = 1,
                 stockToConsume = 1,
-                keywordTokens = new string[0]
+                keywordTokens = new string[]
+                {
+                    "KEYWORD_STUNNING"
+                }
             });
 
             Modules.Skills.AddUtilitySkills(prefab, tackleSkillDef);
@@ -635,9 +640,9 @@ namespace MonsterHunter.Content.Survivors
             #region Special
             SkillDef moonbreakerSkillDef = Modules.Skills.CreateSkillDef(new SkillDefInfo
             {
-                skillName = "MonsterHunterMoonbreaker",
-                skillNameToken = "ROB_MONSTERHUNTER_BODY_MOONBREAKER_NAME",
-                skillDescriptionToken = "ROB_MONSTERHUNTER_BODY_MOONBREAKER_DESCRIPTION",
+                skillName = "SwaxeHunterSpecialAxe",
+                skillNameToken = "ROB_SWAXEHUNTER_BODY_SPECIAL_AXE_NAME",
+                skillDescriptionToken = "ROB_SWAXEHUNTER_BODY_SPECIAL_AXE_DESCRIPTION",
                 icon = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texMeleeIcon"),
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SwaxeAxeSpecial)),
                 activationStateMachineName = "Weapon",
@@ -655,7 +660,10 @@ namespace MonsterHunter.Content.Survivors
                 rechargeStock = 1,
                 requiredStock = 1,
                 stockToConsume = 1,
-                keywordTokens = new string[0]
+                keywordTokens = new string[]
+                {
+                    "KEYWORD_MORPH"
+                }
             });
 
             Modules.Skills.AddSpecialSkills(prefab, moonbreakerSkillDef);
@@ -673,11 +681,13 @@ namespace MonsterHunter.Content.Survivors
             SkillDef primary = Modules.Skills.CreatePrimarySteppedSkillDef(
                 new EntityStates.SerializableEntityStateType(typeof(SwaxeSwordCombo)),
                 "Weapon",
-                "primary sword",
-                "ROB_MONSTERHUNTER_BODY_PRIMARY_DESCRIPTION",
+                "ROB_SWAXEHUNTER_BODY_PRIMARY_AXE_NAME",
+                "ROB_SWAXEHUNTER_BODY_PRIMARY_AXE_DESCRIPTION",
                 Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texMirageEdgeIcon"), false);
 
             var primarySlot = Skills.CreateGenericSkillWithSkillFamily(prefab, "sword primary");
+            primarySlot.hideInCharacterSelect = true;
+            primarySlot.hideInLoadoutSelect = true;
 
             Modules.Skills.AddSkillsToFamily(primarySlot._skillFamily, primary);
 
@@ -687,9 +697,9 @@ namespace MonsterHunter.Content.Survivors
             #region Secondary
             var secondary = Modules.Skills.CreateSkillDef(new SkillDefInfo
             {
-                skillName = "MonsterHunterChargeSlash",
-                skillNameToken = "ROB_MONSTERHUNTER_BODY_SECONDARY_NAME",
-                skillDescriptionToken = "ROB_MONSTERHUNTER_BODY_SECONDARY_DESCRIPTION",
+                skillName = "SwaxeHunterSecondarySword",
+                skillNameToken = "ROB_SWAXEHUNTER_BODY_SECONDARY_AXE_NAME",
+                skillDescriptionToken = "ROB_SWAXEHUNTER_BODY_SECONDARY_AXE_DESCRIPTION",
                 icon = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texWIPIconNero"),
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SwaxeSwordSwapToAxe)),
                 activationStateMachineName = "Weapon",
@@ -714,6 +724,8 @@ namespace MonsterHunter.Content.Survivors
 
 
             var secondarySlot = Skills.CreateGenericSkillWithSkillFamily(prefab, "sword secondary");
+            secondarySlot.hideInCharacterSelect = true;
+            secondarySlot.hideInLoadoutSelect = true;
 
             Modules.Skills.AddSkillsToFamily(secondarySlot._skillFamily, secondary);
 
@@ -723,9 +735,9 @@ namespace MonsterHunter.Content.Survivors
             #region Utility
             SkillDef tackleSkillDef = Modules.Skills.CreateSkillDef(new SkillDefInfo
             {
-                skillName = "MonsterHunterTackle",
-                skillNameToken = "ROB_MONSTERHUNTER_BODY_TACKLE_NAME",
-                skillDescriptionToken = "ROB_MONSTERHUNTER_BODY_TACKLE_DESCRIPTION",
+                skillName = "SwaxeHunterUtilitySword",
+                skillNameToken = "ROB_SWAXEHUNTER_BODY_UTILITY_AXE_NAME",
+                skillDescriptionToken = "ROB_SWAXEHUNTER_BODY_UTILITY_AXE_DESCRIPTION",
                 icon = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texMirageEdgeIcon"),
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SwaxeSwordCounterSlash)),
                 activationStateMachineName = "Weapon",
@@ -748,6 +760,8 @@ namespace MonsterHunter.Content.Survivors
 
 
             var utilitySlot = Skills.CreateGenericSkillWithSkillFamily(prefab, "sword utility");
+            utilitySlot.hideInCharacterSelect = true;
+            utilitySlot.hideInLoadoutSelect = true;
 
             Modules.Skills.AddSkillsToFamily(utilitySlot._skillFamily, tackleSkillDef);
 
@@ -759,9 +773,9 @@ namespace MonsterHunter.Content.Survivors
             #region Special
             SkillDef special = Modules.Skills.CreateSkillDef(new SkillDefInfo
             {
-                skillName = "MonsterHunterMoonbreaker",
-                skillNameToken = "ROB_MONSTERHUNTER_BODY_MOONBREAKER_NAME",
-                skillDescriptionToken = "ROB_MONSTERHUNTER_BODY_MOONBREAKER_DESCRIPTION",
+                skillName = "SwaxeHunterSpecialSword",
+                skillNameToken = "ROB_SWAXEHUNTER_BODY_SPECIAL_AXE_NAME",
+                skillDescriptionToken = "ROB_SWAXEHUNTER_BODY_SPECIAL_AXE_DESCRIPTION",
                 icon = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texEbonyIvoryIcon"),
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SwaxeSwordSpecial)),
                 activationStateMachineName = "Body",
@@ -783,6 +797,8 @@ namespace MonsterHunter.Content.Survivors
             });
 
             var specialSlot = Skills.CreateGenericSkillWithSkillFamily(prefab, "sword special");
+            specialSlot.hideInCharacterSelect = true;
+            specialSlot.hideInLoadoutSelect = true;
 
             Modules.Skills.AddSkillsToFamily(specialSlot._skillFamily, special);
 

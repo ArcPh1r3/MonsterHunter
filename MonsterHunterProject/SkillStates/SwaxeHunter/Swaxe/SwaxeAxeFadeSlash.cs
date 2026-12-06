@@ -23,6 +23,8 @@ namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
             attack.modifyOutgoingOverlapInfoCallback = hohboy;
             attack.physForceFlags = PhysForceFlags.simplifiedMass | PhysForceFlags.ignoreGroundStick;
             attack.pushAwayForce = 1;
+            attack.damageType = DamageType.Stun1s;
+            attack.damageType.damageSource = DamageSource.Utility;
         }
 
         private void hohboy(List<OverlapAttack.OverlapInfo> hitList)

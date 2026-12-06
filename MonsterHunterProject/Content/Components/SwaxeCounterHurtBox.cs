@@ -18,6 +18,10 @@ namespace MonsterHunter.Content.Components
         {
             ownerCounterComponent.ReportDamageServer(damageInfo.damage);
             damageInfo.rejected = true;
+            if (damageInfo.attacker.TryGetComponent<SetStateOnHurt>(out var onHurt))
+            {
+                onHurt.SetStun(1);
+            }
         }
     }
 }

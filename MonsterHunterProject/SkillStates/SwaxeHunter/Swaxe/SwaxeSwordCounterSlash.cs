@@ -39,7 +39,7 @@ namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
             {
                 float damage = GetComponent<SwaxeCounterReporter>().ConsumeDamageAuthority();
                 var nextState = new SwaxeSwordCounterSlashRetaliate();
-                nextState.inDamage = damage / damageStat * 6;
+                nextState.inDamage = damage * 3;
                 outer.SetNextState(nextState);
             }
         }

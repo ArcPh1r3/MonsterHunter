@@ -36,16 +36,6 @@ namespace MonsterHunter.Content.Components
         private GameObject _currentSwaxe;
         private Animator _currentSwaxeAnimator;
 
-        public GameObject currentSwaxe
-        {
-            get => _currentSwaxe;
-            set
-            {
-                _currentSwaxe = value;
-                _currentSwaxeAnimator = _currentSwaxe.GetComponentInChildren<Animator>();
-            }
-        }
-
         void Awake()
         {
             skillLocator = GetComponent<SkillLocator>();
@@ -54,7 +44,13 @@ namespace MonsterHunter.Content.Components
 
         private void SwaxeSwapComponent_OnWeaponEquipped(GameObject obj)
         {
+            SetCurrentSwaxe(obj);
+        }
+
+        public void SetCurrentSwaxe(GameObject obj)
+        {
             _currentSwaxe = obj;
+            _currentSwaxeAnimator = _currentSwaxe.GetComponentInChildren<Animator>();
         }
 
         public void Swap(bool toSword)

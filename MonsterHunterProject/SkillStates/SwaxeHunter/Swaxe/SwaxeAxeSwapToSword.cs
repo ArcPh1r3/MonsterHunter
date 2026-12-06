@@ -16,12 +16,6 @@ namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
         public override float attackEndTime => SwaxeHunter.m2s_tosword1.endTime.Value;
         public override float earlyExitTime => SwaxeHunter.m2s_tosword1.earlyExitTime.Value;
 
-        //for copy paste
-        //public override float baseDuration => SwaxeHunter.swaxeSwapToSword1.baseDuration.Value;
-        //public override float attackStartTime => SwaxeHunter.swaxeSwapToSword1.startTime.Value;
-        //public override float attackEndTime => SwaxeHunter.swaxeSwapToSword1.endTime.Value;
-        //public override float earlyExitTime => SwaxeHunter.swaxeSwapToSword1.earlyExitTime.Value;
-
         private bool hasPlayedAnimation2;
         private float animation2Time => 0.2f;
 

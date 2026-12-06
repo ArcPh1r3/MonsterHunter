@@ -229,7 +229,7 @@ namespace MonsterHunter.Content.Components
         {
             for (int i = 0; i < this.weaponDef.enchantments.Length; i++)
             {
-                EnchantmentCatalog.GetEnchantmentDef(weaponDef.enchantments[i]).OnApplied?.Invoke(this);
+                EnchantmentCatalog.GetEnchantmentDef(weaponDef.enchantments[i])?.OnApplied?.Invoke(this);
             }
         }
 
@@ -237,7 +237,7 @@ namespace MonsterHunter.Content.Components
         {
             for (int i = 0; i < this.weaponDef.enchantments.Length; i++)
             {
-                EnchantmentCatalog.GetEnchantmentDef(weaponDef.enchantments[i]).OnUnApplied?.Invoke(this);
+                EnchantmentCatalog.GetEnchantmentDef(weaponDef.enchantments[i])?.OnUnApplied?.Invoke(this);
             }
         }
 
