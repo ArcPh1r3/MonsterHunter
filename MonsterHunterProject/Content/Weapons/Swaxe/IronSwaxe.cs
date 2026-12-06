@@ -9,7 +9,7 @@ namespace MonsterHunter.Content.Weapons.Swaxe
         public override string name => "Swaxe";
         public override string desc => "";
         public override string iconName => "texGreatswordIcon";
-        public override GameObject modelPrefab => Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<GameObject>("TempSwaxe");
+        public override GameObject modelPrefab => Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<GameObject>("Swaxe_Temp");
         public override SkillDef skillDef => null;
         public override float power => 1f;
         public override float attackSpeed => 1f;

@@ -42,4 +42,29 @@ namespace MonsterHunter.Modules
             if (string.IsNullOrEmpty(description)) description = name;
         }
     }
+
+    [AttributeUsage(System.AttributeTargets.Field, AllowMultiple = false, Inherited = true)]
+    public class ConfigureComboAttribute : Attribute
+    {
+        public string section;
+        public string name;
+        public float baseDuration;
+        public float startTime;
+        public float endTime;
+        public float earlyExitTime;
+
+        public ConfigureComboAttribute()
+        {
+        }
+
+        public ConfigureComboAttribute(string section, string name, float baseDuration, float startTime, float endTime, float earlyExitTime)
+        {
+            this.section = section;
+            this.name = name;
+            this.baseDuration = baseDuration;
+            this.startTime = startTime;
+            this.endTime = endTime;
+            this.earlyExitTime = earlyExitTime;
+        }
+    }
 }

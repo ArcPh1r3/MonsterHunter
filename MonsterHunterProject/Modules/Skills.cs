@@ -7,6 +7,7 @@ using RoR2.Skills;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using MonsterHunter.Content.Greatswords;
 
 namespace MonsterHunter.Modules
 {
@@ -26,10 +27,7 @@ namespace MonsterHunter.Modules
         {
             if (destroyExisting)
             {
-                foreach (GenericSkill obj in targetPrefab.GetComponentsInChildren<GenericSkill>())
-                {
-                    UnityEngine.Object.DestroyImmediate(obj);
-                }
+                KillSkillFamilies(targetPrefab);
             }
 
             SkillLocator skillLocator = targetPrefab.GetComponent<SkillLocator>();
@@ -167,10 +165,20 @@ namespace MonsterHunter.Modules
         {
             T skillDef = ScriptableObject.CreateInstance<T>();
 
-            popuplateSKillDef(skillDefInfo, skillDef);
+            populateSKillDef(skillDefInfo, skillDef);
 
             skillDefs.Add(skillDef);
 
+            return skillDef;
+        }
+
+        public static WeaponSkillDef CreateWeaponSkillDef(WeaponDef weapon)
+        {
+            WeaponSkillDef skillDef = ScriptableObject.CreateInstance<WeaponSkillDef>();
+            SkillDefInfo skillDefInfo = new SkillDefInfo(weapon.name, weapon.nameToken, weapon.descriptionToken, weapon.icon);
+            //todo populate keywords here
+            populateSKillDef(skillDefInfo, skillDef);
+            skillDef.weaponDef = weapon;
             return skillDef;
         }
 
@@ -178,7 +186,7 @@ namespace MonsterHunter.Modules
         {
             SteppedSkillDef skillDef = ScriptableObject.CreateInstance<SteppedSkillDef>();
 
-            popuplateSKillDef(skillDefInfo, skillDef);
+            populateSKillDef(skillDefInfo, skillDef);
 
             skillDef.stepCount = stepCount;
             skillDef.stepGraceDuration = 0.75f;
@@ -189,7 +197,7 @@ namespace MonsterHunter.Modules
             return skillDef;
         }
 
-        private static void popuplateSKillDef(SkillDefInfo skillDefInfo, SkillDef skillDef) {
+        private static void populateSKillDef(SkillDefInfo skillDefInfo, SkillDef skillDef) {
             skillDef.skillName = skillDefInfo.skillName;
             (skillDef as ScriptableObject).name = skillDefInfo.skillName;
             skillDef.skillNameToken = skillDefInfo.skillNameToken;
@@ -233,94 +241,124 @@ namespace MonsterHunter.Modules
     }
 }
 
-    /// <summary>
-    /// class for easily creating skilldefs with default values, and with a field for UnlockableDef
-    /// </summary>
+/// <summary>
+/// class for easily creating skilldefs with default values, and with a field for UnlockableDef
+/// </summary>
 internal class SkillDefInfo
 {
 
-        public string skillName;
-        public string skillNameToken;
-        public string skillDescriptionToken;
-        public string[] keywordTokens = new string[0];
-        public Sprite icon;
+    public string skillName;
+    public string skillNameToken;
+    public string skillDescriptionToken;
+    public string[] keywordTokens = new string[0];
+    public Sprite icon;
 
-        public SerializableEntityStateType activationState;
-        public InterruptPriority interruptPriority;
-        public string activationStateMachineName;
+    public SerializableEntityStateType activationState;
+    public InterruptPriority interruptPriority;
+    public string activationStateMachineName;
 
-        public float baseRechargeInterval;
+    public float baseRechargeInterval;
 
-        public int baseMaxStock = 1;
-        public int rechargeStock = 1;
-        public int requiredStock = 1;
-        public int stockToConsume = 1;
+    public int baseMaxStock = 1;
+    public int rechargeStock = 1;
+    public int requiredStock = 1;
+    public int stockToConsume = 1;
 
-        public bool isCombatSkill = true;
-        public bool canceledFromSprinting;
-        public bool forceSprintDuringState;
-        public bool cancelSprintingOnActivation = true;
+    public bool isCombatSkill = true;
+    public bool canceledFromSprinting;
+    public bool forceSprintDuringState;
+    public bool cancelSprintingOnActivation = true;
 
-        public bool beginSkillCooldownOnSkillEnd;
-        public bool fullRestockOnAssign = true;
-        public bool resetCooldownTimerOnUse;
-        public bool mustKeyPress;
+    public bool beginSkillCooldownOnSkillEnd;
+    public bool fullRestockOnAssign = true;
+    public bool resetCooldownTimerOnUse;
+    public bool mustKeyPress;
 
-        #region building
-        public SkillDefInfo() { }
+    #region building
+    public SkillDefInfo() { }
 
-        public SkillDefInfo(string skillName,
-                              string skillNameToken,
-                              string skillDescriptionToken,
-                              Sprite skillIcon,
+    public SkillDefInfo(string skillName,
+                          string skillNameToken,
+                          string skillDescriptionToken,
+                          Sprite skillIcon,
 
-                              SerializableEntityStateType activationState,
-                              string activationStateMachineName,
-                              InterruptPriority interruptPriority,
-                              bool isCombatSkill,
+                          SerializableEntityStateType activationState,
+                          string activationStateMachineName,
+                          InterruptPriority interruptPriority,
+                          bool isCombatSkill,
 
-                              float baseRechargeInterval) {
-            this.skillName = skillName;
-            this.skillNameToken = skillNameToken;
-            this.skillDescriptionToken = skillDescriptionToken;
-            this.icon = skillIcon;
-            this.activationState = activationState;
-            this.activationStateMachineName = activationStateMachineName;
-            this.interruptPriority = interruptPriority;
-            this.isCombatSkill = isCombatSkill;
-            this.baseRechargeInterval = baseRechargeInterval;
-        }
-        /// <summary>
-        /// Creates a skilldef for a typical primary.
-        /// <para>combat skill, cooldown: 0, required stock: 0, InterruptPriority: Any</para>
-        /// </summary>
-        public SkillDefInfo(string skillName,
-                              string skillNameToken,
-                              string skillDescriptionToken,
-                              Sprite skillIcon,
+                          float baseRechargeInterval)
+    {
+        this.skillName = skillName;
+        this.skillNameToken = skillNameToken;
+        this.skillDescriptionToken = skillDescriptionToken;
+        this.icon = skillIcon;
+        this.activationState = activationState;
+        this.activationStateMachineName = activationStateMachineName;
+        this.interruptPriority = interruptPriority;
+        this.isCombatSkill = isCombatSkill;
+        this.baseRechargeInterval = baseRechargeInterval;
+    }
+    /// <summary>
+    /// Creates a skilldef for a typical primary.
+    /// <para>combat skill, cooldown: 0, required stock: 0, InterruptPriority: Any</para>
+    /// </summary>
+    public SkillDefInfo(string skillName,
+                          string skillNameToken,
+                          string skillDescriptionToken,
+                          Sprite skillIcon,
 
-                              SerializableEntityStateType activationState,
-                              string activationStateMachineName = "Weapon",
-                              bool agile = false) {
+                          SerializableEntityStateType activationState,
+                          string activationStateMachineName = "Weapon",
+                          bool agile = false)
+    {
 
-            this.skillName = skillName;
-            this.skillNameToken = skillNameToken;
-            this.skillDescriptionToken = skillDescriptionToken;
-            this.icon = skillIcon;
+        this.skillName = skillName;
+        this.skillNameToken = skillNameToken;
+        this.skillDescriptionToken = skillDescriptionToken;
+        this.icon = skillIcon;
 
-            this.activationState = activationState;
-            this.activationStateMachineName = activationStateMachineName;
+        this.activationState = activationState;
+        this.activationStateMachineName = activationStateMachineName;
 
-            this.interruptPriority = InterruptPriority.Any;
-            this.isCombatSkill = true;
-            this.baseRechargeInterval = 0;
+        this.interruptPriority = InterruptPriority.Any;
+        this.isCombatSkill = true;
+        this.baseRechargeInterval = 0;
 
-            this.requiredStock = 0;
-            this.stockToConsume = 0;
+        this.requiredStock = 0;
+        this.stockToConsume = 0;
 
-            this.cancelSprintingOnActivation = !agile;
+        this.cancelSprintingOnActivation = !agile;
 
-            if (agile) this.keywordTokens = new string[] { "KEYWORD_AGILE" };
-        }
-        #endregion construction complete
+        if (agile) this.keywordTokens = new string[] { "KEYWORD_AGILE" };
+    }
+    /// <summary>
+    /// creates a barebones skilldef such as for a passive
+    /// </summary>
+    public SkillDefInfo(string skillName,
+                          string skillNameToken,
+                          string skillDescriptionToken,
+                          Sprite skillIcon)
+    {
+        this.skillName = skillName;
+        this.skillNameToken = skillNameToken;
+        this.skillDescriptionToken = skillDescriptionToken;
+        this.icon = skillIcon;
+    }
+    /// <summary>
+    /// creates a barebones skilldef such as for a passive
+    /// </summary>
+    public SkillDefInfo(string skillName,
+                          string skillNameToken,
+                          string skillDescriptionToken,
+                          Sprite skillIcon,
+                          params string[] keywordTokens)
+    {
+        this.skillName = skillName;
+        this.skillNameToken = skillNameToken;
+        this.skillDescriptionToken = skillDescriptionToken;
+        this.icon = skillIcon;
+        this.keywordTokens = keywordTokens;
+    }
+    #endregion construction complete
 }

@@ -16,6 +16,7 @@ using UnityEngine.AddressableAssets;
 using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using MonsterHunter.Content.Greatswords;
 
 namespace MonsterHunter.Content.Survivors
 {
@@ -512,8 +513,19 @@ namespace MonsterHunter.Content.Survivors
 
         private static void CreateSkills(GameObject prefab)
         {
+            Modules.Skills.KillSkillFamilies(prefab);
+
             MonsterHunterPassive passive = prefab.AddComponent<MonsterHunterPassive>();
-            Modules.Skills.CreateSkillFamilies(prefab);
+
+            passive.weaponSkillSlot = Modules.Skills.CreateGenericSkillWithSkillFamily(prefab, "weapon");
+
+            Skills.AddSkillsToFamily(passive.weaponSkillSlot.skillFamily,
+                Skills.CreateWeaponSkillDef(WeaponCatalog.GetWeaponDef(0)),
+                Skills.CreateWeaponSkillDef(WeaponCatalog.GetWeaponDef(1)),
+                Skills.CreateWeaponSkillDef(WeaponCatalog.GetWeaponDef(2)));
+
+
+            Modules.Skills.CreateSkillFamilies(prefab, false, SkillSlot.Primary, SkillSlot.Secondary, SkillSlot.Utility, SkillSlot.Special);
 
             SkillLocator skillLocator = prefab.GetComponent<SkillLocator>();
 

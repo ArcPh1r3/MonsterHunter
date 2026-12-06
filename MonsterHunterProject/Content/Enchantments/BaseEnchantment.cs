@@ -1,4 +1,5 @@
-﻿using MonsterHunter.Content.Greatswords;
+﻿using MonsterHunter.Content.Components;
+using MonsterHunter.Content.Greatswords;
 using R2API;
 using System;
 using UnityEngine;
@@ -61,8 +62,19 @@ namespace MonsterHunter.Content.Enchantments
             enchantmentDef.name = name;
             enchantmentDef.nameToken = nameTokenFull;
             enchantmentDef.descriptionToken = descToken;
+            enchantmentDef.OnApplied = OnApplied;
+            enchantmentDef.OnUnApplied = OnApplied;
 
             EnchantmentCatalog.AddEnchantment(enchantmentDef);
+        }
+
+        public virtual void OnApplied(MonsterHunterController hunter)
+        {
+
+        }
+        public virtual void OnUnApplied(MonsterHunterController hunter)
+        {
+
         }
     }
 }

@@ -310,6 +310,8 @@ namespace MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe
                     teamIndex = teamComponent.teamIndex,
                     attackerFiltering = AttackerFiltering.NeverHitSelf,
                     baseDamage = 10 * damageStat,
+                    procCoefficient = 1,
+                    damageType = DamageTypeCombo.GenericSpecial,
                     radius = 20,
                     position = GetModelChildLocator().FindChild("Swing1Muzzle").position
                 }.Fire();

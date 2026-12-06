@@ -33,10 +33,7 @@ namespace MonsterHunter.Content.Components
 
         private SkillLocator skillLocator;
 
-
-        [SerializeField]
         private GameObject _currentSwaxe;
-        [SerializeField]
         private Animator _currentSwaxeAnimator;
 
         public GameObject currentSwaxe
@@ -45,20 +42,26 @@ namespace MonsterHunter.Content.Components
             set
             {
                 _currentSwaxe = value;
-                _currentSwaxeAnimator = _currentSwaxe.GetComponent<Animator>();
+                _currentSwaxeAnimator = _currentSwaxe.GetComponentInChildren<Animator>();
             }
         }
 
         void Awake()
         {
             skillLocator = GetComponent<SkillLocator>();
+            GetComponent<MonsterHunterController>().OnWeaponEquipped += SwaxeSwapComponent_OnWeaponEquipped;
+        }
+
+        private void SwaxeSwapComponent_OnWeaponEquipped(GameObject obj)
+        {
+            _currentSwaxe = obj;
         }
 
         public void Swap(bool toSword)
         {
             if(isSwordSet == toSword)
             {
-                Log.Error("why are we trying to swap to the same weapon" + Environment.StackTrace);
+                Log.Error($"why are we trying to swap to the same weapon ({(toSword ? "sword" : "axe")})\n{Environment.StackTrace}");
                 return;
             }
             isSwordSet = toSword;

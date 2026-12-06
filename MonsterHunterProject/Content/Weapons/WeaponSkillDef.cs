@@ -4,8 +4,8 @@ using RoR2.Skills;
 
 namespace MonsterHunter.Content.Greatswords
 {
-    public class GreatswordSkillDef : SkillDef
+    public class WeaponSkillDef : SkillDef
     {
-        public WeaponDef greatswordDef;
+        public WeaponDef weaponDef;
     }
 }

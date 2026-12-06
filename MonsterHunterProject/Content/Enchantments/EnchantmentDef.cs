@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using MonsterHunter.Content.Components;
+using System;
+using UnityEngine;
 
 [CreateAssetMenu(fileName = "enc", menuName = "ScriptableObjects/EnchantmentDef", order = 1)]
 public class EnchantmentDef : ScriptableObject
@@ -10,4 +12,7 @@ public class EnchantmentDef : ScriptableObject
 
     [HideInInspector]
     public ushort index; // assigned at runtime
+
+    public Action<MonsterHunterController> OnApplied;
+    public Action<MonsterHunterController> OnUnApplied;
 }

@@ -1,5 +1,6 @@
 ﻿using BepInEx;
 using EntityStates;
+using MonsterHunter.Content.Enchantments;
 using MonsterHunter.Content.Greatswords;
 using MonsterHunter.Modules;
 using R2API.Networking;
@@ -45,6 +46,8 @@ namespace MonsterHunter.Content.Components
         private CharacterCameraParams cameraParams;
         public MonsterHunterPassive passive { get; private set; }
         public MonsterHunterTracker tracker { get; private set; }
+
+        public event Action<GameObject> OnWeaponEquipped;
 
         public static Action<Inventory> onInventoryUpdate;
 
@@ -125,13 +128,22 @@ namespace MonsterHunter.Content.Components
 
         private void ValidateWeapon()
         {
-            this.EquipWeapon(0);
+            if (passive.TryGetWeaponFromSkillSlot(out WeaponDef weapon))
+            {
+                EquipWeapon(weapon);
+            }
+            else
+            {
+                this.EquipWeapon(0);
+            }
         }
 
         public void EquipWeapon(int index = 0)
         {
             // lots of leftover code from hunk here. clean up later, might be useful
-            /*if (index >= this.weaponTracker.weaponData.Length)
+            /*
+            
+            if (index >= this.weaponTracker.weaponData.Length)
             {
                 this.weaponTracker.ValidateWeapons();
                 this.weaponDef = Modules.Weapons.NoWeapon.instance.weaponDef;
@@ -167,7 +179,18 @@ namespace MonsterHunter.Content.Components
             this.weaponDef = this.weaponTracker.weaponData[index].weaponDef;
             if (!this.weaponDef) return;*/
 
-            this.weaponDef = WeaponCatalog.GetWeaponDef(index);
+            WeaponDef weaponDef1 = WeaponCatalog.GetWeaponDef(index);
+            EquipWeapon(weaponDef1);
+        }
+
+        private void EquipWeapon(WeaponDef equippedWeapon)
+        {
+            if (weaponDef)
+            {
+                UnApplyEnchantmentsToBody();
+            }
+
+            this.weaponDef = equippedWeapon;
 
             // model
             GameObject modelPrefab = this.weaponDef.modelPrefab;
@@ -190,11 +213,32 @@ namespace MonsterHunter.Content.Components
                 // TODO rendererinfos. look at itemdisplay code for this
             }
 
+            //make sure to null check
+            OnWeaponEquipped?.Invoke(this.weaponModelInstance);
+
             // crosshair
             //this.crosshairPrefab = this.weaponDef.crosshairPrefab;
             //this.characterBody._defaultCrosshairPrefab = this.crosshairPrefab;
 
             this.HandleAnimatorOverride();
+
+            ApplyEnchantmentsToBody();
+        }
+
+        private void ApplyEnchantmentsToBody()
+        {
+            for (int i = 0; i < this.weaponDef.enchantments.Length; i++)
+            {
+                EnchantmentCatalog.GetEnchantmentDef(weaponDef.enchantments[i]).OnApplied?.Invoke(this);
+            }
+        }
+
+        private void UnApplyEnchantmentsToBody()
+        {
+            for (int i = 0; i < this.weaponDef.enchantments.Length; i++)
+            {
+                EnchantmentCatalog.GetEnchantmentDef(weaponDef.enchantments[i]).OnUnApplied?.Invoke(this);
+            }
         }
 
         private void HandleAnimatorOverride()

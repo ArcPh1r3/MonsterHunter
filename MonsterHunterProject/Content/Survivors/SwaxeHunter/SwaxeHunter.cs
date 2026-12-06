@@ -1,12 +1,16 @@
-﻿using MonsterHunter.Content.Components;
+﻿using BepInEx.Configuration;
+using MonsterHunter.Content.Components;
+using MonsterHunter.Content.Greatswords;
 using MonsterHunter.Modules;
-using BepInEx.Configuration;
+using MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe;
 using R2API;
 using R2API.Networking;
 using R2API.Networking.Interfaces;
+using Rewired.ComponentControls.Effects;
 using RoR2;
 using RoR2.Skills;
 using RoR2.UI;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -16,9 +20,6 @@ using UnityEngine.AddressableAssets;
 using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using Rewired.ComponentControls.Effects;
-using MonsterHunter.SkillStates.SwaxeHunterStates.Swaxe;
-using System;
 
 namespace MonsterHunter.Content.Survivors
 {
@@ -76,42 +77,25 @@ namespace MonsterHunter.Content.Survivors
         internal static UnlockableDef completionUnlockableDef;
         internal static UnlockableDef earlySupporterUnlockableDef;
 
-        /*internal static UnlockableDef queenUnlockableDef;
-        internal static UnlockableDef titanUnlockableDef;
-        internal static UnlockableDef colossusUnlockableDef;
-        internal static UnlockableDef overlordUnlockableDef;
-        internal static UnlockableDef yamatoUnlockableDef;
-        internal static UnlockableDef spardaUnlockableDef;*/
-
-        // skill overrides
-        //internal static SkillDef confirmSkillDef;
-        //internal static SkillDef cancelSkillDef;
-        //internal static SkillDef lockOnSkillDef;
-        //internal static SkillDef trickSkillDef;
-        internal static SkillDef chargeSlashSkillDef;
-
-        // scepter
-        //public static SkillDef holyWaterScepterSkillDef;
-
-        // stage props
-        //public static GameObject spardaInteractable;
-
-        // o
-        internal static GameObject monsterPartPickupInteractable;
-        internal static ItemDef monsterPartItem;
-        public static List<ItemDef> logbookBlacklist = new List<ItemDef>();
-        public static List<ItemDef> discoveredItems = new List<ItemDef>();
-
         public const string bodyNameToken = "ROB_MONSTERHUNTER_BODY_NAME";
 
-
         public const string configSectionSkills = "skillse";
+
+        [ConfigureCombo(configSectionSkills, "m2s_swaxetosword1_",
+               1.2f, 0.34f, 0.5f, 0.6f)]
+        public static ComboTimingConfig m2s_tosword1;
+        [ConfigureCombo(configSectionSkills, "m2s_swaxetosword2_",
+                0.8f, 0.2f, 0.5f, 0.5f)]
+        public static ComboTimingConfig m2s_tosword2;
+
         [Configure(configSectionSkills, 18f, max = 100f)]
         public static ConfigEntry<float> m2s_uppercut_lungeVelocityY;
-
         [Configure(configSectionSkills, 2000f, max = 10000f)]
         public static ConfigEntry<float> m2s_uppercut_force;
 
+        [ConfigureCombo(configSectionSkills, "m3a_fade_",
+               1.2f, 0.34f, 0.5f, 0.6f)]
+        public static ComboTimingConfig m3a_fade;
         [Configure(configSectionSkills, 15f, max = 100f)]
         public static ConfigEntry<float> m3a_fade_velocityZ;
         [Configure(configSectionSkills, 0.8f, max = 1f)]
@@ -125,11 +109,17 @@ namespace MonsterHunter.Content.Survivors
         [Configure(configSectionSkills, 1f, min = -110, max = 110)]
         public static ConfigEntry<float> m3_fade_gather_final;
 
+        [ConfigureCombo(configSectionSkills, "m4s_Dash_",
+                0.6f, 0.1f, 0.8f, 0.75f)]
+        public static ComboTimingConfig m4s_Dash;
         [Configure(configSectionSkills, 7f, max = 100f)]
         public static ConfigEntry<float> m4s_dash_velocity;
         [Configure(configSectionSkills, 0.3f, max = 10)]
         public static ConfigEntry<float> m4s_dash_delay;
 
+        [ConfigureCombo(configSectionSkills, "m4s_discharge_",
+                0.5f, 0.1f, 1f, 0.75f)]
+        public static ComboTimingConfig m4s_discharge;
         [Configure(configSectionSkills, 1f, max = 10)]
         public static ConfigEntry<float> m4s_discharge_damage;
         [Configure(configSectionSkills, 0.2f, max = 10)]
@@ -144,8 +134,9 @@ namespace MonsterHunter.Content.Survivors
         [Configure(configSectionSkills, 20f, max = 100)]
         public static ConfigEntry<float> m4s_end_vel_y;
 
-
-
+        [ConfigureCombo(configSectionSkills, "m4a_Dash_",
+                1.2f, 0.1f, 0.8f, 0.75f)]
+        public static ComboTimingConfig m4a_Dash;
         [Configure(configSectionSkills, 5f, max = 100f)]
         public static ConfigEntry<float> m4a_dash_velocity;
         [Configure(configSectionSkills, 1000f, max = 10000f)]
@@ -157,30 +148,11 @@ namespace MonsterHunter.Content.Survivors
         [Configure(configSectionSkills, 0.3f, max = 100f)]
         public static ConfigEntry<float> m4a_dash_interval;
 
-        public static ComboTimingConfig m2s_tosword1;
-        public static ComboTimingConfig m2s_tosword2;
-        public static ComboTimingConfig m3a_fade;
-        public static ComboTimingConfig m4s_Dash;
-        public static ComboTimingConfig m4s_discharge;
-        public static ComboTimingConfig m4a_Dash;
-
         internal void CreateCharacter()
         {
             instance = this;
 
             Config.InitConfigAttributes(typeof(SwaxeHunter));
-            m2s_tosword1 = Config.ConfigureCombo(configSectionSkills, "m2s_swaxetosword1_", 
-               1.2f, 0.34f,0.5f,0.6f);
-            m2s_tosword2 = Config.ConfigureCombo(configSectionSkills, "m2s_swaxetosword2_",
-                0.8f, 0.2f, 0.5f, 0.5f);
-            m3a_fade = Config.ConfigureCombo(configSectionSkills, "m3a_fade_",
-               1.2f, 0.34f, 0.5f, 0.6f);
-            m4s_Dash = Config.ConfigureCombo(configSectionSkills, "m4s_Dash_",
-                0.6f, 0.1f, 0.8f, 0.75f);
-            m4s_discharge = Config.ConfigureCombo(configSectionSkills, "m4s_discharge_",
-                0.5f, 0.1f, 1f, 0.75f);
-            m4a_Dash = Config.ConfigureCombo(configSectionSkills, "m4a_Dash_",
-                1.2f, 0.1f, 0.8f, 0.75f);
             //forceUnlock = Modules.Config.ForceUnlockConfig("Dante");
 
             string nameFormat = "ACHIEVEMENT_{0}_NAME";
@@ -222,76 +194,6 @@ namespace MonsterHunter.Content.Survivors
             Hook();
         }
 
-        public static void CreateMonsterPartInteractable()
-        {
-            monsterPartItem = ItemDef.Instantiate(Addressables.LoadAssetAsync<ItemDef>("RoR2/Base/ArtifactKey/ArtifactKey.asset").WaitForCompletion());
-            monsterPartItem.name = "RobMonsterHunterPart";
-            monsterPartItem.nameToken = "Beetle Carapace";
-            monsterPartItem.descriptionToken = "Beetle Queen material.";
-            monsterPartItem.pickupToken = "Beetle Queen material.";
-            monsterPartItem.loreToken = "";
-            monsterPartItem.canRemove = false;
-            monsterPartItem.hidden = true;
-            monsterPartItem.requiredExpansion = null;
-            monsterPartItem.tags = new ItemTag[]
-            {
-                ItemTag.AIBlacklist,
-                ItemTag.BrotherBlacklist,
-                ItemTag.CannotCopy,
-                ItemTag.CannotDuplicate,
-                ItemTag.CannotSteal,
-                ItemTag.WorldUnique
-            };
-            monsterPartItem.unlockableDef = null;
-            monsterPartItem.pickupIconSprite = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texQueenIcon");
-
-            logbookBlacklist.Add(monsterPartItem);
-
-            monsterPartPickupInteractable = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Barrel1/Barrel1.prefab").WaitForCompletion().InstantiateClone("RobMonsterHunterPartPickupInteractable", true);
-
-            MainPlugin.Destroy(monsterPartPickupInteractable.GetComponent<BarrelInteraction>());
-            MainPlugin.Destroy(monsterPartPickupInteractable.GetComponent<Highlight>());
-            MainPlugin.Destroy(monsterPartPickupInteractable.GetComponent<GenericDisplayNameProvider>());
-
-            monsterPartPickupInteractable.GetComponent<SfxLocator>().openSound = "sfx_hunk_pickup";
-
-            Transform modelTransform = monsterPartPickupInteractable.GetComponent<ModelLocator>().modelTransform;
-            monsterPartPickupInteractable.AddComponent<MonsterPartInteraction>().destroyOnOpen = modelTransform.gameObject;
-            modelTransform.GetComponent<Animator>().enabled = false;
-            modelTransform.Find("BarrelMesh").GetComponent<SkinnedMeshRenderer>().enabled = false;
-            monsterPartPickupInteractable.GetComponent<MonsterPartInteraction>().identifier = "rob_monHun_impEye";
-
-            GameObject interactionEffect = GameObject.Instantiate(Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<GameObject>("MonsterPartInteraction"));
-            interactionEffect.transform.SetParent(modelTransform, false);
-            interactionEffect.transform.localPosition = new Vector3(0f, 0f, 0f);
-            interactionEffect.transform.localRotation = Quaternion.identity;
-            /*GameObject spardaModel = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<GameObject>("SpardaProp");
-            Modules.MonsterHunterAssets.ConvertAllRenderersToHopooShader(spardaModel);
-
-            spardaInteractable = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Barrel1/Barrel1.prefab").WaitForCompletion().InstantiateClone("RobDanteSpardaProp", true);
-            spardaInteractable.GetComponent<Highlight>().targetRenderer.enabled = false;
-            spardaInteractable.GetComponent<Highlight>().targetRenderer.GetComponent<SkinnedMeshRenderer>().sharedMesh = null;
-
-            MainPlugin.Destroy(spardaInteractable.GetComponent<BarrelInteraction>());
-            MainPlugin.Destroy(spardaInteractable.GetComponent<GenericDisplayNameProvider>());
-
-            spardaInteractable.GetComponent<SfxLocator>().openSound = "";
-
-            Transform modelTransform = spardaInteractable.GetComponent<ModelLocator>().modelTransform;
-            spardaInteractable.AddComponent<SpardaInteractable>();
-            modelTransform.GetComponent<Animator>().enabled = false;
-            modelTransform.Find("BarrelMesh").GetComponent<SkinnedMeshRenderer>().enabled = false;
-
-            spardaModel.transform.parent = spardaInteractable.GetComponent<Highlight>().targetRenderer.transform;
-            spardaModel.transform.localPosition = new Vector3(0f, 0f, 0f);
-            spardaModel.transform.localRotation = Quaternion.Euler(new Vector3(0f, 0f, 0f));
-            spardaModel.transform.localScale = Vector3.one;
-
-            spardaInteractable.GetComponent<Highlight>().targetRenderer = spardaModel.GetComponentInChildren<MeshRenderer>();
-
-            GameObject.Destroy(spardaInteractable.transform.Find("HologramPivot"));*/
-        }
-
         internal static UnlockableDef CreateAndAddUnlockableDef(string identifier, string unlockableIdentifier, Sprite achievementIcon)
         {
             var unlockableDef = ScriptableObject.CreateInstance<UnlockableDef>();
@@ -302,25 +204,6 @@ namespace MonsterHunter.Content.Survivors
             unlockableDefs.Add(unlockableDef);
 
             return unlockableDef;
-        }
-
-        private static InspectDef NewInspectDef(Sprite icon, string nameToken, string descToken)
-        {
-            InspectDef inspectDef = ScriptableObject.CreateInstance<InspectDef>();
-
-            inspectDef.Info = new InspectInfo
-            {
-                Visual = icon,
-                TitleToken = nameToken,
-                DescriptionToken = descToken,
-                FlavorToken = descToken,
-                ForceShowInfo = false,
-                isConsumedItem = false,
-                isDynamicInspectInfo = false,
-                TitleColor = Color.white
-            };
-
-            return inspectDef;
         }
 
         private static GameObject CreateBodyPrefab(bool isPlayer)
@@ -354,10 +237,7 @@ namespace MonsterHunter.Content.Survivors
 
             ChildLocator childLocator = newPrefab.GetComponentInChildren<ChildLocator>();
 
-            var swaxe = childLocator.FindChildGameObject("Swaxe");
-
             var swaxeSwapComponent = newPrefab.AddComponent<SwaxeSwapComponent>();
-            swaxeSwapComponent.currentSwaxe = swaxe;
 
             //childLocator.gameObject.AddComponent<Content.Components.DanteKatanaSfxHandler>();
 
@@ -595,8 +475,18 @@ namespace MonsterHunter.Content.Survivors
 
         private static void CreateSkills(GameObject prefab)
         {
+            Modules.Skills.KillSkillFamilies(prefab);
+
             MonsterHunterPassive passive = prefab.AddComponent<MonsterHunterPassive>();
-            Modules.Skills.CreateSkillFamilies(prefab);
+
+            passive.weaponSkillSlot = Modules.Skills.CreateGenericSkillWithSkillFamily(prefab, "weapon");
+
+            Skills.AddSkillsToFamily(passive.weaponSkillSlot.skillFamily,
+                Skills.CreateWeaponSkillDef(WeaponCatalog.GetWeaponDef(3)),
+                Skills.CreateWeaponSkillDef(WeaponCatalog.GetWeaponDef(4)));
+
+
+            Modules.Skills.CreateSkillFamilies(prefab, false, SkillSlot.Primary, SkillSlot.Secondary, SkillSlot.Utility, SkillSlot.Special);
 
             SkillLocator skillLocator = prefab.GetComponent<SkillLocator>();
 

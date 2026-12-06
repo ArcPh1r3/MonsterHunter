@@ -85,7 +85,8 @@ namespace MonsterHunter
             //devilArmTier.canRestack
 
             new Content.Survivors.MonsterHunter().CreateCharacter();
-            //new Content.Survivors.SwaxeHunter().CreateCharacter();
+            //bundles are ready in the release folder, just put them in.
+            new Content.Survivors.SwaxeHunter().CreateCharacter();
 
             Hook();
 
@@ -122,6 +123,7 @@ namespace MonsterHunter
             new Content.Weapons.Greatsword.MagmaWormGreatsword().Init();
 
             new Content.Weapons.Swaxe.IronSwaxe().Init();
+            new Content.Weapons.Swaxe.FireSwaxe().Init();
         }
 
         private void Availability_onAvailable()

@@ -174,6 +174,18 @@ false,
                         Log.Error($"Error adding config {attribute.section}: {attribute.name}.\n{e}");
                     }
                 }
+                ConfigureComboAttribute comboAttribute = field.GetCustomAttribute<ConfigureComboAttribute>();
+                if( comboAttribute != null)
+                {
+                    try
+                    {
+                        field.SetValue(null, Config.ConfigureCombo(comboAttribute.section, comboAttribute.name, comboAttribute.baseDuration, comboAttribute.startTime, comboAttribute.endTime, comboAttribute.earlyExitTime));
+                    }
+                    catch (System.Exception e)
+                    {
+                        Log.Error($"Error adding config {comboAttribute.section}: {comboAttribute.name}.\n{e}");
+                    }
+                }
             }
         }
 
