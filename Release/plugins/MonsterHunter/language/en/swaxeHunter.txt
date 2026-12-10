@@ -27,6 +27,6 @@
 	 "ROB_SWAXEHUNTER_BODY_SPECIAL_AXE_NAME": "<color=#F1EBAA>Explosive Morph</color>",
 	 "ROB_SWAXEHUNTER_BODY_SPECIAL_AXE_DESCRIPTION": "Dash and perform wide sweeps for <style=cIsDamage>3x400% damage</style>, and <style=cIsUtility>Morph</style>.<line-height=20%>\n</line-height>\nWhile in <style=cIsUtility>Sword Mode</style>, discharge for <style=cIsDamage>5x100% damage</style> and explode for <style=cIsDamage>1000% damage</style>.",
 
-	 "KEYWORD_MORPH": "<style=cKeywordName>Morph</style><style=cSub><style=cIsUtility>Transform</style> your weapon from <style=cIsUtility>Axe Mode</style> to <style=cIsUtility>Sword Mode</style> or visa versa, replacing all skills."
+	 "KEYWORD_MORPH": "<style=cKeywordName>Morph</style><style=cSub><style=cIsUtility>Transform</style> your weapon from <style=cIsUtility>Axe Mode</style> to <style=cIsUtility>Sword Mode</style> or vice versa, replacing all skills."
 	 }
 }

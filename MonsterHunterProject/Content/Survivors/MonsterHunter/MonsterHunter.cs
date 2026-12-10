@@ -89,6 +89,7 @@ namespace MonsterHunter.Content.Survivors
         //internal static SkillDef trickSkillDef;
         internal static SkillDef chargeSlashSkillDef;
         internal static SkillDef parrySkillDef;
+        internal static SkillDef moonbreakerScepterSkillDef;
 
         // scepter
         //public static SkillDef holyWaterScepterSkillDef;
@@ -711,18 +712,42 @@ namespace MonsterHunter.Content.Survivors
                 stockToConsume = 1,
                 keywordTokens = new string[0]
             });
+            moonbreakerScepterSkillDef = Modules.Skills.CreateSkillDef(new SkillDefInfo
+            {
+                skillName = "MonsterHunterMoonbreakerScepter",
+                skillNameToken = "ROB_MONSTERHUNTER_BODY_MOONBREAKERSCEPTER_NAME",
+                skillDescriptionToken = "ROB_MONSTERHUNTER_BODY_MOONBREAKERSCEPTER_DESCRIPTION",
+                icon = Modules.MonsterHunterAssets.mainAssetBundle.LoadAsset<Sprite>("texWIPIcon"),
+                activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.MonsterHunter.HunterArts.MoonbreakerScepter)),
+                activationStateMachineName = "Weapon",
+                baseMaxStock = 1,
+                baseRechargeInterval = 5f,
+                beginSkillCooldownOnSkillEnd = false,
+                canceledFromSprinting = false,
+                forceSprintDuringState = true,
+                fullRestockOnAssign = true,
+                interruptPriority = EntityStates.InterruptPriority.PrioritySkill,
+                resetCooldownTimerOnUse = true,
+                isCombatSkill = true,
+                mustKeyPress = false,
+                cancelSprintingOnActivation = true,
+                rechargeStock = 1,
+                requiredStock = 1,
+                stockToConsume = 1,
+                keywordTokens = new string[0]
+            });
 
             Modules.Skills.AddSpecialSkills(prefab, moonbreakerSkillDef);
 
             //Modules.Skills.AddUnlockablesToFamily(skillLocator.special.skillFamily, null, crossUnlockableDef, pistolUnlockableDef);
             #endregion
 
-            //if (MainPlugin.scepterInstalled) InitializeScepterSkills();
+            if (MainPlugin.scepterInstalled) InitializeScepterSkills();
         }
 
         private static void InitializeScepterSkills()
         {
-            //AncientScepter.AncientScepterItem.instance.RegisterScepterSkill(holyWaterScepterSkillDef, bodyName, SkillSlot.Special, 0);
+            AncientScepter.AncientScepterItem.instance.RegisterScepterSkill(moonbreakerScepterSkillDef, bodyName, SkillSlot.Special, 0);
             //AncientScepter.AncientScepterItem.instance.RegisterScepterSkill(crossScepterSkillDef, bodyName, SkillSlot.Special, 1);
             //AncientScepter.AncientScepterItem.instance.RegisterScepterSkill(pistolScepterSkillDef, bodyName, SkillSlot.Special, 2);
         }

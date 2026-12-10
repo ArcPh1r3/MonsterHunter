@@ -1,7 +1,7 @@
 {
 	strings: {
  	 "ROB_MONSTERHUNTER_BODY_NAME": "<color=#D52261>Hunter</color>",
- 	 "ROB_MONSTERHUNTER_BODY_DESCRIPTION": "<color=#D52261>Hunter</color> is a heavy bruiser with a massive greatsword excelling at explosive force.<color=#CCD3E0>\n\n< ! > Lion's Maw can cleave through hordes with ease.\n\n< ! > Savage Lash grants bonus armor while charging.\n\n< ! > Use Blast Dash to initiate a fight from a distance or escape a bad situation.\n\n< ! > Use Moonbreaker to reset your Savage Lash and dump out a ton of damage in a short time.",
+ 	 "ROB_MONSTERHUNTER_BODY_DESCRIPTION": "<color=#D52261>Hunter</color> is a heavy bruiser with a massive greatsword excelling at explosive force.<color=#CCD3E0>\n\n< ! > Use Lion's Maw's movement to dance around and avoid damage.\n\n< ! > Prioritize bonus health items to maximize Latent Power healing and Savage Lash damage.\n\n< ! > Use Blast Dash to initiate a fight from a distance, escape a bad situation or stun a dangerous enemy.\n\n< ! > Moonbreaker resets your Savage Lash, allowing you to dish out tons of damage in a short time.",
  	 "ROB_MONSTERHUNTER_BODY_SUBTITLE": "Third-Rate and Clumsy",
  	 "ROB_MONSTERHUNTER_BODY_LORE": "<color=#F1EBAA>Let's rock with our cocks.</color>",
  	 "ROB_MONSTERHUNTER_BODY_OUTRO_FLAVOR": "..and so he Rathalos.",
@@ -34,8 +34,8 @@
 	 "ROB_MONSTERHUNTER_BODY_MOONBREAKER_NAME": "<color=#F1EBAA>Moonbreaker</color>",
 	 "ROB_MONSTERHUNTER_BODY_MOONBREAKER_DESCRIPTION": "<style=cIsUtility>Leap</style> into the air, then swing for <style=cIsDamage>3x350% damage.</style> On hit, <style=cIsDamage>Refresh</style> your <style=cIsDamage>secondary skill</style>.",
 
-	 "ROB_MONSTERHUNTER_BODY_SPECIAL_SCEPTER_NAME": "<color=#A556FF>Perfect Judgement</color>",
-	 "ROB_DMONSTERHUNTER_BODY_SPECIAL_SCEPTER_DESCRIPTION": "Unleash <style=cIsDamage>all of your power</style> at once, bathing nearby enemies in <style=cIsDamage>lethal damage</style>. <style=cIsHealth>Expends all of your SDT Gauge.</style>\n<color=#d299ff>SCEPTER: Ravage your foes with summoned swords while active.</color>",
+	 "ROB_MONSTERHUNTER_BODY_MOONBREAKERSCEPTER_NAME": "<color=#A556FF>Murder Blender</color>",
+	 "ROB_DMONSTERHUNTER_BODY_MOONBREAKERSCEPTER_DESCRIPTION": "<style=cIsUtility>Leap</style> into the air, then swing for <style=cIsDamage>3x350% damage.</style> On hit, <style=cIsDamage>Refresh</style> your <style=cIsDamage>secondary skill</style>.\n<color=#d299ff>SCEPTER: Hits 6 times for 6x650%. Lower cooldown.</color>",
 
 	 "KEYWORD_MIGHTY": "<style=cKeywordName>Mighty</style><style=cSub><style=cIsDamage>Damage</style> scales with <style=cIsHealth>bonus health</style>."
 	 }
